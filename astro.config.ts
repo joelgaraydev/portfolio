@@ -9,6 +9,11 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  build: {
+    // The site is one editorial page per language. Inlining the shared CSS
+    // removes a render-blocking request from the critical path.
+    inlineStylesheets: 'always'
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],

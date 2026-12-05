@@ -3,9 +3,11 @@
    ========================================================= */
 
 export const en = {
-  'meta.title': 'Joel — Front-end Developer',
+  'meta.title': 'Joel — Front-end Developer · Portfolio',
   'meta.description':
-    'Joel is a front-end developer focused on product interfaces and design systems, with the back-end depth to ship complete products. React, Astro, TypeScript and Node.js.',
+    'Portfolio of Joel, a front-end developer building fast, accessible product interfaces and design systems with React, Astro, TypeScript and Node.js.',
+  'meta.personDescription':
+    'Front-end developer with {yearsPlus} years of experience building fast, accessible product interfaces, design systems and the APIs behind them.',
   'meta.ogAltLight': 'Joel — Front-end Developer, light theme',
   'meta.ogAltDark': 'Joel — Front-end Developer, dark theme',
   skip: 'Skip to content',

@@ -22,6 +22,91 @@ const enUrl = new URL(enPath, site)
 const esUrl = new URL(esPath, site)
 const ogLightImage = new URL(`${base}og-light.png`, site)
 const ogDarkImage = new URL(`${base}og-dark.png`, site)
+const sitemapUrl = new URL(`${base}sitemap.xml`, site)
+const siteRoot = new URL(base, site)
+const websiteId = new URL('#website', siteRoot).href
+const personId = new URL('#person', siteRoot).href
+// Placeholder profiles stay out of structured data until they are replaced.
+const socialProfiles = [
+  'https://github.com/tu-usuario',
+  'https://www.linkedin.com/in/tu-usuario/'
+].filter((profile) => !profile.includes('tu-usuario'))
+const knowsAbout = isEs
+  ? [
+      'Desarrollo front-end',
+      'Interfaces de producto',
+      'Sistemas de diseño',
+      'Accesibilidad web',
+      'Rendimiento web',
+      'TypeScript',
+      'React',
+      'Astro',
+      'SolidJS',
+      'Node.js',
+      'Bun',
+      'PostgreSQL'
+    ]
+  : [
+      'Front-end development',
+      'Product interfaces',
+      'Design systems',
+      'Web accessibility',
+      'Web performance',
+      'TypeScript',
+      'React',
+      'Astro',
+      'SolidJS',
+      'Node.js',
+      'Bun',
+      'PostgreSQL'
+    ]
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: siteRoot.href,
+      name: 'Joel — Portfolio',
+      description: t(lang, 'meta.description'),
+      inLanguage: ['en', 'es'],
+      publisher: { '@id': personId }
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl.href}#webpage`,
+      url: canonicalUrl.href,
+      name: t(lang, 'meta.title'),
+      description: t(lang, 'meta.description'),
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': personId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogLightImage.href,
+        width: 1200,
+        height: 630,
+        caption: t(lang, 'meta.ogAltLight')
+      }
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Joel',
+      url: siteRoot.href,
+      jobTitle: t(lang, 'hero.spec.roleValue'),
+      description: t(lang, 'meta.personDescription'),
+      knowsAbout,
+      knowsLanguage: ['en', 'es'],
+      ...(socialProfiles.length > 0 ? { sameAs: socialProfiles } : {})
+    }
+  ]
+}
+const structuredDataJson = JSON.stringify(structuredData).replaceAll(
+  '<',
+  '\\u003c'
+)
 // Astro's script types do not include the render-blocking attribute yet.
 const renderBlocking = { blocking: 'render' } as Record<string, string>
 ---
@@ -30,10 +115,21 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Joel">
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    >
     <link rel="expect" href="#main" blocking="render">
     <title>{t(lang, 'meta.title')}</title>
     <meta name="description" content={t(lang, 'meta.description')}>
     <link rel="canonical" href={canonicalUrl.href}>
+    <link
+      rel="sitemap"
+      type="application/xml"
+      title="Sitemap"
+      href={sitemapUrl.href}
+    >
     <link rel="alternate" hreflang="en" href={enUrl.href}>
     <link rel="alternate" hreflang="es" href={esUrl.href}>
     <link rel="alternate" hreflang="x-default" href={enUrl.href}>
@@ -93,6 +189,12 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <meta name="twitter:description" content={t(lang, 'meta.description')}>
     <meta name="twitter:image" content={ogLightImage.href}>
     <meta name="twitter:image:alt" content={t(lang, 'meta.ogAltLight')}>
+
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={structuredDataJson}
+    ></script>
 
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
     <link

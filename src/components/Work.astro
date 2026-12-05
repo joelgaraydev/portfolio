@@ -1,6 +1,6 @@
 ---
 import { type Locale, t } from '../i18n'
-import { getYear, getYearsOfExperience } from '../scripts/time'
+import { getYearsOfExperience } from '../scripts/time'
 import Icon from './Icon.astro'
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
 
 const { lang = 'en' }: Props = Astro.props
 
-const year = getYear()
 const years = getYearsOfExperience()
 ---
 
@@ -277,23 +276,19 @@ const years = getYearsOfExperience()
       <div class="preview-bottom">
         <div class="preview-heading">
           <span class="preview-name" data-preview-name>
-            Campañas editoriales
+            {t(lang, 'work.case2.name')}
           </span>
-          <span class="preview-meta" data-preview-meta
-            >2022–<span data-current-year>{year}</span></span
-          >
+          <span class="preview-meta" data-preview-meta>
+            {t(lang, 'work.case2.meta')}
+          </span>
         </div>
-        <span class="preview-role" data-preview-role>Front-end + Piano.io</span>
+        <span class="preview-role" data-preview-role>
+          {t(lang, 'work.case2.previewRole')}
+        </span>
         <span class="preview-result" data-preview-result>
-          Secciones, formularios y APIs
+          {t(lang, 'work.case2.previewResult')}
         </span>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-import { initProjectPreview } from '../scripts/project-preview'
-
-initProjectPreview()
-</script>

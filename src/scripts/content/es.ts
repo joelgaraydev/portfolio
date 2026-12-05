@@ -3,9 +3,11 @@
    ========================================================= */
 
 export const es = {
-  'meta.title': 'Joel — Desarrollador Front-end',
+  'meta.title': 'Joel — Desarrollador Front-end · Portafolio',
   'meta.description':
-    'Joel es un desarrollador front-end enfocado en interfaces de producto y sistemas de diseño, con experiencia en back-end para llevar productos completos. React, Astro, TypeScript y Node.js.',
+    'Portafolio de Joel, desarrollador front-end que crea interfaces de producto rápidas y accesibles y sistemas de diseño con React, Astro, TypeScript y Node.js.',
+  'meta.personDescription':
+    'Desarrollador front-end con más de {years} años de experiencia creando interfaces de producto rápidas y accesibles, sistemas de diseño y las APIs que hay detrás.',
   'meta.ogAltLight': 'Joel — Desarrollador Front-end, tema claro',
   'meta.ogAltDark': 'Joel — Desarrollador Front-end, tema oscuro',
   skip: 'Saltar al contenido',

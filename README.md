@@ -32,8 +32,8 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 
 - Strict Astro config: `tsconfig.json` extends `astro/tsconfigs/strict`.
 - Shared locale types live in `src/scripts/types.ts`; `TranslationKey` is derived from the English dictionary so missing keys fail at compile time.
-- Each entry script initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
-- Behaviour is split by responsibility: `theme.ts`, `menu.ts` and `navigation.ts` are global; `project-preview.ts` and `console.ts` are co-located with the components that use them.
+- The client entry initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
+- Behaviour is split by responsibility: `theme.ts`, `menu.ts`, `navigation.ts`, `project-preview.ts` and `console.ts` are initialized from `main.ts`, which Astro emits as a single client entry. One entry avoids one script request per component and the shared-chunk chain between them.
 - `theme.ts` uses the View Transitions API for the circular theme reveal, falls back to an instant change when it is unavailable and respects `prefers-reduced-motion`. The reveal itself is CSS (`themes.css`); JS starts the transition, persists the choice and updates the meta tags.
 - The console validates questions with native string checks, so no validation library ships to the browser.
 - Bun runtime types come from `@types/bun`; there is no direct `@types/node` dependency.
@@ -51,6 +51,8 @@ The selector prefers the first supported language in `navigator.languages` and f
 ## CSS architecture
 
 CSS stays global, split by responsibility under `src/styles/`. It is **not** CSS Modules: the design system, theme overrides and the TypeScript modules rely on shared class names.
+
+`build.inlineStylesheets: 'always'` in `astro.config.ts` inlines the shared stylesheet into each static page, so CSS is not a render-blocking request. The site has one page per language, which makes the caching trade-off acceptable.
 
 - `global.css` only contains imports; order matters.
 - `fonts.css` declares the downloaded faces and the metric-matched local fallbacks.
@@ -90,6 +92,8 @@ src/
   pages/en/index.astro       English route (/en/)
   pages/es/index.astro       Spanish route (/es/)
   pages/llms.txt.ts          Generated /llms.txt for AI agents
+  pages/robots.txt.ts        Generated /robots.txt with the sitemap URL
+  pages/sitemap.xml.ts       Generated /sitemap.xml with hreflang alternates
   layouts/HomePage.astro     Shared page composition per locale
   layouts/BaseLayout.astro   Head, metadata, header, menu, footer, scripts
   components/                Hero, Work, About, Services, Demo, Stack, Contact
@@ -106,8 +110,8 @@ src/
     content/en.ts            English copy
     content/es.ts            Spanish copy
     assistant.ts             Scripted console answers (lazy-loaded)
-    project-preview.ts       Floating preview (co-located with Work)
-    console.ts               Interactive console (co-located with Demo)
+    project-preview.ts       Floating preview for Work
+    console.ts               Interactive console for Demo
   styles/
     global.css               Imports only (fonts first)
     fonts.css                @font-face (swap) + metric-matched fallbacks
@@ -121,7 +125,6 @@ src/
   env.d.ts
 public/
   favicon.svg
-  robots.txt
   og-light.png               1200x630 Open Graph image, light theme
   og-dark.png                1200x630 Open Graph image, dark theme
 astro.config.ts
@@ -137,7 +140,7 @@ info.md                      GitHub profile README
 - **Fonts**: replace the woff2 files in `src/assets/fonts/`, then update `src/styles/fonts.css`, the preloads in `src/layouts/BaseLayout.astro` and the fallback metrics.
 - **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
 - **Theme and layout CSS**: `src/styles/` (fonts, tokens, base, layout, sections, themes, responsive, motion).
-- **Client behaviour**: `src/scripts/` — global modules plus the co-located Work preview and Demo console.
+- **Client behaviour**: `src/scripts/` - all modules initialized from one client entry (theme, menu, navigation, Work preview and Demo console).
 - **Social preview**: `public/og-light.png` and `public/og-dark.png` (1200×630) plus the Open Graph tags in `BaseLayout.astro`. Most scrapers use the first image; the dark variant is declared as a second `og:image`.
 
 ## Deploy to GitHub Pages
@@ -155,11 +158,14 @@ The favicon, language links, canonical, hreflang tags and Open Graph image use `
 
 This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correctly when deploying through GitHub Actions. If you publish `dist/` to a branch that still runs Jekyll, add an empty `.nojekyll` so `_astro/` is not ignored.
 
+On a GitHub Pages project site (`usuario.github.io/portfolio/`), crawlers only read `/robots.txt` at the domain root, while the generated file is served at `/portfolio/robots.txt`. Submit `/portfolio/sitemap.xml` directly in Search Console, or use a custom domain or user site so `robots.txt` is served from the root.
+
 ## Notes
 
 - The light/dark preference is stored in `localStorage` once the user toggles the theme; until then it follows the system `prefers-color-scheme`. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
 - Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API and changes instantly when it is unavailable. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
-- `/llms.txt` describes the site for AI agents; `/robots.txt` allows crawling. Both are emitted at the site root at build time.
+- `/llms.txt` describes the site for AI agents. `/robots.txt` allows crawling and points to `/sitemap.xml`; the sitemap lists both language routes with `hreflang` alternates. All three are emitted at the site root at build time.
+- `BaseLayout.astro` adds localized `Person`, `WebSite` and `ProfilePage` JSON-LD. The placeholder GitHub and LinkedIn profiles are excluded from structured data until they are replaced.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
 - The console is a scripted demo: no API keys, no network requests and no data collection.
