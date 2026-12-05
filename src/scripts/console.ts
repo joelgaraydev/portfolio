@@ -8,6 +8,50 @@ import type { Locale } from './types'
 
 const MAX_QUESTION_LENGTH = 140
 
+type PreparedKey = {
+  text: string
+  singleWord: boolean
+  wordCount: number
+}
+
+type PreparedAnswer = {
+  answer: AssistantAnswer
+  keys: PreparedKey[]
+}
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function normalizeQuestion(value: string): string {
+  return normalizeText(value)
+    .replace(/\bq\b/g, 'que')
+    .replace(/\bke\b/g, 'que')
+    .replace(/\bk\b/g, 'que')
+    .replace(/\bxq\b/g, 'porque')
+    .replace(/\bporq\b/g, 'porque')
+    .replace(/\bpa\b/g, 'para')
+    .replace(/\bxa\b/g, 'para')
+}
+
+// Keys are static, so normalize them once instead of on every question.
+const preparedAnswers: PreparedAnswer[] = assistantAnswers.map((answer) => ({
+  answer,
+  keys: answer.keys
+    .map((key) => normalizeText(key))
+    .filter((key) => key.length > 0)
+    .map((key) => {
+      const wordCount = key.split(' ').length
+      return { text: key, singleWord: wordCount === 1, wordCount }
+    })
+}))
+
 export function initConsole(): void {
   const prefersReduced = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -30,51 +74,26 @@ export function initConsole(): void {
       consoleForm?.dataset.errorLong ?? 'Keep it to 140 characters or fewer.'
   }
 
-  function normalizeText(value: string): string {
-    return value
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-  }
-
-  function normalizeQuestion(value: string): string {
-    return normalizeText(value)
-      .replace(/\bq\b/g, 'que')
-      .replace(/\bke\b/g, 'que')
-      .replace(/\bk\b/g, 'que')
-      .replace(/\bxq\b/g, 'porque')
-      .replace(/\bporq\b/g, 'porque')
-      .replace(/\bpa\b/g, 'para')
-      .replace(/\bxa\b/g, 'para')
-  }
-
   function getAnswer(question: string): string {
     const normalized = normalizeQuestion(question)
     const words = normalized.split(' ').filter(Boolean)
     let best: AssistantAnswer | null = null
     let bestScore = 0
 
-    for (const entry of assistantAnswers) {
-      const score = entry.keys.reduce((total, key) => {
-        const normalizedKey = normalizeText(key)
-        if (!normalizedKey) return total
-
-        const keyWords = normalizedKey.split(' ')
-        if (keyWords.length === 1) {
-          if (!words.includes(normalizedKey)) return total
-          return total + (normalizedKey.length > 5 ? 2 : 1)
+    for (const { answer, keys } of preparedAnswers) {
+      const score = keys.reduce((total, key) => {
+        if (key.singleWord) {
+          if (!words.includes(key.text)) return total
+          return total + (key.text.length > 5 ? 2 : 1)
         }
 
-        if (!normalized.includes(normalizedKey)) return total
-        return total + keyWords.length * 2
+        if (!normalized.includes(key.text)) return total
+        return total + key.wordCount * 2
       }, 0)
 
       if (score > bestScore) {
         bestScore = score
-        best = entry
+        best = answer
       }
     }
 

@@ -138,7 +138,9 @@ export function initTheme(): void {
     revealTheme(theme, origin)
   }
 
-  applyTheme(currentTheme)
+  // Do not persist the system preference on first visit: only an explicit
+  // toggle should turn it into a stored choice.
+  applyTheme(currentTheme, { persist: false })
 
   try {
     const cleanUrl = new URL(window.location.href)
