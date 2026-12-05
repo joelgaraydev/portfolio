@@ -1,0 +1,69 @@
+/* =========================================================
+   Fonts
+   Downloaded from Google Fonts and self-hosted: latin subset
+   only, and only the cuts the site actually uses. Preloaded
+   in BaseLayout.astro. `swap` paints text immediately with
+   the fallback and swaps in the webfont when it arrives.
+   ========================================================= */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-tight-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-italic-latin.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+/* =========================================================
+   Metric-matched local fallbacks
+   Keep line boxes and rhythm close to the real faces, so the
+   swap barely moves the layout while the fonts load.
+   ========================================================= */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src:
+    local('Arial'), local('ArialMT'), local('Helvetica Neue'),
+    local('Helvetica');
+  font-weight: 100 900;
+  ascent-override: 100.5078%;
+  descent-override: 25.0256%;
+  line-gap-override: 0%;
+  size-adjust: 96.3855%;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Georgia');
+  font-style: italic;
+  font-weight: 400;
+  ascent-override: 125.3604%;
+  descent-override: 39.2543%;
+  line-gap-override: 0%;
+  size-adjust: 78.9723%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  font-weight: 400;
+  ascent-override: 102.0166%;
+  descent-override: 30.0049%;
+  line-gap-override: 0%;
+  size-adjust: 99.9837%;
+}

@@ -1,0 +1,29 @@
+import { defineConfig } from 'astro/config'
+
+// Override at build time:
+// SITE_URL="https://tu-usuario.github.io" BASE_PATH="/portfolio/" bun run build
+const site = process.env.SITE_URL ?? 'https://tu-usuario.github.io'
+const base = process.env.BASE_PATH ?? '/'
+
+export default defineConfig({
+  site,
+  base,
+  output: 'static',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: false
+    }
+  },
+  server: {
+    port: 3001
+  },
+  devToolbar: {
+    enabled: false
+  }
+  // For GitHub Pages in a repo named "portfolio", add:
+  // site: "https://tu-usuario.github.io",
+  // base: "/portfolio/",
+})

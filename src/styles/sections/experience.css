@@ -1,0 +1,53 @@
+/* =========================================================
+   Experience
+   ========================================================= */
+.experience-list {
+  border-top: 1px solid var(--line);
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: clamp(36px, 4vw, 56px) minmax(0, 1fr) minmax(
+      150px,
+      0.42fr
+    );
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
+  padding: clamp(24px, 3.2vw, 34px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-index {
+  padding-top: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.experience-body h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.experience-body p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.55;
+}
+
+.experience-tags {
+  justify-self: end;
+  padding-top: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-align: right;
+  text-transform: uppercase;
+}

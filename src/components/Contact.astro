@@ -1,0 +1,62 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-inner">
+    <div class="contact-top" data-reveal>
+      <p class="section-label section-label-light">
+        <span class="section-index">08</span>
+        <span>{t(lang, 'contact.label')}</span>
+      </p>
+      <p class="contact-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{t(lang, 'contact.status')}</span>
+      </p>
+    </div>
+
+    <h2 id="contact-title" data-reveal>
+      <Fragment set:html={t(lang, 'contact.title')} />
+    </h2>
+
+    <a class="contact-email" href="mailto:hola@joel.dev" data-reveal>
+      hola@joel.dev <span aria-hidden="true">↗</span>
+    </a>
+
+    <div class="contact-bottom" data-reveal>
+      <p>{t(lang, 'contact.copy')}</p>
+      <ul class="socials">
+        <li>
+          <a
+            href="https://github.com/tu-usuario"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/tu-usuario/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:hola@joel.dev">
+            <span>{t(lang, 'contact.email')}</span>{' '}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

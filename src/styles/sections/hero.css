@@ -1,0 +1,283 @@
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  padding-top: clamp(36px, 5.5vw, 76px);
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kicker .kicker-index {
+  color: var(--accent);
+}
+
+.kicker-muted {
+  color: var(--muted);
+}
+
+.hero-title {
+  margin-top: clamp(38px, 6.5vw, 82px);
+  font-size: clamp(3.4rem, 10.4vw, 10.5rem);
+  font-weight: 500;
+  letter-spacing: -0.058em;
+  line-height: 0.9;
+}
+
+.hero-title .line {
+  display: block;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Each word is its own clipping mask, so wraps on small screens keep
+   the stagger coherent and italic swashes never get cut off. */
+.hero-title .word {
+  display: inline-block;
+  padding: 0.12em 0.1em 0.18em;
+  margin: -0.12em -0.1em -0.18em;
+  clip-path: inset(0);
+}
+
+.hero-title .word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(140%);
+  animation: word-up 1s var(--ease) both;
+  animation-delay: calc(var(--start, 0ms) + var(--i, 0) * 60ms);
+}
+
+@keyframes word-up {
+  0% {
+    opacity: 0;
+    transform: translateY(140%);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.hero-title .accent {
+  display: inline-block;
+  font-style: normal;
+  opacity: 0;
+  transform-origin: 50% 72%;
+  animation: dot-pop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--dot-delay, 900ms);
+}
+
+@keyframes dot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) auto;
+  align-items: end;
+  gap: clamp(28px, 5vw, 80px);
+  margin-top: clamp(34px, 4.5vw, 56px);
+}
+
+.hero-lede {
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.25vw, 1.22rem);
+  line-height: 1.58;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 48px;
+  padding: 14px 18px;
+  border: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    transform 0.22s var(--ease);
+}
+
+.button .arrow {
+  font-size: 13px;
+  transition: transform 0.25s var(--ease);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.button-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-solid:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(46px, 6.5vw, 88px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-strip > div {
+  min-width: 0;
+  padding: 17px clamp(12px, 2vw, 28px) 19px 0;
+  border-right: 1px solid var(--line);
+}
+
+.spec-strip > div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.spec-strip > div:not(:first-child) {
+  padding-left: clamp(12px, 2vw, 28px);
+}
+
+.spec-strip dt {
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.spec-strip dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   Marquee
+   ========================================================= */
+.marquee {
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+}
+
+.marquee-group li {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+  padding: 15px clamp(24px, 3vw, 44px) 15px 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-group li::after {
+  content: '✳';
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+@keyframes marquee {
+  to {
+    /* One group out of the ones rendered by Hero.astro. */
+    transform: translateX(var(--marquee-shift, -50%));
+  }
+}

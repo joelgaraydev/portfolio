@@ -1,0 +1,318 @@
+/* Mobile menu dialog */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.site-menu[open] {
+  display: flex;
+  clip-path: circle(calc(hypot(100vw, 100vh) + 1px) at 100% 0);
+  transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@starting-style {
+  .site-menu[open] {
+    clip-path: circle(0 at 100% 0);
+  }
+}
+
+/* Closing keeps the dialog open while the surface collapses, then JS calls
+   close() once the transition finishes. */
+.site-menu[open][data-closing] {
+  clip-path: circle(0 at 100% 0);
+  pointer-events: none;
+  transition-duration: 0.42s;
+}
+
+/* The page behind dims and blurs in before the panel covers it. */
+.site-menu[open]::backdrop {
+  background-color: rgba(19, 18, 16, 0.4);
+  backdrop-filter: blur(4px);
+  /* Make the backdrop a non-scrollable scroll container so scroll gestures
+     over it cannot chain to the page underneath. */
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition:
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+@starting-style {
+  .site-menu[open]::backdrop {
+    background-color: rgba(19, 18, 16, 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* Content settles in behind the circular reveal. */
+.site-menu[open][data-closing]::backdrop {
+  background-color: transparent;
+  backdrop-filter: blur(0);
+}
+
+.site-menu[open] .menu-nav a,
+.site-menu[open] .site-menu-foot {
+  animation: menu-item-in 0.35s var(--ease) both;
+  animation-delay: var(--menu-item-delay, 0ms);
+}
+
+.site-menu[open] .menu-nav a:nth-child(1) {
+  --menu-item-delay: 100ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(2) {
+  --menu-item-delay: 125ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(3) {
+  --menu-item-delay: 150ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(4) {
+  --menu-item-delay: 175ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(5) {
+  --menu-item-delay: 200ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(6) {
+  --menu-item-delay: 225ms;
+}
+
+.site-menu[open] .menu-nav a:nth-child(7) {
+  --menu-item-delay: 250ms;
+}
+
+.site-menu[open] .site-menu-foot {
+  --menu-item-delay: 300ms;
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.site-menu-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 5rem;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-head-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.menu-close .menu-close-icon {
+  color: var(--accent);
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.lang-switch a {
+  position: relative;
+  padding: 4px 0;
+  color: var(--muted);
+  transition: color 0.18s ease-out;
+}
+
+.lang-switch a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease);
+}
+
+.lang-switch a:hover,
+.lang-switch a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.lang-switch > span {
+  color: var(--line-strong);
+  font-size: 8px;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    border-color 0.18s ease-out,
+    color 0.18s ease-out,
+    transform 0.25s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(-10deg);
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 13px;
+  height: 13px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.55s var(--ease);
+}
+
+.theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.35);
+}
+
+html[data-theme='dark'] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.35);
+}
+
+html[data-theme='dark'] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.menu-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.menu-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: clamp(2.3rem, 8vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  transition:
+    color 0.25s ease,
+    padding-left 0.35s var(--ease);
+}
+
+.menu-nav .menu-index {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.menu-nav a:hover {
+  padding-left: 10px;
+  color: var(--accent);
+}
+
+.menu-nav a:last-child {
+  border-bottom: 0;
+}
+
+.site-menu-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.site-menu-foot > a {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.site-menu-socials {
+  display: flex;
+  gap: 18px;
+  color: var(--muted);
+}
+
+/* Keep scroll gestures contained without touching the root overflow:
+   changing html/body overflow can jump the page scroll position. */
+.site-menu:modal {
+  overscroll-behavior: contain;
+}
+
+/* The page scrollbar keeps its space (no layout shift), but its thumb is
+   hidden while the dialog is open so it does not double up with the dialog's
+   own scrollbar. */
+html:has(.site-menu[open]) {
+  overflow-y: scroll;
+  scrollbar-color: transparent transparent;
+}
+
+html:has(.site-menu[open])::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}

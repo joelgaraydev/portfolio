@@ -1,0 +1,70 @@
+/* =========================================================
+   Tokens
+   ========================================================= */
+:root {
+  --paper: #f3f0e8;
+  --paper-2: #ece8dd;
+  --ink: #131210;
+  --muted: #6e695f;
+  --line: rgba(19, 18, 16, 0.16);
+  --line-soft: rgba(19, 18, 16, 0.09);
+  --line-strong: rgba(19, 18, 16, 0.3);
+  --paper-soft: rgba(243, 240, 232, 0.68);
+  --accent: #d63b0f;
+  --accent-light: #ff7a52;
+  --green: #2f9e6b;
+  --on-accent: #fff;
+
+  /* Contrast surfaces: dark in light mode, light in dark mode. */
+  --inverse-bg: #131210;
+  --inverse-surface: #181611;
+  --inverse-ink: #f3f0e8;
+  --inverse-ink-rgb: 243 240 232;
+  --inverse-accent: #ff7a52;
+  --inverse-accent-rgb: 255 122 82;
+  --inverse-green: #57c983;
+  --inverse-green-rgb: 87 201 131;
+  --inverse-shadow: rgba(0, 0, 0, 0.5);
+
+  --sans: 'Inter Tight', 'Inter Tight Fallback', Arial, Helvetica, sans-serif;
+  --serif:
+    'Instrument Serif', 'Instrument Serif Fallback', 'Iowan Old Style', Georgia,
+    serif;
+  --mono:
+    'JetBrains Mono', 'JetBrains Mono Fallback', 'SFMono-Regular', Consolas,
+    monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad: clamp(20px, 4.6vw, 72px);
+  --max: 1560px;
+  --header: 76px;
+
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #0f0e0c;
+  --paper-2: #16130f;
+  --ink: #f3f0e8;
+  --muted: #a39d92;
+  --line: rgba(243, 240, 232, 0.16);
+  --line-soft: rgba(243, 240, 232, 0.09);
+  --line-strong: rgba(243, 240, 232, 0.3);
+  --paper-soft: rgba(243, 240, 232, 0.68);
+  --accent: #ff6a3d;
+  --accent-light: #ff9a78;
+  --green: #4fc98a;
+  --on-accent: #111;
+
+  --inverse-bg: #f3f0e8;
+  --inverse-surface: #e8e3d7;
+  --inverse-ink: #131210;
+  --inverse-ink-rgb: 19 18 16;
+  --inverse-accent: #b5320b;
+  --inverse-accent-rgb: 181 50 11;
+  --inverse-green: #176b42;
+  --inverse-green-rgb: 23 107 66;
+  --inverse-shadow: rgba(19, 18, 16, 0.18);
+}

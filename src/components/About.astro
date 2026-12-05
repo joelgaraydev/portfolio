@@ -1,0 +1,74 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <p class="section-label">
+        <span class="section-index">03</span>
+        <span>{t(lang, 'about.label')}</span>
+      </p>
+      <p class="section-note">{t(lang, 'about.note')}</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-lead" data-reveal>
+        <h2 id="about-title">
+          <Fragment set:html={t(lang, 'about.title')} />
+        </h2>
+        <p class="about-lede">{t(lang, 'about.lede')}</p>
+      </div>
+
+      <div class="about-copy" data-reveal>
+        <p>{t(lang, 'about.p1')}</p>
+        <p>{t(lang, 'about.p2')}</p>
+        <dl class="about-facts">
+          <div>
+            <dt>{t(lang, 'about.facts.based')}</dt>
+            <dd>{t(lang, 'about.facts.remote')}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'about.facts.languages')}</dt>
+            <dd>{t(lang, 'about.facts.languagesValue')}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'about.facts.focus')}</dt>
+            <dd>{t(lang, 'about.facts.focusValue')}</dd>
+          </div>
+          <div>
+            <dt>{t(lang, 'about.facts.status')}</dt>
+            <dd>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{t(lang, 'about.facts.statusValue')}</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="principles">
+      <article class="principle" data-reveal>
+        <span class="principle-index">01</span>
+        <h3>{t(lang, 'about.principle1.title')}</h3>
+        <p>{t(lang, 'about.principle1.text')}</p>
+      </article>
+      <article class="principle" data-reveal>
+        <span class="principle-index">02</span>
+        <h3>{t(lang, 'about.principle2.title')}</h3>
+        <p>{t(lang, 'about.principle2.text')}</p>
+      </article>
+      <article class="principle" data-reveal>
+        <span class="principle-index">03</span>
+        <h3>{t(lang, 'about.principle3.title')}</h3>
+        <p>{t(lang, 'about.principle3.text')}</p>
+      </article>
+    </div>
+  </div>
+</section>

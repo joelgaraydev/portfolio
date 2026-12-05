@@ -1,0 +1,63 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+---
+
+<section
+  class="section services"
+  id="services"
+  aria-labelledby="services-title"
+>
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <p class="section-label">
+        <span class="section-index">05</span>
+        <span>{t(lang, 'services.label')}</span>
+      </p>
+      <p class="section-note">{t(lang, 'services.note')}</p>
+    </div>
+
+    <div class="split-intro" data-reveal>
+      <h2 id="services-title">
+        <Fragment set:html={t(lang, 'services.title')} />
+      </h2>
+      <p>{t(lang, 'services.intro')}</p>
+    </div>
+
+    <div class="services-grid" data-reveal>
+      <article class="service">
+        <span class="service-index">01</span>
+        <h3>{t(lang, 'services.1.title')}</h3>
+        <p>{t(lang, 'services.1.text')}</p>
+      </article>
+      <article class="service">
+        <span class="service-index">02</span>
+        <h3>{t(lang, 'services.2.title')}</h3>
+        <p>{t(lang, 'services.2.text')}</p>
+      </article>
+      <article class="service">
+        <span class="service-index">03</span>
+        <h3>{t(lang, 'services.3.title')}</h3>
+        <p>{t(lang, 'services.3.text')}</p>
+      </article>
+      <article class="service">
+        <span class="service-index">04</span>
+        <h3>{t(lang, 'services.4.title')}</h3>
+        <p>{t(lang, 'services.4.text')}</p>
+      </article>
+    </div>
+
+    <div class="services-foot" data-reveal>
+      <p>{t(lang, 'services.foot')}</p>
+      <a href="#contact">
+        <span>{t(lang, 'services.cta')}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+const base = import.meta.env.BASE_URL
+const enPath = `${base}en/`
+const esPath = `${base}es/`
+const site = Astro.site ?? Astro.url
+const enUrl = new URL(enPath, site)
+const esUrl = new URL(esPath, site)
+---
+
+<!doctype html>
+<html lang="en" data-en={enPath} data-es={esPath}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <title>Joel — Portfolio</title>
+    <link rel="alternate" hreflang="en" href={enUrl.href}>
+    <link rel="alternate" hreflang="es" href={esUrl.href}>
+    <link rel="alternate" hreflang="x-default" href={enUrl.href}>
+    <script is:inline>
+    ;(() => {
+      const root = document.documentElement
+      const enPath = root.dataset.en || '/en/'
+      const esPath = root.dataset.es || '/es/'
+      const languages = navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language]
+
+      const preferred = languages
+        .map((language) => String(language).toLowerCase())
+        .find(
+          (language) => language.startsWith('en') || language.startsWith('es')
+        )
+
+      window.location.replace(preferred?.startsWith('es') ? esPath : enPath)
+    })()
+    </script>
+    <style is:inline>
+    :root {
+      color-scheme: light dark;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Language">
+      <a href={enPath} hreflang="en" lang="en">English</a>
+      <span aria-hidden="true">/</span>
+      <a href={esPath} hreflang="es" lang="es">Español</a>
+    </nav>
+  </body>
+</html>

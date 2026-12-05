@@ -1,0 +1,115 @@
+/* =========================================================
+   Theme switch animation
+   ========================================================= */
+
+/* Let the circular reveal show the old theme through the new snapshot. The
+   animation lives in CSS so it starts with the transition and finishes with
+   it, without waiting for JavaScript. Linear keeps the sweep even and avoids
+   a slow, stuck-looking tail at the end. */
+html.theme-transition::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Radius that reaches the farthest viewport corner from the toggle, with a
+   tiny margin so subpixel rounding cannot leave a 1px sliver of the old theme. */
+html.theme-transition {
+  --vt-far-x: max(var(--vt-x), calc(100dvw - var(--vt-x)));
+  --vt-far-y: max(var(--vt-y), calc(100dvh - var(--vt-y)));
+  --vt-r: calc(hypot(var(--vt-far-x), var(--vt-far-y)) + 2px);
+}
+
+html.theme-transition::view-transition-new(root) {
+  animation: theme-reveal 420ms linear both;
+  clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Hover states and controls stay usable while the reveal runs. */
+html.theme-transition::view-transition {
+  pointer-events: none;
+}
+
+/* The page is a frozen snapshot for the duration of the transition, so any
+   CSS transition starting inside it could be captured half-way. Snap values
+   instead of capturing them mid-way. */
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: none !important;
+}
+
+/* The snapshot freezes loop animations; pause the live ones too so they do not
+   jump when the transition ends. Finite entrance animations keep running. */
+html.theme-transition .status-dot::after,
+html.theme-transition .marquee-track,
+html.theme-transition .message p.is-typing::after {
+  animation-play-state: paused;
+}
+
+/* Fallback for browsers without the View Transitions API. */
+html.theme-fallback,
+html.theme-fallback *,
+html.theme-fallback *::before,
+html.theme-fallback *::after {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    box-shadow 0.4s ease !important;
+}
+
+/* =========================================================
+   Dark theme overrides
+   ========================================================= */
+
+/* The contrast sections always render opposite to the page, so their native
+   UI (form controls, scrollbars) should follow the surface they sit on. */
+.ai,
+.contact,
+.site-footer {
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] .ai,
+html[data-theme='dark'] .contact,
+html[data-theme='dark'] .site-footer {
+  color-scheme: light;
+}
+
+/* Focus rings on contrast surfaces use the surface accent, not the page one. */
+.ai :focus-visible,
+.contact :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--inverse-accent);
+}
+
+html[data-theme='dark'] .site-header {
+  background-color: rgba(15, 14, 12, 0.82);
+}
+
+html[data-theme='dark'] .site-header.is-scrolled {
+  background-color: rgba(15, 14, 12, 0.94);
+}
+
+html[data-theme='dark'] .project:is(:hover, :focus-visible) {
+  background: #1b1813;
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .project:is(:hover, :focus-visible) .project-badge {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #111;
+}

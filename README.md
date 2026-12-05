@@ -1,0 +1,162 @@
+# Joel — Portfolio (Astro + Bun)
+
+Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**, **Bun**, route-based i18n, global CSS, self-hosted fonts and a small TypeScript layer for the theme, navigation, scroll effects and the scripted interactive console.
+
+## Commands
+
+```sh
+bun install
+bun run dev           # http://localhost:3001
+bun run check         # Astro + TypeScript diagnostics
+bun run format        # Biome: format Astro/TS/JSON/CSS
+bun run format:check  # Biome: format check
+bun run lint          # Biome: lint
+bun run lint:fix      # Biome: safe lint fixes
+bun run biome:check   # Biome: format + lint + import sorting
+bun run build         # check + static build to dist/
+bun run preview       # preview the build on port 3001
+```
+
+Port **3001** is used intentionally; port 3000 is reserved locally.
+
+## How it is built
+
+- **Astro** provides the pages, layout, components, static routes, native i18n and `ClientRouter` view transitions.
+- **Bun** installs dependencies and runs scripts.
+- **CSS custom properties** power the design system, light/dark themes and responsive layout.
+- **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
+- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, scroll progress, active navigation, scroll reveals, hash alignment, the floating project preview and the scripted console.
+- Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted console answers live in `src/scripts/assistant.ts` and ship with the client script.
+
+## TypeScript
+
+- Strict Astro config: `tsconfig.json` extends `astro/tsconfigs/strict`.
+- Shared locale types live in `src/scripts/types.ts`; `TranslationKey` is derived from the English dictionary so missing keys fail at compile time.
+- `lifecycle.ts` runs initializers on first load and after every `ClientRouter` navigation; `scroll.ts` centralizes offset-aware anchor scrolling.
+- Behaviour is split by responsibility: `theme.ts`, `menu.ts` and `navigation.ts` are global; `project-preview.ts` and `console.ts` are co-located with the components that use them.
+- `theme.ts` uses the View Transitions API for the circular theme reveal, with a crossfade fallback and `prefers-reduced-motion` support.
+- The console validates questions with native string checks, so no validation library ships to the browser.
+- Bun runtime types come from `@types/bun`; there is no direct `@types/node` dependency.
+
+## i18n
+
+Language content is route-based:
+
+- `/` — language selector: reads the browser/system language and redirects
+- `/en/` — English
+- `/es/` — Spanish
+
+The selector prefers the first supported language in `navigator.languages` and falls back to English. Both language routes are statically rendered with translated content and metadata, `<html lang>`, canonical links and `hreflang` alternates. The `EN / ES` switch is a pair of links between the routes, so the current language is shareable through the URL; no separate language preference is stored. The theme is the only client-side preference and it remains in `localStorage`.
+
+## CSS architecture
+
+CSS stays global, split by responsibility under `src/styles/`. It is **not** CSS Modules: the design system, theme overrides and the TypeScript modules rely on shared class names.
+
+- `global.css` only contains imports; order matters.
+- `fonts.css` declares the downloaded faces and the metric-matched local fallbacks.
+- `tokens.css` / `base.css` hold the design tokens and reset.
+- `layout/` contains header, menu and footer.
+- `sections/` contains one file per page section, plus shared section primitives.
+- `themes.css`, `responsive.css` and `motion.css` are cross-cutting and imported last.
+
+## Biome
+
+The project uses **Biome 2.6.9** for formatting and linting:
+
+- Config: `biome.json`
+- Scope: Astro, JS, TS, JSON and CSS.
+- Astro formatting/linting uses Biome's experimental full support (`html.experimentalFullSupportEnabled` and `html.formatter.enabled`). `astro check` still validates the Astro types.
+- Rules: single quotes, no semicolons, 80-column width, 2-space indentation, recommended lint preset.
+- Prettier is not required.
+
+## `bunfig.toml`
+
+The project respects the existing Bun configuration:
+
+- `exact = true` — pinned dependency versions.
+- `linker = "isolated"` — isolated installs.
+- `ignoreScripts = true` — no package lifecycle scripts.
+- `minimumReleaseAge = 432000` — packages must be at least 5 days old.
+- `[run] bun = true` — run scripts with Bun.
+
+Astro is pinned to **7.4.13** because `7.4.14` was blocked by the 5-day release-age rule. Keep `bun.lock` committed and check the rule before bumping Astro.
+
+## Structure
+
+```txt
+src/
+  assets/fonts/              Latin-subset woff2 files from Google Fonts
+  pages/index.astro          Language selector (/)
+  pages/en/index.astro       English route (/en/)
+  pages/es/index.astro       Spanish route (/es/)
+  layouts/HomePage.astro     Shared page composition per locale
+  layouts/BaseLayout.astro   Head, ClientRouter, header, menu, footer, scripts
+  components/                Hero, Work, About, Experience, Services, Demo, Stack, Contact
+  i18n.ts                    t(lang, key) helper + locale exports
+  scripts/
+    main.ts                  Global entry point (theme, menu, navigation)
+    lifecycle.ts             Runs init on first load + ClientRouter navigation
+    theme.ts                 Theme persistence and view-transition reveal
+    menu.ts                  Mobile dialog menu
+    navigation.ts            Header state, scroll progress, active nav, reveals
+    scroll.ts                Offset-aware anchor scrolling
+    dom.ts                   Typed query helpers
+    types.ts                 Locale type
+    translations.ts          Dictionary assembly + TranslationKey
+    content/en.ts            English copy
+    content/es.ts            Spanish copy
+    assistant.ts             Scripted console answers
+    project-preview.ts       Floating preview (co-located with Work)
+    console.ts               Interactive console (co-located with Demo)
+  styles/
+    global.css               Imports only (fonts first)
+    fonts.css                @font-face (swap) + metric-matched fallbacks
+    tokens.css               Design tokens
+    base.css                 Reset, base elements, scroll progress
+    layout/                  header.css, menu.css, footer.css
+    sections/                shared.css, hero.css, work.css, about.css, experience.css, services.css, demo.css, stack.css, contact.css
+    themes.css               Light/dark overrides
+    responsive.css           Breakpoints
+    motion.css               Reveal + reduced motion
+  env.d.ts
+public/
+  favicon.svg
+astro.config.ts
+biome.json
+bunfig.toml
+info.md                      GitHub profile README
+```
+
+## Customize
+
+- **Name / email / social links**: `src/layouts/BaseLayout.astro`, `src/components/Contact.astro`, `src/scripts/content/`, `info.md`, and the Open Graph `og:url` in `BaseLayout.astro`.
+- **Copy, console answers and build notes**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
+- **Fonts**: replace the woff2 files in `src/assets/fonts/`, then update `src/styles/fonts.css`, the preloads in `src/layouts/BaseLayout.astro` and the fallback metrics.
+- **Experience platforms**: `src/components/Experience.astro` + `src/scripts/content/` + `info.md`.
+- **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
+- **Theme and layout CSS**: `src/styles/` (fonts, tokens, base, layout, sections, themes, responsive, motion).
+- **Client behaviour**: `src/scripts/` — global modules plus the co-located Work preview and Demo console.
+- **Social preview**: Open Graph tags in `BaseLayout.astro` (add a 1200×630 image and update `og:url`).
+
+## Deploy to GitHub Pages
+
+1. Run `bun run build`. Set the public origin and, for a project site, the base path:
+
+```sh
+SITE_URL="https://usuario.github.io" BASE_PATH="/portfolio/" bun run build
+```
+
+`SITE_URL` and `BASE_PATH` are read by `astro.config.ts`; the defaults are `https://tu-usuario.github.io` and `/`. Change them before publishing, or pass them at build time.
+2. Publish the `dist/` folder.
+
+The favicon, language links, canonical, hreflang tags and Open Graph image use `import.meta.env.BASE_URL` / `Astro.site`; Astro rewrites bundled assets with the base path. With `BASE_PATH="/portfolio/"`, the language routes become `/portfolio/en/` and `/portfolio/es/`, and `/portfolio/` is the language selector.
+
+This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correctly when deploying through GitHub Actions. If you publish `dist/` to a branch that still runs Jekyll, add an empty `.nojekyll` so `_astro/` is not ignored.
+
+## Notes
+
+- The light/dark preference is stored in `localStorage`; no query parameters are used. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
+- Route changes use Astro `ClientRouter` view transitions; the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`.
+- Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
+- `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
+- The console is a scripted demo: no API keys, no network requests and no data collection.

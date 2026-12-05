@@ -1,0 +1,252 @@
+import type { Locale } from './types'
+
+export type AssistantAnswer = {
+  keys: string[]
+  text: Record<Locale, string>
+}
+
+export const assistantAnswers: AssistantAnswer[] = [
+  {
+    keys: [
+      'what does joel do',
+      'what does he do',
+      'what do you do',
+      'what is his role',
+      'what is your role',
+      'what he does',
+      'his job',
+      'your job',
+      'que hace joel',
+      'que hace',
+      'que haces',
+      'a que se dedica',
+      'se dedica',
+      'de que trabaja',
+      'en que trabaja',
+      'que trabajo hace',
+      'quien es joel',
+      'quien es',
+      'role',
+      'rol'
+    ],
+    text: {
+      en: 'Joel is a front-end developer. The interface is his core: product experiences, design systems, performance and accessibility. When a project needs it, he can also work across the API and data layer. React, Astro and TypeScript are his daily tools.',
+      es: 'Joel es desarrollador front-end. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento y accesibilidad. Cuando un proyecto lo necesita, también puede moverse por la API y la capa de datos. React, Astro y TypeScript son sus herramientas diarias.'
+    }
+  },
+  {
+    keys: [
+      'hello',
+      'hi',
+      'hey',
+      'hola',
+      'buenas',
+      'buenos dias',
+      'good morning'
+    ],
+    text: {
+      en: "Hey — good to see you here. I'm a small scripted assistant, but I can tell you what Joel does, the stack behind this site, his services or whether he's available. What do you want to know?",
+      es: 'Hola, qué gusto tenerte por aquí. Soy un asistente pequeño y guionado, pero puedo contarte qué hace Joel, el stack detrás de este sitio, sus servicios o si está disponible. ¿Qué quieres saber?'
+    }
+  },
+  {
+    keys: [
+      'what can he build',
+      'what can you build',
+      'what do you build',
+      'services',
+      'capabilities',
+      'what does he build',
+      'que construye',
+      'que puede construir',
+      'que puede hacer',
+      'que sabe hacer',
+      'servicios',
+      'capacidades',
+      'construir'
+    ],
+    text: {
+      en: 'Product interfaces, design systems, landing pages and front-end plus API work. He leads the front end and handles the back-end when the project calls for it.',
+      es: 'Interfaces de producto, sistemas de diseño, landings y trabajo front-end con apoyo de API. Se encarga del front-end y resuelve el back-end cuando el proyecto lo necesita.'
+    }
+  },
+  {
+    keys: [
+      'stack',
+      'tech',
+      'tools',
+      'technologies',
+      'react',
+      'astro',
+      'typescript',
+      'solid',
+      'tanstack',
+      'bun',
+      'language',
+      'tecnologias',
+      'herramientas',
+      'pila',
+      'con que trabaja',
+      'que tecnologias usa',
+      'con que herramientas'
+    ],
+    text: {
+      en: 'His daily stack is TypeScript, React and Astro, with SolidJS and TanStack Start when the project calls for it. On the server side: Node.js, Bun, Hono and PostgreSQL. On the editorial side: Arc XP, Piano.io and headless CMS. The tools are only half the story — accessibility, performance budgets and clean component APIs matter just as much.',
+      es: 'Su stack diario es TypeScript, React y Astro, con SolidJS y TanStack Start cuando el proyecto lo pide. Del lado del servidor: Node.js, Bun, Hono y PostgreSQL. En el lado editorial: Arc XP, Piano.io y CMS headless. Las herramientas son solo la mitad: accesibilidad, presupuestos de rendimiento y APIs de componentes limpias importan igual.'
+    }
+  },
+  {
+    keys: [
+      'this site',
+      'inside this site',
+      'the site',
+      'the build',
+      'build notes',
+      'case study',
+      'portfolio',
+      'project',
+      'work',
+      'case',
+      'built',
+      'build',
+      'site',
+      'inside',
+      'proyectos',
+      'trabajo',
+      'sitio',
+      'dentro',
+      'este sitio',
+      'dentro de este sitio',
+      'notas de build',
+      'caso de estudio'
+    ],
+    text: {
+      en: 'This page is the case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted interactive console — built with Astro and Bun, with TypeScript for the interactive parts and view transitions between pages. Scroll up to How I built it for the build notes.',
+      es: 'Esta página es el caso: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y una consola interactiva guionada, construida con Astro y Bun, con TypeScript para las partes interactivas y transiciones entre páginas. Sube a Cómo lo hice para ver las notas.'
+    }
+  },
+  {
+    keys: [
+      'ai',
+      'ia',
+      'copilot',
+      'copiloto',
+      'gpt',
+      'llm',
+      'artificial',
+      'automation',
+      'inteligencia',
+      'automatizacion',
+      'usa la ia',
+      'como usa la ia',
+      'flujo con ia',
+      'inteligencia artificial'
+    ],
+    text: {
+      en: "AI helps with exploration, scaffolding, tests and documentation. It doesn't make product decisions: architecture, accessibility and the final review stay with Joel.",
+      es: 'La IA ayuda a explorar, armar componentes, escribir tests y documentar. No toma decisiones de producto: la arquitectura, la accesibilidad y la revisión final quedan en manos de Joel.'
+    }
+  },
+  {
+    keys: [
+      'available',
+      'availability',
+      'hire',
+      'job',
+      'role',
+      'freelance',
+      'contact',
+      'email',
+      'cv',
+      'resume',
+      'curriculum',
+      'disponible',
+      'contratar',
+      'trabajar',
+      'trabaja',
+      'contacto',
+      'correo',
+      'esta disponible',
+      'puedo contratarlo',
+      'remote',
+      'remoto',
+      'remota'
+    ],
+    text: {
+      en: 'Yes — Joel is open to front-end roles and select freelance projects, and can cover the API or data layer when needed. Remote-friendly. You can ask for his CV or start a conversation at hola@joel.dev.',
+      es: 'Sí, Joel está disponible para roles front-end y proyectos freelance seleccionados, y puede cubrir la API o la capa de datos cuando hace falta. Remoto. Puedes pedir su CV o empezar una conversación en hola@joel.dev.'
+    }
+  },
+  {
+    keys: [
+      'experience',
+      'platform experience',
+      'platforms',
+      'cms',
+      'arc xp',
+      'arc',
+      'piano',
+      'piano io',
+      'paywall',
+      'paywalls',
+      'subscriptions',
+      'suscripciones',
+      'plataformas',
+      'experiencia',
+      'editorial',
+      'publishing',
+      'media'
+    ],
+    text: {
+      en: "Joel has worked on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
+      es: 'Joel ha trabajado en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
+    }
+  },
+  {
+    keys: [
+      'about',
+      'who',
+      'experience',
+      'background',
+      'biography',
+      'sobre',
+      'quien',
+      'experiencia',
+      'trayectoria'
+    ],
+    text: {
+      en: 'Joel is a front-end developer focused on the space between design and engineering. His core is the interface; when needed, he can also take the API and data layer. He cares about clean component APIs, motion with a purpose and accessibility from the first commit.',
+      es: 'Joel es un desarrollador front-end enfocado en el espacio entre diseño e ingeniería. Su fuerte es la interfaz; cuando hace falta, también puede hacerse cargo de la API y la capa de datos. Le importan las APIs de componentes limpias, el movimiento con propósito y la accesibilidad desde el primer commit.'
+    }
+  },
+  {
+    keys: [
+      'performance',
+      'accessible',
+      'accessibility',
+      'seo',
+      'speed',
+      'vitals',
+      'rendimiento',
+      'accesibilidad',
+      'optimizacion',
+      'core web vitals'
+    ],
+    text: {
+      en: 'Performance and accessibility are constraints from day one, not clean-up tasks. Think semantic HTML, keyboard-first flows, Core Web Vitals budgets and component APIs that are hard to misuse.',
+      es: 'Rendimiento y accesibilidad son restricciones desde el día uno, no tareas de limpieza. HTML semántico, flujos con teclado, presupuestos de Core Web Vitals y APIs de componentes difíciles de usar mal.'
+    }
+  },
+  {
+    keys: ['thanks', 'thank you', 'gracias', 'thx', 'te agradezco'],
+    text: {
+      en: 'Anytime. If you want to take the conversation further, the fastest route is hola@joel.dev.',
+      es: 'Cuando quieras. Si quieres llevar la conversación más lejos, la vía más rápida es hola@joel.dev.'
+    }
+  }
+]
+
+export const assistantFallback: Record<Locale, string> = {
+  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What's his stack?”, “How did you build this site?”, “What can he build?” or “Is he available?”",
+  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Cuál es su stack?», «¿Cómo hiciste este sitio?», «¿Qué puede construir?» o «¿Está disponible?».'
+}

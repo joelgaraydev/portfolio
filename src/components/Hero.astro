@@ -1,0 +1,123 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+
+const WORD_STEP = 60
+const LINE_1_START = 90
+const LINE_2_START = 260
+
+/**
+ * Wrap each word in a clipping mask so the hero reveal can be staggered.
+ * Tags and punctuation-only tokens (like the accent dot) stay untouched.
+ */
+function splitWords(html: string): { html: string; count: number } {
+  let index = 0
+  const output = html.replace(/<[^>]+>|[^\s<]+/g, (token) => {
+    if (token.startsWith('<') || !/[\p{L}\p{N}]/u.test(token)) return token
+
+    const word = `<span class="word" style="--i:${index}"><span class="word-inner">${token}</span></span>`
+    index += 1
+    return word
+  })
+
+  return { html: output, count: index }
+}
+
+const title1 = splitWords(t(lang, 'hero.title1'))
+const title2 = splitWords(t(lang, 'hero.title2'))
+const dotDelay = LINE_2_START + (title2.count - 1) * WORD_STEP + 520
+
+const marqueeItems = [
+  'React',
+  'TypeScript',
+  'Astro',
+  'SolidJS',
+  'Node.js',
+  'PostgreSQL',
+  t(lang, 'marquee.apis'),
+  t(lang, 'marquee.fullstack'),
+  t(lang, 'marquee.designSystems'),
+  t(lang, 'marquee.accessibility')
+]
+
+/**
+ * Repeat the group enough times to cover ultra-wide screens, then shift the
+ * track by exactly one group per cycle so the loop never shows a gap.
+ */
+const MARQUEE_GROUPS = 8
+const marqueeShift = `-${100 / MARQUEE_GROUPS}%`
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <p class="kicker">
+        <span class="kicker-index accent">01</span>
+        <span>{t(lang, 'hero.kicker')}</span>
+      </p>
+      <p class="kicker kicker-muted">{t(lang, 'hero.remote')}</p>
+    </div>
+
+    <h1 class="hero-title" id="hero-title" style={`--dot-delay: ${dotDelay}ms`}>
+      <span class="line" style={`--start: ${LINE_1_START}ms`}>
+        <Fragment set:html={title1.html} />
+      </span>{' '}
+      <span class="line" style={`--start: ${LINE_2_START}ms`}>
+        <Fragment set:html={title2.html} />
+      </span>
+    </h1>
+
+    <div class="hero-lower">
+      <p class="hero-lede">{t(lang, 'hero.lede')}</p>
+      <div class="hero-actions">
+        <a class="button button-solid" href="#work">
+          <span>{t(lang, 'hero.ctaWork')}</span>
+          <span class="arrow" aria-hidden="true"> ↘ </span>
+        </a>
+        <a class="button button-line" href="#ai">
+          <span>{t(lang, 'hero.ctaAI')}</span>
+          <span class="arrow" aria-hidden="true"> ✳ </span>
+        </a>
+      </div>
+    </div>
+
+    <dl class="spec-strip">
+      <div>
+        <dt>{t(lang, 'hero.spec.role')}</dt>
+        <dd>{t(lang, 'hero.spec.roleValue')}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'hero.spec.focus')}</dt>
+        <dd>{t(lang, 'hero.spec.focusValue')}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'hero.spec.stack')}</dt>
+        <dd>{t(lang, 'hero.spec.stackValue')}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'hero.spec.status')}</dt>
+        <dd>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{t(lang, 'hero.spec.statusValue')}</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" style={`--marquee-shift: ${marqueeShift}`}>
+    {Array.from({ length: MARQUEE_GROUPS }, () => (
+      <ul class="marquee-group">
+        {marqueeItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

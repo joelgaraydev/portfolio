@@ -1,0 +1,171 @@
+/* =========================================================
+   Contact
+   ========================================================= */
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(80px, 11vw, 150px);
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -20vw;
+  left: 30vw;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(
+    circle,
+    rgb(var(--inverse-accent-rgb) / 0.12),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.contact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.16);
+}
+
+.contact-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(var(--inverse-ink-rgb) / 0.72);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact h2 {
+  max-width: 16ch;
+  margin: clamp(48px, 7vw, 88px) 0 clamp(36px, 5vw, 56px);
+  font-size: clamp(3rem, 7vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.contact h2 em {
+  color: var(--inverse-accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+html[lang='es'] .contact h2 {
+  line-height: 1.16;
+}
+
+.contact-email {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.32);
+  font-size: clamp(1.5rem, 3.6vw, 3.2rem);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.contact-email span {
+  font-size: 0.55em;
+  transition: transform 0.35s var(--ease);
+}
+
+.contact-email:hover {
+  border-color: var(--inverse-accent);
+  color: var(--inverse-accent);
+}
+
+.contact-email:hover span {
+  transform: translate(5px, -5px);
+}
+
+.contact-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: clamp(64px, 9vw, 120px);
+  padding-bottom: 40px;
+}
+
+.contact-bottom p {
+  max-width: 44ch;
+  color: rgb(var(--inverse-ink-rgb) / 0.62);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+
+.socials a {
+  position: relative;
+  display: inline-flex;
+  gap: 7px;
+  padding-bottom: 4px;
+  color: rgb(var(--inverse-ink-rgb) / 0.72);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.socials a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(var(--inverse-ink-rgb) / 0.25);
+  transform: scaleX(1);
+  transform-origin: right;
+  transition:
+    background-color 0.25s ease,
+    transform 0.3s var(--ease);
+}
+
+.socials a:hover {
+  color: var(--inverse-ink);
+}
+
+.socials a:hover::after {
+  background: var(--inverse-accent);
+  transform-origin: left;
+}
+
+.contact .status-dot {
+  background: var(--inverse-green);
+}
+
+.contact .status-dot::after {
+  border-color: rgb(var(--inverse-green-rgb) / 0.4);
+}

@@ -1,0 +1,165 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <p class="section-label">
+        <span class="section-index">02</span>
+        <span>{t(lang, 'work.label')}</span>
+      </p>
+      <p class="section-note">{t(lang, 'work.note')}</p>
+    </div>
+
+    <div class="split-intro" data-reveal>
+      <h2 id="work-title">
+        <Fragment set:html={t(lang, 'work.title')} />
+      </h2>
+      <p>{t(lang, 'work.intro')}</p>
+    </div>
+
+    <div class="project-list" data-reveal>
+      <article
+        class="project"
+        data-accent="#ff4a1c"
+        data-visual="dashboard"
+        data-index="01"
+        data-name-en="Design system"
+        data-name-es="Sistema de diseño"
+        data-meta="CSS"
+      >
+        <span class="project-index" aria-hidden="true"> 01 </span>
+        <span class="project-body">
+          <span class="project-name">{t(lang, 'work.build1.name')}</span>
+          <span class="project-desc">{t(lang, 'work.build1.desc')}</span>
+          <span class="project-tags">{t(lang, 'work.build1.tags')}</span>
+        </span>
+        <span class="project-end">
+          <span class="project-meta">CSS</span>
+          <span class="project-badge" aria-hidden="true"> ✳ </span>
+        </span>
+      </article>
+
+      <article
+        class="project"
+        data-accent="#2b57ff"
+        data-visual="commerce"
+        data-index="02"
+        data-name-en="Bilingual architecture"
+        data-name-es="Arquitectura bilingüe"
+        data-meta="EN / ES"
+      >
+        <span class="project-index" aria-hidden="true"> 02 </span>
+        <span class="project-body">
+          <span class="project-name">{t(lang, 'work.build2.name')}</span>
+          <span class="project-desc">{t(lang, 'work.build2.desc')}</span>
+          <span class="project-tags">{t(lang, 'work.build2.tags')}</span>
+        </span>
+        <span class="project-end">
+          <span class="project-meta">EN / ES</span>
+          <span class="project-badge" aria-hidden="true"> ✳ </span>
+        </span>
+      </article>
+
+      <article
+        class="project"
+        data-accent="#6a4cff"
+        data-visual="editor"
+        data-index="03"
+        data-name-en="Interactive console"
+        data-name-es="Consola interactiva"
+        data-meta="TS"
+      >
+        <span class="project-index" aria-hidden="true"> 03 </span>
+        <span class="project-body">
+          <span class="project-name">{t(lang, 'work.build3.name')}</span>
+          <span class="project-desc">{t(lang, 'work.build3.desc')}</span>
+          <span class="project-tags">{t(lang, 'work.build3.tags')}</span>
+        </span>
+        <span class="project-end">
+          <span class="project-meta">TS</span>
+          <span class="project-badge" aria-hidden="true"> ✳ </span>
+        </span>
+      </article>
+
+      <article
+        class="project"
+        data-accent="#2f9e6b"
+        data-visual="dashboard"
+        data-index="04"
+        data-name-en="Astro + Bun"
+        data-name-es="Astro + Bun"
+        data-meta="SSG"
+      >
+        <span class="project-index" aria-hidden="true"> 04 </span>
+        <span class="project-body">
+          <span class="project-name">{t(lang, 'work.build4.name')}</span>
+          <span class="project-desc">{t(lang, 'work.build4.desc')}</span>
+          <span class="project-tags">{t(lang, 'work.build4.tags')}</span>
+        </span>
+        <span class="project-end">
+          <span class="project-meta">SSG</span>
+          <span class="project-badge" aria-hidden="true"> ✳ </span>
+        </span>
+      </article>
+    </div>
+
+    <div class="build-facts" data-reveal>
+      <div class="build-fact">
+        <strong>0</strong>
+        <span>{t(lang, 'work.fact1.label')}</span>
+      </div>
+      <div class="build-fact">
+        <strong>2</strong>
+        <span>{t(lang, 'work.fact2.label')}</span>
+      </div>
+      <div class="build-fact">
+        <strong>1</strong>
+        <span>{t(lang, 'work.fact3.label')}</span>
+      </div>
+      <div class="build-fact">
+        <strong>0</strong>
+        <span>{t(lang, 'work.fact4.label')}</span>
+      </div>
+    </div>
+
+    <div class="work-foot" data-reveal>
+      <p>{t(lang, 'work.more')}</p>
+      <a href="#contact">
+        <span>{t(lang, 'work.ask')}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="project-preview" data-preview aria-hidden="true">
+    <div class="preview-card">
+      <div class="preview-top">
+        <span data-preview-index>01</span>
+        <span>{t(lang, 'work.previewLabel')}</span>
+      </div>
+      <div class="preview-art">
+        <span class="preview-initial" data-preview-initial> D </span>
+        <span class="preview-grid" aria-hidden="true"></span>
+      </div>
+      <div class="preview-bottom">
+        <span data-preview-name>Design system</span>
+        <span data-preview-meta>CSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+import { onPageLoad } from '../scripts/lifecycle'
+import { initProjectPreview } from '../scripts/project-preview'
+
+onPageLoad(initProjectPreview)
+</script>

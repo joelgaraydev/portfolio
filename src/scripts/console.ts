@@ -1,0 +1,224 @@
+import {
+  type AssistantAnswer,
+  assistantAnswers,
+  assistantFallback
+} from './assistant'
+import { $, $$ } from './dom'
+import type { Locale } from './types'
+
+const MAX_QUESTION_LENGTH = 140
+
+export function initConsole(): void {
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+  const currentLanguage: Locale =
+    document.documentElement.lang === 'es' ? 'es' : 'en'
+
+  const consoleForm = $<HTMLFormElement>('[data-console-form]')
+  const consoleInput = $<HTMLInputElement>('#ask')
+  const consoleLog = $<HTMLElement>('[data-console-log]')
+  const consoleLive = $<HTMLElement>('[data-console-live]')
+  const consoleError = $<HTMLElement>('[data-console-error]')
+  const promptButtons = $$<HTMLButtonElement>('[data-prompt-en]')
+  // UI strings live in the markup so the full EN/ES dictionaries stay out of
+  // the client bundle. The console only needs these three labels.
+  const strings = {
+    you: consoleForm?.dataset.you ?? 'You',
+    required: consoleForm?.dataset.errorRequired ?? 'Type a question first.',
+    long:
+      consoleForm?.dataset.errorLong ?? 'Keep it to 140 characters or fewer.'
+  }
+
+  function normalizeText(value: string): string {
+    return value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  }
+
+  function normalizeQuestion(value: string): string {
+    return normalizeText(value)
+      .replace(/\bq\b/g, 'que')
+      .replace(/\bke\b/g, 'que')
+      .replace(/\bk\b/g, 'que')
+      .replace(/\bxq\b/g, 'porque')
+      .replace(/\bporq\b/g, 'porque')
+      .replace(/\bpa\b/g, 'para')
+      .replace(/\bxa\b/g, 'para')
+  }
+
+  function getAnswer(question: string): string {
+    const normalized = normalizeQuestion(question)
+    const words = normalized.split(' ').filter(Boolean)
+    let best: AssistantAnswer | null = null
+    let bestScore = 0
+
+    for (const entry of assistantAnswers) {
+      const score = entry.keys.reduce((total, key) => {
+        const normalizedKey = normalizeText(key)
+        if (!normalizedKey) return total
+
+        const keyWords = normalizedKey.split(' ')
+        if (keyWords.length === 1) {
+          if (!words.includes(normalizedKey)) return total
+          return total + (normalizedKey.length > 5 ? 2 : 1)
+        }
+
+        if (!normalized.includes(normalizedKey)) return total
+        return total + keyWords.length * 2
+      }, 0)
+
+      if (score > bestScore) {
+        bestScore = score
+        best = entry
+      }
+    }
+
+    if (best) return best.text[currentLanguage] || best.text.en
+    return assistantFallback[currentLanguage] || assistantFallback.en
+  }
+
+  function setQuestionError(message: string | null): void {
+    if (!consoleInput) return
+
+    if (consoleError) consoleError.textContent = message ?? ''
+
+    if (message) {
+      consoleInput.setAttribute('aria-invalid', 'true')
+      consoleInput.setAttribute('aria-describedby', 'ask-error')
+      consoleInput.focus({ preventScroll: true })
+      return
+    }
+
+    consoleInput.setAttribute('aria-invalid', 'false')
+    consoleInput.removeAttribute('aria-describedby')
+  }
+
+  function appendMessage(
+    role: 'user' | 'bot',
+    text: string
+  ): HTMLParagraphElement {
+    const wrapper = document.createElement('div')
+    wrapper.className = `message message-${role}`
+
+    const label = document.createElement('span')
+    label.className = 'message-label'
+    label.textContent = role === 'user' ? strings.you : 'Joel.ai'
+
+    const bubble = document.createElement('p')
+    bubble.textContent = text
+
+    wrapper.append(label, bubble)
+    consoleLog?.append(wrapper)
+    if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
+
+    return bubble
+  }
+
+  function typeText(element: HTMLElement, text: string): Promise<void> {
+    if (prefersReduced) {
+      element.textContent = text
+      element.classList.remove('is-typing')
+      return Promise.resolve()
+    }
+
+    return new Promise((resolve) => {
+      let index = 0
+      const step = Math.max(1, Math.ceil(text.length / 130))
+
+      element.classList.add('is-typing')
+
+      const timer = window.setInterval(() => {
+        index = Math.min(text.length, index + step)
+        element.textContent = text.slice(0, index)
+        if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
+
+        if (index >= text.length) {
+          window.clearInterval(timer)
+          element.classList.remove('is-typing')
+          resolve()
+        }
+      }, 18)
+    })
+  }
+
+  let consoleBusy = false
+
+  function setConsoleBusy(state: boolean): void {
+    consoleBusy = state
+    if (consoleInput) consoleInput.disabled = state
+    const submit = consoleForm?.querySelector<HTMLButtonElement>(
+      'button[type="submit"]'
+    )
+    if (submit) submit.disabled = state
+    promptButtons.forEach((button) => {
+      button.disabled = state
+    })
+  }
+
+  async function askConsole(question: string): Promise<void> {
+    const clean = String(question || '').trim()
+    if (!clean || consoleBusy || !consoleForm || !consoleInput || !consoleLog) {
+      return
+    }
+
+    setConsoleBusy(true)
+    appendMessage('user', clean)
+    consoleInput.value = ''
+
+    const answer = getAnswer(clean)
+    const bubble = appendMessage('bot', '')
+    bubble.classList.add('is-typing')
+
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 380))
+    await typeText(bubble, answer)
+
+    if (consoleLive) consoleLive.textContent = `Joel.ai: ${answer}`
+
+    setConsoleBusy(false)
+    consoleInput.focus({ preventScroll: true })
+  }
+
+  if (!consoleForm || !consoleInput) return
+
+  consoleForm.addEventListener('submit', (event) => {
+    event.preventDefault()
+
+    const clean = consoleInput.value.trim()
+    if (!clean) {
+      setQuestionError(strings.required)
+      return
+    }
+
+    if (clean.length > MAX_QUESTION_LENGTH) {
+      setQuestionError(strings.long)
+      return
+    }
+
+    setQuestionError(null)
+    askConsole(clean)
+  })
+
+  consoleInput.addEventListener('input', () => {
+    if (consoleInput.getAttribute('aria-invalid') === 'true') {
+      setQuestionError(null)
+    }
+  })
+
+  promptButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const question =
+        (currentLanguage === 'es'
+          ? button.dataset.promptEs
+          : button.dataset.promptEn) ||
+        button.textContent ||
+        ''
+      setQuestionError(null)
+      askConsole(question)
+    })
+  })
+}

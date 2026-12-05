@@ -1,0 +1,67 @@
+/* =========================================================
+   Reveal on scroll
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-init [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.85s var(--ease),
+      transform 0.85s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* 55ms per sibling, capped at 220ms. */
+  .reveal-init [data-reveal]:nth-child(2) {
+    --reveal-delay: 55ms;
+  }
+
+  .reveal-init [data-reveal]:nth-child(3) {
+    --reveal-delay: 110ms;
+  }
+
+  .reveal-init [data-reveal]:nth-child(4) {
+    --reveal-delay: 165ms;
+  }
+
+  .reveal-init [data-reveal]:nth-child(n + 5) {
+    --reveal-delay: 220ms;
+  }
+
+  .reveal-init [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-title .word-inner,
+  .hero-title .accent {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .project-preview {
+    display: none;
+  }
+}

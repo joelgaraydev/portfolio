@@ -1,0 +1,200 @@
+/* =========================================================
+   Portfolio copy — English / Español
+   ========================================================= */
+
+export const en = {
+  'meta.title': 'Joel — Front-end Developer',
+  'meta.description':
+    'Joel is a front-end developer focused on product interfaces and design systems, with back-end range to ship complete apps. React, Astro, TypeScript and Node.js.',
+  skip: 'Skip to content',
+
+  'nav.work': 'Work',
+  'nav.about': 'About',
+  'nav.experience': 'Experience',
+  'nav.services': 'Services',
+  'nav.demo': 'Demo',
+  'nav.stack': 'Stack',
+  'nav.contact': 'Contact',
+  'nav.talk': "Let's talk",
+  'nav.menu': 'Menu',
+  'nav.close': 'Close',
+  'common.openToWork': 'Open to work',
+
+  'aria.language': 'Language',
+  'aria.theme': 'Dark mode',
+  'aria.primary': 'Primary',
+  'aria.mobile': 'Mobile',
+  'aria.navigation': 'Navigation',
+  'aria.home': 'Joel — home',
+  'aria.closeMenu': 'Close menu',
+  'aria.consoleLog': 'Portfolio assistant conversation',
+  'aria.ask': 'Ask a question about Joel',
+  'aria.send': 'Send question',
+
+  'hero.kicker': 'Front-end developer · Interfaces & APIs',
+  'hero.remote': 'Remote-first · Open worldwide',
+  'hero.title1': 'Precise interface',
+  'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
+  'hero.lede':
+    "I'm Joel, a front-end developer. I build fast, accessible product interfaces, and I also work on the API and database.",
+  'hero.ctaWork': 'How I built it',
+  'hero.ctaAI': 'Talk to Joel.ai',
+  'hero.spec.role': 'Role',
+  'hero.spec.roleValue': 'Front-end developer',
+  'hero.spec.focus': 'Focus',
+  'hero.spec.focusValue': 'Product interfaces & design systems',
+  'hero.spec.stack': 'Stack',
+  'hero.spec.stackValue': 'React · Astro · Node · PostgreSQL',
+  'hero.spec.status': 'Status',
+  'hero.spec.statusValue': 'Open to work',
+
+  'marquee.accessibility': 'Accessibility',
+  'marquee.apis': 'APIs',
+  'marquee.fullstack': 'Full-stack',
+  'marquee.designSystems': 'Design systems',
+
+  'work.label': 'How I built it',
+  'work.note': '2026 · Build notes',
+  'work.title': 'This site is<br><em>the case study.</em>',
+  'work.intro':
+    "This page doesn't describe the work — it demonstrates it. A design system with a point of view, a bilingual architecture and an interactive console that lives entirely in your browser.",
+  'work.build1.name': 'Design system',
+  'work.build1.desc':
+    'A custom type scale, spacing and color system built with CSS custom properties — light and dark themes, self-hosted fonts and a circular theme transition. No UI component library.',
+  'work.build1.tags': 'CSS · Design tokens · Typography',
+  'work.build2.name': 'Bilingual architecture',
+  'work.build2.desc':
+    'Every string, meta tag, aria-label and console reply switches between English and Spanish. Two static routes share one layout, and the root detects the browser language.',
+  'work.build2.tags': 'Astro · i18n · Accessibility',
+  'work.build3.name': 'Interactive console',
+  'work.build3.desc':
+    'A scripted assistant that matches keywords in two languages, types its answers and never sends a byte outside your browser.',
+  'work.build3.tags': 'TypeScript · UX · Accessibility',
+  'work.build4.name': 'Astro + Bun',
+  'work.build4.desc':
+    'The site is built with Astro and Bun, shipped as static HTML, with route-based view transitions and a small TypeScript bundle for the interactive parts.',
+  'work.build4.tags': 'Astro · Bun · Static build',
+  'work.previewLabel': 'How I built it',
+  'work.more': 'No templates. No page builders. Built from scratch.',
+  'work.ask': 'Ask me about the build',
+  'work.fact1.label': 'Component libraries',
+  'work.fact2.label': 'Languages',
+  'work.fact3.label': 'Interactive demo',
+  'work.fact4.label': 'API keys',
+
+  'about.label': 'About',
+  'about.note': 'Front-end, end to end',
+  'about.title': 'Design-minded.<br><em>Performance-obsessed.</em>',
+  'about.lede':
+    "I take products from a rough idea to a working interface — and I'm comfortable in the API and data layer when the product needs it.",
+  'about.p1':
+    'My job starts where the mockup ends. I build the component system, care about clean component APIs, motion with a purpose and accessibility from the first commit.',
+  'about.p2':
+    'I like systems that scale and pages that load fast. My core is the browser; when a feature needs it, I can also move through the API and the database.',
+  'about.facts.based': 'Based',
+  'about.facts.remote': 'Remote-first',
+  'about.facts.languages': 'Languages',
+  'about.facts.languagesValue': 'English · Spanish',
+  'about.facts.focus': 'Focus',
+  'about.facts.focusValue':
+    'Product interfaces · Design systems · APIs when needed',
+  'about.facts.status': 'Status',
+  'about.facts.statusValue': 'Open to front-end roles',
+  'about.principle1.title': 'Performance is a feature',
+  'about.principle1.text':
+    'Perceived speed is part of the design. I protect it with lean bundles, sensible caching and Core Web Vitals budgets.',
+  'about.principle2.title': 'Accessibility by default',
+  'about.principle2.text':
+    'Semantic HTML, keyboard flows and contrast are the baseline. If it only works with a mouse, it does not work.',
+  'about.principle3.title': 'The details are the product',
+  'about.principle3.text':
+    'The last 10% is what makes an interface feel finished. I sweat the spacing, states, motion and edge cases.',
+
+  'experience.label': 'Experience',
+  'experience.note': 'Editorial & subscriptions',
+  'experience.title': "Platforms where<br><em>I've built.</em>",
+  'experience.intro':
+    'Editorial and subscription products where the CMS, the paywall and the front end have to work as one.',
+  'experience.arcxp.text':
+    'CMS-driven front ends: content models, editorial workflows and component integration.',
+  'experience.arcxp.tags': 'CMS · Editorial · Content APIs',
+  'experience.piano.text':
+    'Paywalls, entitlements and subscription flows for editorial products.',
+  'experience.piano.tags': 'Paywall · Subscriptions · Auth',
+  'experience.cms.text':
+    'Headless CMS and content APIs: from content models to the last component.',
+  'experience.cms.tags': 'CMS · Content modeling · API',
+
+  'services.label': 'Services',
+  'services.note': 'For teams & freelance',
+  'services.title': 'What I can<br><em>help with.</em>',
+  'services.intro':
+    'I lead the front end and step into the API or database when the product needs it.',
+  'services.1.title': 'Product interfaces',
+  'services.1.text':
+    'Dashboards, tools and flows that feel fast, clear and finished.',
+  'services.2.title': 'Front-end + API',
+  'services.2.text':
+    'The API and data layer behind the interface: auth, data modeling and deployment when the project calls for it.',
+  'services.3.title': 'Landing pages & sites',
+  'services.3.text':
+    'Responsive, editorial sites built for speed, SEO and conversion.',
+  'services.4.title': 'Design systems',
+  'services.4.text':
+    'Tokens, components and documentation that keep a product consistent as it grows.',
+  'services.foot': 'Performance and accessibility are part of every build.',
+  'services.cta': "Tell me what you're building",
+
+  'ai.label': 'Interactive demo',
+  'ai.title': 'A demo,<br><em>not a promise.</em>',
+  'ai.lede':
+    'A small scripted assistant that answers questions about Joel, the site and the stack. No backend, no API keys and no data leaves your browser. The point is the interface around it.',
+  'ai.step1.title': 'The constraint',
+  'ai.step1.text':
+    'No model, no backend, no keys. Just a small scripted demo that runs entirely in the browser.',
+  'ai.step2.title': 'The interface',
+  'ai.step2.text':
+    'Typed answers, quick prompts and a live region so the conversation works for everyone.',
+  'ai.step3.title': 'The result',
+  'ai.step3.text':
+    "A useful answer in seconds. When it doesn't know, it says so and points you somewhere useful.",
+  'ai.console.title': 'joel.ai / scripted demo',
+  'ai.console.ready': 'ready',
+  'ai.greeting':
+    "Hi — I'm a small scripted demo. Ask me what Joel does, his stack, this site, services or availability.",
+  'ai.you': 'You',
+  'ai.prompt.role': 'What he does',
+  'ai.prompt.stack': 'His stack',
+  'ai.prompt.work': 'How I built it',
+  'ai.prompt.services': 'Services',
+  'ai.prompt.experience': 'Experience',
+  'ai.prompt.availability': 'Availability',
+  'ai.placeholder': 'Ask what he does, his stack, services or availability...',
+  'ai.note': 'Scripted demo · no API keys · nothing leaves your browser',
+  'ai.error.required': 'Type a question first.',
+  'ai.error.long': 'Keep it to 140 characters or fewer.',
+
+  'stack.label': 'Toolkit',
+  'stack.note': 'Chosen for the long run',
+  'stack.title': "Tools change.<br><em>Fundamentals don't.</em>",
+  'stack.intro':
+    'A practical stack, chosen for speed, maintainability and a developer experience that does not get in the way.',
+  'stack.languages': 'Languages',
+  'stack.frameworks': 'Frameworks',
+  'stack.runtime': 'Runtime & data',
+  'stack.platforms': 'Platforms',
+  'stack.craft': 'Craft',
+  'stack.accessibility': 'Accessibility',
+  'stack.aiPairing': 'AI pair programming',
+  'stack.footer':
+    'Also in the loop: design systems, motion, testing, performance budgets and Core Web Vitals.',
+
+  'contact.label': 'Contact',
+  'contact.status': 'Open to work',
+  'contact.title': 'Have a product<br><em>to ship?</em>',
+  'contact.copy':
+    'Available for full-time front-end roles, plus select freelance projects. Comfortable going into the API and data layer when needed. Remote-first. CV available on request.',
+  'contact.email': 'Email',
+  'footer.backTop': 'Back to top ↑',
+  'footer.credit': 'Designed and built with care.'
+} as const

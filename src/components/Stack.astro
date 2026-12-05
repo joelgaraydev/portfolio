@@ -1,0 +1,86 @@
+---
+import { type Locale, t } from '../i18n'
+
+interface Props {
+  lang?: Locale
+}
+
+const { lang = 'en' }: Props = Astro.props
+---
+
+<section class="section stack" id="stack" aria-labelledby="stack-title">
+  <div class="section-inner">
+    <div class="section-head" data-reveal>
+      <p class="section-label">
+        <span class="section-index">07</span>
+        <span>{t(lang, 'stack.label')}</span>
+      </p>
+      <p class="section-note">{t(lang, 'stack.note')}</p>
+    </div>
+
+    <div class="split-intro" data-reveal>
+      <h2 id="stack-title">
+        <Fragment set:html={t(lang, 'stack.title')} />
+      </h2>
+      <p>{t(lang, 'stack.intro')}</p>
+    </div>
+
+    <div class="stack-rows" data-reveal>
+      <div class="stack-row">
+        <h3>{t(lang, 'stack.languages')}</h3>
+        <ul class="stack-items">
+          <li>TypeScript</li>
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS / SCSS</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <h3>{t(lang, 'stack.frameworks')}</h3>
+        <ul class="stack-items">
+          <li>React</li>
+          <li>Astro</li>
+          <li>SolidJS</li>
+          <li>TanStack Start</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <h3>{t(lang, 'stack.runtime')}</h3>
+        <ul class="stack-items">
+          <li>Node.js</li>
+          <li>Bun</li>
+          <li>Hono</li>
+          <li>Express</li>
+          <li>PostgreSQL</li>
+          <li>SQLite</li>
+          <li>MongoDB</li>
+          <li>Drizzle</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <h3>{t(lang, 'stack.platforms')}</h3>
+        <ul class="stack-items">
+          <li>Arc XP</li>
+          <li>Piano.io</li>
+          <li>Headless CMS</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <h3>{t(lang, 'stack.craft')}</h3>
+        <ul class="stack-items">
+          <li>Git</li>
+          <li>Docker</li>
+          <li>Vite</li>
+          <li>Jest</li>
+          <li>Figma</li>
+          <li>{t(lang, 'stack.accessibility')}</li>
+          <li>{t(lang, 'stack.aiPairing')}</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="stack-note" data-reveal>
+      {t(lang, 'stack.footer')}
+    </p>
+  </div>
+</section>
