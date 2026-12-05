@@ -106,9 +106,12 @@
   }
 }
 
+/* Let the dialog scroll in short landscape viewports instead of squeezing
+   the header and footer as flex items. */
 .site-menu-inner {
   display: flex;
   flex-direction: column;
+  align-self: flex-start;
   width: 100%;
   max-width: var(--max);
   min-height: 100svh;
@@ -116,12 +119,18 @@
   padding: 0 var(--pad);
 }
 
+/* Keep the close control visible while the menu scrolls in landscape. */
 .site-menu-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   height: var(--header);
   border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .menu-close {
@@ -130,6 +139,7 @@
   justify-content: flex-end;
   gap: 8px;
   min-width: 5rem;
+  padding: 10px 0;
   font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.12em;
@@ -289,6 +299,7 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 
 .site-menu-foot {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
