@@ -1,5 +1,6 @@
 import type { AssistantAnswer } from './assistant'
 import { $, $$ } from './dom'
+import { fillTime } from './time'
 import type { Locale } from './types'
 
 const MAX_QUESTION_LENGTH = 140
@@ -76,6 +77,8 @@ export function initConsole(): void {
   const consoleLive = $<HTMLElement>('[data-console-live]')
   const consoleError = $<HTMLElement>('[data-console-error]')
   const promptButtons = $$<HTMLButtonElement>('[data-prompt-en]')
+  const promptsScroll = $<HTMLElement>('[data-console-prompts]')
+  const promptsTrack = $<HTMLElement>('[data-console-prompts-track]')
   // UI strings live in the markup so the full EN/ES dictionaries stay out of
   // the client bundle. The console only needs these three labels.
   const strings = {
@@ -112,8 +115,26 @@ export function initConsole(): void {
       }
     }
 
-    if (best) return best.text[currentLanguage] || best.text.en
-    return assistantFallback[currentLanguage] || assistantFallback.en
+    if (best) {
+      return fillTime(best.text[currentLanguage] || best.text.en)
+    }
+    return fillTime(assistantFallback[currentLanguage] || assistantFallback.en)
+  }
+
+  // Only show the edge fades when the suggestion row can actually scroll,
+  // and drop the one on the side the user has already reached.
+  function updatePromptsScrollState(): void {
+    if (!promptsScroll || !promptsTrack) return
+
+    const maxScroll = promptsTrack.scrollWidth - promptsTrack.clientWidth
+    const scrollLeft = promptsTrack.scrollLeft
+
+    promptsScroll.classList.toggle('is-overflowing', maxScroll > 1)
+    promptsScroll.classList.toggle('is-scrolled', scrollLeft > 1)
+    promptsScroll.classList.toggle(
+      'is-at-end',
+      maxScroll <= 1 || scrollLeft >= maxScroll - 1
+    )
   }
 
   function setQuestionError(message: string | null): void {
@@ -227,6 +248,15 @@ export function initConsole(): void {
   }
 
   if (!consoleForm || !consoleInput) return
+
+  if (promptsScroll && promptsTrack) {
+    updatePromptsScrollState()
+    promptsTrack.addEventListener('scroll', updatePromptsScrollState, {
+      passive: true
+    })
+    window.addEventListener('resize', updatePromptsScrollState)
+    document.fonts.ready.then(updatePromptsScrollState).catch(() => {})
+  }
 
   const consoleRoot = consoleForm.closest<HTMLElement>('.console')
   const warmAssistant = (): void => {

@@ -3,6 +3,7 @@ import instrumentSerifItalicFont from '../assets/fonts/instrument-serif-italic-l
 import interTightFont from '../assets/fonts/inter-tight-latin.woff2?url'
 import jetBrainsMonoFont from '../assets/fonts/jetbrains-mono-latin.woff2?url'
 import '../styles/global.css'
+import Icon from '../components/Icon.astro'
 import { type Locale, t } from '../i18n'
 
 interface Props {
@@ -48,6 +49,27 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
       media="(prefers-color-scheme: dark)"
     >
     <meta name="color-scheme" content="light dark">
+    <!-- Paint the canvas before the stylesheet resolves; the theme script
+         runs right after and overrides this with the stored choice. -->
+    <style is:inline>
+    html {
+      background-color: #f3f0e8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #0f0e0c;
+      }
+    }
+
+    html[data-theme='light'] {
+      background-color: #f3f0e8;
+    }
+
+    html[data-theme='dark'] {
+      background-color: #0f0e0c;
+    }
+    </style>
 
     <meta property="og:title" content={t(lang, 'meta.title')}>
     <meta property="og:description" content={t(lang, 'meta.description')}>
@@ -156,7 +178,9 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
           </a>
           <a class="header-cta" href="mailto:hola@joel.dev">
             <span>{t(lang, 'nav.talk')}</span>
-            <span class="arrow" aria-hidden="true"> ↗ </span>
+            <span class="arrow" aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+            </span>
           </a>
           <nav class="lang-switch" aria-label={t(lang, 'aria.language')}>
             <a
@@ -292,7 +316,17 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
               aria-label={t(lang, 'aria.closeMenu')}
             >
               <span class="menu-close-label">{t(lang, 'nav.close')}</span>
-              <span class="menu-close-icon" aria-hidden="true"> ✕ </span>
+              <svg
+                class="menu-close-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              </svg>
             </button>
           </div>
         </div>
@@ -330,14 +364,16 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
               target="_blank"
               rel="noreferrer"
             >
-              GitHub ↗
+              <span>GitHub</span>
+              <Icon name="arrow-up-right" size={12} />
             </a>
             <a
               href="https://www.linkedin.com/in/tu-usuario/"
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn ↗
+              <span>LinkedIn</span>
+              <Icon name="arrow-up-right" size={12} />
             </a>
           </div>
         </div>
@@ -351,10 +387,13 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <footer class="site-footer">
       <div class="site-footer-inner">
         <p>
-          © {year} Joel.{' '}
+          © <span data-current-year>{year}</span> Joel.{' '}
           <span>{t(lang, 'footer.credit')}</span>
         </p>
-        <a href="#top">{t(lang, 'footer.backTop')}</a>
+        <a class="footer-top" href="#top">
+          <span>{t(lang, 'footer.backTop')}</span>
+          <Icon name="arrow-up" size={13} />
+        </a>
       </div>
     </footer>
 

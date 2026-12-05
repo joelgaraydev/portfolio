@@ -84,6 +84,9 @@ export function initMenu(): void {
   menuButton.addEventListener('click', () => {
     if (menu.open) return
     pendingHash = null
+    $$<HTMLAnchorElement>('.menu-nav a', menu).forEach((link) => {
+      link.classList.remove('is-chosen')
+    })
     lockPageScroll()
     menu.showModal()
     setMenuState(true)
@@ -121,8 +124,16 @@ export function initMenu(): void {
   $$<HTMLAnchorElement>('a', menu).forEach((link) => {
     link.addEventListener('click', () => {
       const href = link.getAttribute('href')
-      if (href?.startsWith('#') && href.length > 1) pendingHash = href
-      menu.close()
+
+      if (!href?.startsWith('#') || href.length <= 1) {
+        menu.close()
+        return
+      }
+
+      pendingHash = href
+      // Confirmation state on the chosen row while the dialog collapses.
+      link.classList.add('is-chosen')
+      closeMenu()
     })
   })
 }

@@ -1,5 +1,6 @@
 ---
 import { type Locale, t } from '../i18n'
+import Icon from './Icon.astro'
 
 interface Props {
   lang?: Locale
@@ -26,7 +27,10 @@ const { lang = 'en' }: Props = Astro.props
     </h2>
 
     <a class="contact-email" href="mailto:hola@joel.dev" data-reveal>
-      hola@joel.dev <span aria-hidden="true">↗</span>
+      hola@joel.dev
+      <span aria-hidden="true">
+        <Icon name="arrow-up-right" size={30} />
+      </span>
     </a>
 
     <div class="contact-bottom" data-reveal>
@@ -38,7 +42,10 @@ const { lang = 'en' }: Props = Astro.props
             target="_blank"
             rel="noreferrer"
           >
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+            </span>
           </a>
         </li>
         <li>
@@ -47,13 +54,18 @@ const { lang = 'en' }: Props = Astro.props
             target="_blank"
             rel="noreferrer"
           >
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+            </span>
           </a>
         </li>
         <li>
           <a href="mailto:hola@joel.dev">
-            <span>{t(lang, 'contact.email')}</span>{' '}
-            <span aria-hidden="true">↗</span>
+            <span>{t(lang, 'contact.email')}</span>
+            <span aria-hidden="true">
+              <Icon name="arrow-up-right" size={14} />
+            </span>
           </a>
         </li>
       </ul>

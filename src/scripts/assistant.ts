@@ -30,8 +30,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'rol'
     ],
     text: {
-      en: 'Joel is a front-end developer with 4+ years of experience. His core is the interface: product experiences, design systems, performance, accessibility and security. When a project needs it, he also works across the API and data layer, with CI/CD in the loop. TypeScript, React and Astro are his daily tools.',
-      es: 'Joel es desarrollador front-end con más de 4 años de experiencia. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento, accesibilidad y seguridad. Cuando un proyecto lo necesita, también trabaja en la API y la capa de datos, con CI/CD en el ciclo. TypeScript, React y Astro son sus herramientas diarias.'
+      en: 'Joel is a front-end developer with {yearsPlus} years of experience. His core is the interface: product experiences, design systems, performance, accessibility and security. When a project needs it, he also works across the API and data layer, with CI/CD in the loop. TypeScript, React and Astro are his daily tools.',
+      es: 'Joel es desarrollador front-end con más de {years} años de experiencia. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento, accesibilidad y seguridad. Cuando un proyecto lo necesita, también trabaja en la API y la capa de datos, con CI/CD en el ciclo. TypeScript, React y Astro son sus herramientas diarias.'
     }
   },
   {
@@ -117,8 +117,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'portafolio'
     ],
     text: {
-      en: 'The selected work section has three cases. Editorial campaigns (2022–2026): complete landings with sections, forms, APIs and integrations, plus Piano.io experiences and templates. Cash and approvals: a private finance platform with role-based approvals, built full-stack. Aligera: an image optimizer for web and desktop, built with Bun, React and Tauri, that processes batches offline. Each case opens with role, constraint, decision and result.',
-      es: 'La sección de trabajo seleccionado tiene tres casos. Campañas editoriales (2022–2026): landings completas con secciones, formularios, APIs e integraciones, más experiencias y plantillas en Piano.io. Caja y aprobaciones: una plataforma privada de finanzas con aprobaciones por rol, construida full-stack. Aligera: un optimizador de imágenes para web y escritorio, construido con Bun, React y Tauri, que procesa lotes sin conexión. Cada caso abre con rol, restricción, decisión y resultado.'
+      en: 'The selected work section has three cases. Editorial campaigns (2022–{year}): complete landings with sections, forms, APIs and integrations, plus Piano.io experiences and templates. Cash and approvals: a private finance platform with role-based approvals, built full-stack. Aligera: an image optimizer for web and desktop, built with Bun, React and Tauri, that processes batches offline. Each case opens with role, constraint, decision and result.',
+      es: 'La sección de trabajo seleccionado tiene tres casos. Campañas editoriales (2022–{year}): landings completas con secciones, formularios, APIs e integraciones, más experiencias y plantillas en Piano.io. Caja y aprobaciones: una plataforma privada de finanzas con aprobaciones por rol, construida full-stack. Aligera: un optimizador de imágenes para web y escritorio, construido con Bun, React y Tauri, que procesa lotes sin conexión. Cada caso abre con rol, restricción, decisión y resultado.'
     }
   },
   {
@@ -216,8 +216,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'media'
     ],
     text: {
-      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. From 2022 to 2026 he built campaign landings with sections, forms, APIs and integrations. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
-      es: 'Joel tiene más de 4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Entre 2022 y 2026 construyó landings de campaña con secciones, formularios, APIs e integraciones. Es el tipo de trabajo donde el CMS, el muro de pago y la interfaz tienen que coordinarse.'
+      en: "Joel has {yearsPlus} years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. From 2022 to {year} he built campaign landings with sections, forms, APIs and integrations. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
+      es: 'Joel tiene más de {years} años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Entre 2022 y {year} construyó landings de campaña con secciones, formularios, APIs e integraciones. Es el tipo de trabajo donde el CMS, el muro de pago y la interfaz tienen que coordinarse.'
     }
   },
   {

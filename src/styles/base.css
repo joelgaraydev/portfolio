@@ -8,6 +8,7 @@
 }
 
 html {
+  background: var(--paper);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 24px);
   scrollbar-gutter: stable;

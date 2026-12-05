@@ -1,5 +1,6 @@
 ---
 import { type Locale, t } from '../i18n'
+import Icon from './Icon.astro'
 
 interface Props {
   lang?: Locale
@@ -69,15 +70,19 @@ const marqueeShift = `-${100 / MARQUEE_GROUPS}%`
     </h1>
 
     <div class="hero-lower">
-      <p class="hero-lede">{t(lang, 'hero.lede')}</p>
+      <p class="hero-lede"><Fragment set:html={t(lang, 'hero.lede')} /></p>
       <div class="hero-actions">
         <a class="button button-solid" href="#work">
           <span>{t(lang, 'hero.ctaWork')}</span>
-          <span class="arrow" aria-hidden="true"> ↘ </span>
+          <span class="arrow" aria-hidden="true">
+            <Icon name="arrow-down-right" size={16} />
+          </span>
         </a>
         <a class="button button-line" href="#ai">
           <span>{t(lang, 'hero.ctaAI')}</span>
-          <span class="arrow" aria-hidden="true"> ✳ </span>
+          <span class="arrow" aria-hidden="true">
+            <Icon name="asterisk" size={16} />
+          </span>
         </a>
       </div>
     </div>

@@ -139,6 +139,16 @@
   transform: rotate(45deg);
 }
 
+.project[open] .project-row:is(:hover, :focus-visible) .project-badge {
+  color: light-dark(var(--ink), #111);
+}
+
+/* Let the icon follow the badge's responsive font size. */
+.project-badge .icon {
+  height: 1em;
+  width: 1em;
+}
+
 /* Native open/close: ::details-content plus interpolate-size lets the panel
    animate from 0 to its intrinsic height. Browsers without either feature
    keep the instant toggle. */

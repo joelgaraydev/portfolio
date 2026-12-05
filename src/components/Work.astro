@@ -1,11 +1,16 @@
 ---
 import { type Locale, t } from '../i18n'
+import { getYear, getYearsOfExperience } from '../scripts/time'
+import Icon from './Icon.astro'
 
 interface Props {
   lang?: Locale
 }
 
 const { lang = 'en' }: Props = Astro.props
+
+const year = getYear()
+const years = getYearsOfExperience()
 ---
 
 <section class="section work" id="work" aria-labelledby="work-title">
@@ -15,7 +20,9 @@ const { lang = 'en' }: Props = Astro.props
         <span class="section-index">02</span>
         <span>{t(lang, 'work.label')}</span>
       </p>
-      <p class="section-note">{t(lang, 'work.note')}</p>
+      <p class="section-note">
+        <Fragment set:html={t(lang, 'work.note')} />
+      </p>
     </div>
 
     <div class="split-intro" data-reveal>
@@ -38,6 +45,7 @@ const { lang = 'en' }: Props = Astro.props
         data-visual="campaign"
         data-index="01"
         data-meta={t(lang, 'work.case2.meta')}
+        data-meta-year-start="2022"
         data-preview-category={t(lang, 'work.case2.previewCategory')}
         data-preview-role={t(lang, 'work.case2.previewRole')}
         data-preview-result={t(lang, 'work.case2.previewResult')}
@@ -51,7 +59,9 @@ const { lang = 'en' }: Props = Astro.props
           </span>
           <span class="project-end">
             <span class="project-meta">{t(lang, 'work.case2.meta')}</span>
-            <span class="project-badge" aria-hidden="true"> + </span>
+            <span class="project-badge" aria-hidden="true">
+              <Icon name="plus" size={18} />
+            </span>
           </span>
         </summary>
         <div class="project-detail">
@@ -83,6 +93,7 @@ const { lang = 'en' }: Props = Astro.props
         data-visual="approval"
         data-index="02"
         data-meta={t(lang, 'work.case1.meta')}
+        data-meta-year-start="2025"
         data-preview-category={t(lang, 'work.case1.previewCategory')}
         data-preview-role={t(lang, 'work.case1.previewRole')}
         data-preview-result={t(lang, 'work.case1.previewResult')}
@@ -96,7 +107,9 @@ const { lang = 'en' }: Props = Astro.props
           </span>
           <span class="project-end">
             <span class="project-meta">{t(lang, 'work.case1.meta')}</span>
-            <span class="project-badge" aria-hidden="true"> + </span>
+            <span class="project-badge" aria-hidden="true">
+              <Icon name="plus" size={18} />
+            </span>
           </span>
         </summary>
         <div class="project-detail">
@@ -128,6 +141,7 @@ const { lang = 'en' }: Props = Astro.props
         data-visual="compress"
         data-index="03"
         data-meta={t(lang, 'work.case3.meta')}
+        data-meta-current-year
         data-preview-category={t(lang, 'work.case3.previewCategory')}
         data-preview-role={t(lang, 'work.case3.previewRole')}
         data-preview-result={t(lang, 'work.case3.previewResult')}
@@ -141,7 +155,9 @@ const { lang = 'en' }: Props = Astro.props
           </span>
           <span class="project-end">
             <span class="project-meta">{t(lang, 'work.case3.meta')}</span>
-            <span class="project-badge" aria-hidden="true"> + </span>
+            <span class="project-badge" aria-hidden="true">
+              <Icon name="plus" size={18} />
+            </span>
           </span>
         </summary>
         <div class="project-detail">
@@ -173,7 +189,7 @@ const { lang = 'en' }: Props = Astro.props
         <span>{t(lang, 'work.fact1.label')}</span>
       </div>
       <div class="build-fact">
-        <strong>4+</strong>
+        <strong data-years-plus>{years}+</strong>
         <span>{t(lang, 'work.fact2.label')}</span>
       </div>
       <div class="build-fact">
@@ -181,7 +197,7 @@ const { lang = 'en' }: Props = Astro.props
         <span>{t(lang, 'work.fact3.label')}</span>
       </div>
       <div class="build-fact">
-        <strong>41</strong>
+        <strong>100%</strong>
         <span>{t(lang, 'work.fact4.label')}</span>
       </div>
     </div>
@@ -190,7 +206,9 @@ const { lang = 'en' }: Props = Astro.props
       <p>{t(lang, 'work.more')}</p>
       <a href="#contact">
         <span>{t(lang, 'work.ask')}</span>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">
+          <Icon name="arrow-up-right" size={14} />
+        </span>
       </a>
     </div>
   </div>
@@ -230,7 +248,7 @@ const { lang = 'en' }: Props = Astro.props
             </span>
             <span class="scene-connector"></span>
             <span class="scene-node scene-node--approved">
-              <b>✓</b>
+              <b><Icon name="check" size={11} strokeWidth={2.5} /></b>
               <em>{t(lang, 'work.preview.flow.approval')}</em>
             </span>
             <span class="scene-connector"></span>
@@ -261,7 +279,9 @@ const { lang = 'en' }: Props = Astro.props
           <span class="preview-name" data-preview-name>
             Campañas editoriales
           </span>
-          <span class="preview-meta" data-preview-meta>2022–2026</span>
+          <span class="preview-meta" data-preview-meta
+            >2022–<span data-current-year>{year}</span></span
+          >
         </div>
         <span class="preview-role" data-preview-role>Front-end + Piano.io</span>
         <span class="preview-result" data-preview-result>

@@ -1,5 +1,6 @@
 ---
 import { type Locale, t } from '../i18n'
+import Icon from './Icon.astro'
 
 interface Props {
   lang?: Locale
@@ -56,7 +57,9 @@ const { lang = 'en' }: Props = Astro.props
       <p>{t(lang, 'services.foot')}</p>
       <a href="#contact">
         <span>{t(lang, 'services.cta')}</span>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">
+          <Icon name="arrow-up-right" size={14} />
+        </span>
       </a>
     </div>
   </div>

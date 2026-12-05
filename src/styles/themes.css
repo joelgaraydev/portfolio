@@ -20,7 +20,7 @@ html.theme-transition {
 }
 
 html.theme-transition::view-transition-new(root) {
-  animation: theme-reveal 420ms linear both;
+  animation: theme-reveal 320ms linear both;
   clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
   mix-blend-mode: normal;
 }
@@ -31,6 +31,25 @@ html.theme-transition::view-transition-new(root) {
   }
   to {
     clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Small screens cover the viewport too fast for the circle to read as a
+   reveal, which looks like a flash. A short cross-fade is calmer there. */
+@media (max-width: 900px) {
+  html.theme-transition::view-transition-new(root) {
+    animation: theme-fade 180ms ease both;
+    clip-path: none;
+  }
+}
+
+@keyframes theme-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 

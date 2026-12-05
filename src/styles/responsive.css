@@ -266,6 +266,7 @@
   .project-badge {
     width: 34px;
     height: 34px;
+    font-size: 14px;
   }
 
   .about-facts {
@@ -301,16 +302,15 @@
   }
 
   .console-prompts {
-    gap: 5px;
+    padding: 11px 12px 13px;
   }
 
-  .console-prompts button {
-    padding: 8px 10px;
-    font-size: 10px;
+  .console-compose {
+    padding: 12px 12px 10px;
   }
 
-  .console-form {
-    padding: 12px;
+  .console-field {
+    padding-left: 11px;
   }
 
   .stack-items li {

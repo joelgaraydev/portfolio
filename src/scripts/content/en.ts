@@ -37,7 +37,7 @@ export const en = {
   'hero.title1': 'Precise interface',
   'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
   'hero.lede':
-    "I'm Joel, a front-end developer with 4+ years of experience. I build fast, accessible, carefully crafted product interfaces — and the systems behind them.",
+    "I'm Joel, a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. I build fast, accessible, carefully crafted product interfaces — and the systems behind them.",
   'hero.ctaWork': 'See the work',
   'hero.ctaAI': 'Talk to Joel.ai',
   'hero.spec.role': 'Role',
@@ -57,7 +57,7 @@ export const en = {
   'marquee.designSystems': 'Design systems',
 
   'work.label': 'Selected work',
-  'work.note': '2022–2026 · Case studies',
+  'work.note': '2022–<span data-current-year>{year}</span> · Case studies',
   'work.title': 'Real work,<br><em>in production.</em>',
   'work.intro':
     'Three projects, three constraints. The problem, the decision and what changed. Open a case to see the full breakdown.',
@@ -69,7 +69,7 @@ export const en = {
   'work.case1.desc':
     'Private platform for a savings and credit organization: money requests, role-based approvals, loans and cash control. Client and data withheld for confidentiality.',
   'work.case1.tags': 'TanStack Start · SolidJS · PostgreSQL',
-  'work.case1.meta': '2025–2026',
+  'work.case1.meta': '2025–{year}',
   'work.case1.role': 'Full-stack: interface, API and data model.',
   'work.case1.constraint':
     'Every cash operation moves real money, and in the old system it passed through several hands. There was no single source of who requested, processed and approved it.',
@@ -82,7 +82,7 @@ export const en = {
     'Complete landing pages and campaigns for a news publication: sections, interactivity, forms, API usage and integrations, plus Piano.io experience configuration and templates.',
   'work.case2.tags':
     'Arc XP · Piano.io · TypeScript · SolidJS · Angular · React',
-  'work.case2.meta': '2022–2026',
+  'work.case2.meta': '2022–{year}',
   'work.case2.role':
     'Front-end and Piano.io specialist: landing structure, sections, interaction, forms, APIs, integrations and templates.',
   'work.case2.constraint':
@@ -95,7 +95,7 @@ export const en = {
   'work.case3.desc':
     'Image optimizer for web and desktop: compresses batches without changing the format and, in the app, without uploading a single photo to a server.',
   'work.case3.tags': 'Bun · React · Tauri · TypeScript',
-  'work.case3.meta': '2026',
+  'work.case3.meta': '{year}',
   'work.case3.role':
     'Product and full-stack development: interface, optimization API, desktop packaging and tests.',
   'work.case3.constraint':
@@ -124,7 +124,7 @@ export const en = {
   'work.fact1.label': 'Selected cases',
   'work.fact2.label': 'Years of experience',
   'work.fact3.label': 'Languages',
-  'work.fact4.label': 'Tests in Aligera',
+  'work.fact4.label': 'Modern web',
 
   'about.label': 'About',
   'about.note': 'Front-end, end to end',
@@ -183,14 +183,15 @@ export const en = {
   'ai.step3.title': 'The result',
   'ai.step3.text':
     "A useful answer in seconds. When it doesn't know, it says so and points you somewhere useful.",
-  'ai.console.title': 'joel.ai / scripted demo',
+  'ai.console.title': 'scripted demo',
   'ai.console.ready': 'ready',
   'ai.greeting':
     "Hi — I'm a small scripted demo. Ask me what Joel does, his selected work, his stack, services, security or availability.",
   'ai.example.question': 'What does Joel do?',
   'ai.example.answer':
-    "He's a front-end developer with 4+ years of experience. He builds product interfaces and design systems.",
+    "He's a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. He builds product interfaces and design systems.",
   'ai.you': 'You',
+  'ai.prompts.label': 'Try asking',
   'ai.prompt.role': 'What he does',
   'ai.prompt.stack': 'His stack',
   'ai.prompt.work': 'Selected work',
@@ -203,8 +204,8 @@ export const en = {
   'ai.error.required': 'Type a question first.',
   'ai.error.long': 'Keep it to 140 characters or fewer.',
 
-  'stack.label': 'Toolkit',
-  'stack.note': 'Chosen for the long run',
+  'stack.label': 'Stack',
+  'stack.note': 'Proven in production',
   'stack.title': "Tools change.<br><em>Fundamentals don't.</em>",
   'stack.intro':
     'A practical stack, chosen for speed, maintainability and a developer experience that does not get in the way.',
@@ -228,6 +229,6 @@ export const en = {
   'contact.copy':
     'Open to full-time front-end roles and select freelance projects. Remote-first; CV available on request.',
   'contact.email': 'Email',
-  'footer.backTop': 'Back to top ↑',
+  'footer.backTop': 'Back to top',
   'footer.credit': 'Designed and built with precision.'
 } as const
