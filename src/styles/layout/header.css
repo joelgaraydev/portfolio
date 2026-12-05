@@ -178,29 +178,50 @@
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: color 0.18s ease-out;
+}
+
+.menu-button:hover {
+  color: var(--accent-text);
 }
 
 .menu-glyph {
   position: relative;
-  width: 22px;
-  height: 10px;
+  width: 24px;
+  height: 12px;
+  flex: 0 0 auto;
+  transform-origin: 100% 50%;
+  transition: transform 0.16s var(--ease);
 }
 
+/* Two rules instead of a generic hamburger: the short lower line grows to
+   full width on hover, and the whole glyph dips on press for touch feedback. */
 .menu-glyph::before,
 .menu-glyph::after {
   content: '';
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--ink);
-  transition: transform 0.22s var(--ease);
+  right: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.3s var(--ease);
 }
 
 .menu-glyph::before {
-  top: 1px;
+  top: 2px;
+  width: 100%;
 }
 
 .menu-glyph::after {
-  bottom: 1px;
+  bottom: 2px;
+  width: 62%;
+}
+
+.menu-button:hover .menu-glyph::after,
+.menu-button:focus-visible .menu-glyph::after {
+  width: 100%;
+}
+
+.menu-button:active .menu-glyph {
+  transform: scaleX(0.9);
 }
