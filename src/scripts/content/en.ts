@@ -5,7 +5,7 @@
 export const en = {
   'meta.title': 'Joel — Front-end Developer',
   'meta.description':
-    'Joel is a front-end developer focused on product interfaces and design systems, with back-end range to ship complete apps. React, Astro, TypeScript and Node.js.',
+    'Joel is a front-end developer focused on product interfaces and design systems, with the back-end depth to ship complete products. React, Astro, TypeScript and Node.js.',
   'meta.ogAltLight': 'Joel — Front-end Developer, light theme',
   'meta.ogAltDark': 'Joel — Front-end Developer, dark theme',
   skip: 'Skip to content',
@@ -33,11 +33,11 @@ export const en = {
   'aria.send': 'Send question',
 
   'hero.kicker': 'Front-end developer · Interfaces & APIs',
-  'hero.remote': 'Remote-first · Open worldwide',
+  'hero.remote': 'Remote-first · Available worldwide',
   'hero.title1': 'Precise interface',
   'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
   'hero.lede':
-    "I'm Joel, a front-end developer with 4+ years of experience. I build fast, accessible product interfaces, and I also work on the API and database.",
+    "I'm Joel, a front-end developer with 4+ years of experience. I build fast, accessible, carefully crafted product interfaces — and I work across the API and data when a project calls for it.",
   'hero.ctaWork': 'See the work',
   'hero.ctaAI': 'Talk to Joel.ai',
   'hero.spec.role': 'Role',
@@ -45,7 +45,7 @@ export const en = {
   'hero.spec.focus': 'Focus',
   'hero.spec.focusValue': 'Product interfaces & design systems',
   'hero.spec.stack': 'Stack',
-  'hero.spec.stackValue': 'React · Astro · Node · PostgreSQL',
+  'hero.spec.stackValue': 'TypeScript · React · Astro · Bun · PostgreSQL',
   'hero.spec.status': 'Status',
   'hero.spec.statusValue': 'Open to work',
 
@@ -58,50 +58,50 @@ export const en = {
   'work.note': '2026 · Case studies',
   'work.title': 'Real work,<br><em>in production.</em>',
   'work.intro':
-    'Three projects, three constraints. The problem, the decision and what changed. Open a case to read the full note.',
+    'Three projects, three constraints. The problem, the decision and what changed. Open a case to see the full breakdown.',
   'work.detail.role': 'Role',
   'work.detail.constraint': 'Constraint',
   'work.detail.decision': 'Decision',
   'work.detail.result': 'Result',
   'work.case1.name': 'Cash and approvals',
   'work.case1.desc':
-    'Private platform for a savings and credit organization: money requests, role-based approvals, loans and cash control. Client name and data omitted.',
+    'Private platform for a savings and credit organization: money requests, role-based approvals, loans and cash control. Client and data withheld for confidentiality.',
   'work.case1.tags': 'TanStack Start · SolidJS · PostgreSQL',
   'work.case1.meta': '2025–2026',
   'work.case1.role': 'Full-stack: interface, API and data model.',
   'work.case1.constraint':
-    'Every cash operation moves real money and passed through several hands. There was no single source of who requested, processed and approved it.',
+    'Every cash operation moves real money, and in the old system it passed through several hands. There was no single source of who requested, processed and approved it.',
   'work.case1.decision':
-    'I modeled every operation as a pending request with a required approver (subtreasurer), rather than a record saved straight into the ledger.',
+    'I modeled every operation as a pending request with a required approver (subtreasurer), rather than a record written directly into the ledger.',
   'work.case1.result':
-    'Approval became a domain invariant, visible in the interface: every new operation shows who requested it, who processed it and who approved it.',
+    'Approval became a core rule of the system, visible in the interface: every new operation shows who requested it, who processed it and who approved it.',
   'work.case2.name': 'Editorial campaigns',
   'work.case2.desc':
-    'Full landing pages and campaigns for a news publication: sections, interactivity, forms, API usage and integrations, plus Piano.io experience configuration and templates.',
+    'Complete landing pages and campaigns for a news publication: sections, interactivity, forms, API usage and integrations, plus Piano.io experience configuration and templates.',
   'work.case2.tags':
-    'Arc XP · Piano.io · JavaScript · SolidJS · Angular · React',
+    'Arc XP · Piano.io · JavaScript · TypeScript · SolidJS · Angular · React',
   'work.case2.meta': '2022–2026',
   'work.case2.role':
     'Front-end and Piano.io specialist: landing structure, sections, interaction, forms, APIs, integrations and templates.',
   'work.case2.constraint':
-    'Each campaign had its own design and a fixed date, but all shared the same CMS, paywall and the need to load fast on mobile. Forms, APIs and Piano.io pieces also had to be integrated without bloating the front end.',
+    'Each campaign had its own design and a fixed date, but all shared the same CMS, paywall and the need to load fast on mobile. Forms, APIs and Piano.io pieces also had to be integrated without compromising performance.',
   'work.case2.decision':
-    'I built each campaign as a complete landing — sections, interaction, forms and API calls — on reusable components. In Piano.io I configured experiences in Composer (segments, rules and tests) and reworked the offer templates to make them lighter.',
+    'I built each campaign as a complete landing — sections, interaction, forms and API calls — on reusable components. In Piano.io I configured experiences in Composer (segments, rules and tests) and optimized the offer templates to reduce their weight and load time.',
   'work.case2.result':
-    'Campaigns shipped end to end with working forms and integrations; the optimized templates cut page weight without breaking the paywall or analytics.',
+    'Campaigns shipped end to end with working forms and integrations; the optimized templates reduced page weight without breaking the paywall or analytics.',
   'work.case3.name': 'Aligera',
   'work.case3.desc':
-    'Image optimizer for web and Windows: compresses batches without changing the format and, on desktop, without uploading a single photo to a server.',
+    'Image optimizer for web and desktop: compresses batches without changing the format and, in the app, without uploading a single photo to a server.',
   'work.case3.tags': 'Bun · React · Tauri · TypeScript',
   'work.case3.meta': '2026',
   'work.case3.role':
     'Product and full-stack development: interface, optimization API, desktop packaging and tests.',
   'work.case3.constraint':
-    'Compress without converting formats (a JPG had to stay a JPG), keep visual quality and never send photos to a server.',
+    'Compress without converting formats (a JPG had to stay a JPG), keep visual quality and never send a photo to a server.',
   'work.case3.decision':
     'I used native Bun.Image to recompress in the same format and packaged the same Bun back end as a Tauri sidecar: the offline app reuses the API instead of rewriting it.',
   'work.case3.result':
-    'Web and desktop share the same engine; the app processes batches of up to 16 images offline and 41 tests cover validation, EXIF and compression.',
+    'Web and desktop share the same engine; the app processes batches of up to 16 images offline, and 41 automated tests cover validation, EXIF handling and compression.',
   'work.preview.flow.request': 'Request',
   'work.preview.flow.approval': 'Approval',
   'work.preview.flow.cash': 'Cash',
@@ -118,7 +118,7 @@ export const en = {
   'work.case3.previewRole': 'Web + desktop',
   'work.case3.previewResult': '16-image batches · offline',
   'work.more': 'Every case opens with role, constraint, decision and result.',
-  'work.ask': 'Talk about your project',
+  'work.ask': "Let's talk about your project",
   'work.fact1.label': 'Selected cases',
   'work.fact2.label': 'Years of experience',
   'work.fact3.label': 'Languages',
@@ -128,23 +128,23 @@ export const en = {
   'about.note': 'Front-end, end to end',
   'about.title': 'Design-minded.<br><em>Performance-obsessed.</em>',
   'about.lede':
-    "I take products from a rough idea to a working interface — and I'm comfortable in the API and data layer when the product needs it.",
+    "I take products from an early idea to a working interface — and I'm comfortable in the API and data layer when the project calls for it.",
   'about.p1':
     'My job starts where the mockup ends. I build the component system, care about clean component APIs, motion with a purpose, accessibility and security from the first commit.',
   'about.p2':
-    'I like systems that scale and pages that load fast. My core is the browser; when a feature needs it, I can also move through the API and the database, with CI/CD and security in the loop.',
+    'I build systems that scale and pages that load fast. My core is the browser; when a feature needs it, I can also move through the API and the database, with CI/CD and security in the loop.',
   'about.facts.based': 'Based',
   'about.facts.remote': 'Remote-first',
   'about.facts.languages': 'Languages',
   'about.facts.languagesValue': 'English · Spanish',
   'about.facts.focus': 'Focus',
   'about.facts.focusValue':
-    'Product interfaces · Design systems · APIs when needed',
+    'Product interfaces · Design systems · APIs when the product needs them',
   'about.facts.status': 'Status',
   'about.facts.statusValue': 'Open to front-end roles',
   'about.principle1.title': 'Performance is a feature',
   'about.principle1.text':
-    'Perceived speed is part of the design. I protect it with lean bundles, sensible caching and Core Web Vitals budgets.',
+    'Perceived speed is part of the design. I protect it with lean bundles, deliberate caching and Core Web Vitals budgets.',
   'about.principle2.title': 'Accessibility by default',
   'about.principle2.text':
     'Semantic HTML, keyboard flows and contrast are the baseline. If it only works with a mouse, it does not work.',
@@ -156,10 +156,10 @@ export const en = {
     'Validation on both sides, least privilege and controlled dependencies from the first commit. CI/CD closes the loop with automated checks and reproducible deploys.',
 
   'services.label': 'Services',
-  'services.note': 'For teams & freelance',
-  'services.title': 'What I can<br><em>help with.</em>',
+  'services.note': 'For teams & freelance work',
+  'services.title': 'What I can<br><em>solve.</em>',
   'services.intro':
-    'I lead the front end and step into the API or database when the product needs it.',
+    'I take responsibility for the front end and contribute to the API and data layer when the project requires it.',
   'services.1.title': 'Product interfaces',
   'services.1.text':
     'Dashboards, tools and flows that feel fast, clear and finished.',
@@ -177,12 +177,12 @@ export const en = {
   'services.cta': "Tell me what you're building",
 
   'ai.label': 'Interactive demo',
-  'ai.title': 'A demo,<br><em>not a promise.</em>',
+  'ai.title': 'It works.<br><em>Try it.</em>',
   'ai.lede':
-    'A small scripted assistant that answers questions about Joel, the site and the stack. No backend, no API keys and no data leaves your browser. The point is the interface around it.',
+    'A small scripted assistant that answers questions about Joel, the site and the stack. No backend, no API keys and no data leaves your browser. The interface around it is the point.',
   'ai.step1.title': 'The constraint',
   'ai.step1.text':
-    'No model, no backend, no keys. Just a small scripted demo that runs entirely in the browser.',
+    'No model, no backend, no API keys. Just a small scripted demo that runs entirely in the browser.',
   'ai.step2.title': 'The interface',
   'ai.step2.text':
     'Typed answers, quick prompts and a live region so the conversation works for everyone.',
@@ -192,16 +192,16 @@ export const en = {
   'ai.console.title': 'joel.ai / scripted demo',
   'ai.console.ready': 'ready',
   'ai.greeting':
-    "Hi — I'm a small scripted demo. Ask me what Joel does, his stack, this site, services, security or availability.",
+    "Hi — I'm a small scripted demo. Ask me what Joel does, his selected work, his stack, services, security or availability.",
   'ai.you': 'You',
   'ai.prompt.role': 'What he does',
   'ai.prompt.stack': 'His stack',
-  'ai.prompt.work': 'How I built it',
+  'ai.prompt.work': 'Selected work',
   'ai.prompt.services': 'Services',
   'ai.prompt.experience': 'Experience',
   'ai.prompt.security': 'Security',
   'ai.prompt.availability': 'Availability',
-  'ai.placeholder': 'Ask what he does, his stack, services or security...',
+  'ai.placeholder': 'Ask about his work, stack, services or security...',
   'ai.note': 'Scripted demo · no API keys · nothing leaves your browser',
   'ai.error.required': 'Type a question first.',
   'ai.error.long': 'Keep it to 140 characters or fewer.',
@@ -227,9 +227,9 @@ export const en = {
 
   'contact.label': 'Contact',
   'contact.status': 'Open to work',
-  'contact.title': 'Have a product<br><em>to ship?</em>',
+  'contact.title': 'Shall we ship<br><em>your product?</em>',
   'contact.copy':
-    'Available for full-time front-end roles, plus select freelance projects. Comfortable going into the API and data layer when needed. Remote-first. CV available on request.',
+    'Available for full-time front-end roles, plus select freelance projects. Comfortable in the API and data layer when the project calls for it. Remote-first. CV available on request.',
   'contact.email': 'Email',
   'footer.backTop': 'Back to top ↑',
   'footer.credit': 'Designed and built with care.'

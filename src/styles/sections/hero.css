@@ -268,11 +268,12 @@
 }
 
 .marquee-group li::after {
-  content: '✳';
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 11px;
-  letter-spacing: 0;
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 @keyframes marquee {

@@ -30,8 +30,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'rol'
     ],
     text: {
-      en: 'Joel is a front-end developer. The interface is his core: product experiences, design systems, performance and accessibility. When a project needs it, he can also work across the API and data layer. React, Astro and TypeScript are his daily tools.',
-      es: 'Joel es desarrollador front-end. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento y accesibilidad. Cuando un proyecto lo necesita, también puede moverse por la API y la capa de datos. React, Astro y TypeScript son sus herramientas diarias.'
+      en: 'Joel is a front-end developer with 4+ years of experience. His core is the interface: product experiences, design systems, performance, accessibility and security. When a project needs it, he also works across the API and data layer, with CI/CD in the loop. TypeScript, React and Astro are his daily tools.',
+      es: 'Joel es desarrollador front-end con +4 años de experiencia. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento, accesibilidad y seguridad. Cuando un proyecto lo necesita, también trabaja en la API y la capa de datos, con CI/CD en el ciclo. TypeScript, React y Astro son sus herramientas diarias.'
     }
   },
   {
@@ -45,8 +45,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'good morning'
     ],
     text: {
-      en: "Hey — good to see you here. I'm a small scripted assistant, but I can tell you what Joel does, the stack behind this site, his services or whether he's available. What do you want to know?",
-      es: 'Hola, qué gusto tenerte por aquí. Soy un asistente pequeño y guionado, pero puedo contarte qué hace Joel, el stack detrás de este sitio, sus servicios o si está disponible. ¿Qué quieres saber?'
+      en: "Hey — good to see you here. I'm a small scripted assistant, but I can tell you what Joel does, his selected work, his stack, services, security or whether he's available. What do you want to know?",
+      es: 'Hola, qué gusto tenerte por aquí. Soy un asistente pequeño y guionado, pero puedo contarte qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o si está disponible. ¿Qué quieres saber?'
     }
   },
   {
@@ -66,8 +66,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'construir'
     ],
     text: {
-      en: 'Product interfaces, design systems, landing pages and front-end plus API work. He leads the front end and handles the back-end when the project calls for it.',
-      es: 'Interfaces de producto, sistemas de diseño, landings y trabajo front-end con apoyo de API. Se encarga del front-end y resuelve el back-end cuando el proyecto lo necesita.'
+      en: 'Product interfaces, design systems, complete landing pages and campaigns, and front-end plus API work. He leads the front end, handles the back end when the project calls for it, and builds with security and CI/CD from the start.',
+      es: 'Interfaces de producto, sistemas de diseño, landings y campañas completas, y trabajo front-end con API. Se encarga del front-end, resuelve el back-end cuando el proyecto lo necesita y construye con seguridad y CI/CD desde el inicio.'
     }
   },
   {
@@ -91,8 +91,34 @@ export const assistantAnswers: AssistantAnswer[] = [
       'con que herramientas'
     ],
     text: {
-      en: 'His daily stack is TypeScript, React and Astro, with SolidJS and TanStack Start when the project calls for it. On the server side: Node.js, Bun, Hono and PostgreSQL. On the editorial side: Arc XP, Piano.io and headless CMS. The tools are only half the story — accessibility, performance budgets and clean component APIs matter just as much.',
-      es: 'Su stack diario es TypeScript, React y Astro, con SolidJS y TanStack Start cuando el proyecto lo pide. Del lado del servidor: Node.js, Bun, Hono y PostgreSQL. En el lado editorial: Arc XP, Piano.io y CMS headless. Las herramientas son solo la mitad: accesibilidad, presupuestos de rendimiento y APIs de componentes limpias importan igual.'
+      en: 'His daily stack is TypeScript, React and Astro, with SolidJS and TanStack Start when the project calls for it. On the server side: Node.js, Bun, Hono and PostgreSQL. On the editorial side: Arc XP, Piano.io and headless CMS. The tools are only half the story — accessibility, security, performance budgets and clean component APIs matter just as much, backed by Docker and CI/CD in the delivery pipeline.',
+      es: 'Su stack diario es TypeScript, React y Astro, con SolidJS y TanStack Start cuando el proyecto lo pide. Del lado del servidor: Node.js, Bun, Hono y PostgreSQL. En el lado editorial: Arc XP, Piano.io y CMS headless. Las herramientas son solo la mitad: accesibilidad, seguridad, presupuestos de rendimiento y APIs de componentes limpias importan igual, con Docker y CI/CD en el flujo de entrega.'
+    }
+  },
+  {
+    keys: [
+      'selected work',
+      'work',
+      'projects',
+      'project',
+      'case',
+      'cases',
+      'case study',
+      'case studies',
+      'portfolio',
+      'trabajo',
+      'trabajos',
+      'proyectos',
+      'proyecto',
+      'caso',
+      'casos',
+      'caso de estudio',
+      'casos de estudio',
+      'portafolio'
+    ],
+    text: {
+      en: 'The selected work section has three cases. Editorial campaigns (2022–2026): complete landings with sections, forms, APIs and integrations, plus Piano.io experiences and templates. Cash and approvals: a private finance platform with role-based approvals, built full-stack. Aligera: an image optimizer for web and desktop, built with Bun, React and Tauri, that processes batches offline. Each case opens with role, constraint, decision and result.',
+      es: 'La sección de trabajo seleccionado tiene tres casos. Campañas editoriales (2022–2026): landings completas con secciones, formularios, APIs e integraciones, más experiencias y plantillas en Piano.io. Caja y aprobaciones: una plataforma privada de finanzas con aprobaciones por rol, construida full-stack. Aligera: un optimizador de imágenes para web y escritorio, construido con Bun, React y Tauri, que procesa lotes sin conexión. Cada caso abre con rol, restricción, decisión y resultado.'
     }
   },
   {
@@ -102,26 +128,18 @@ export const assistantAnswers: AssistantAnswer[] = [
       'the site',
       'the build',
       'build notes',
-      'case study',
-      'portfolio',
-      'project',
-      'work',
-      'case',
       'built',
       'build',
       'site',
       'inside',
-      'proyectos',
-      'trabajo',
       'sitio',
       'dentro',
       'este sitio',
       'dentro de este sitio',
-      'notas de build',
-      'caso de estudio'
+      'notas de build'
     ],
     text: {
-      en: 'This site is a case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted console — built with Astro and Bun, with TypeScript for the interactive parts. The Selected work section collects the client cases; each one opens with role, constraint, decision and result.',
+      en: 'This site is a case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted console — built with Astro and Bun, with TypeScript for the interactive parts. The Selected work section collects the cases; each one opens with role, constraint, decision and result.',
       es: 'Esta página es un caso de estudio: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y una consola guionada, construida con Astro y Bun, con TypeScript para las partes interactivas. La sección de trabajo seleccionado reúne los casos; cada uno abre con rol, restricción, decisión y resultado.'
     }
   },
@@ -198,8 +216,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'media'
     ],
     text: {
-      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
-      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
+      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. From 2022 to 2026 he built campaign landings with sections, forms, APIs and integrations. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
+      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Entre 2022 y 2026 construyó landings de campaña con secciones, formularios, APIs e integraciones. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
     }
   },
   {
@@ -215,8 +233,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'trayectoria'
     ],
     text: {
-      en: 'Joel is a front-end developer focused on the space between design and engineering. His core is the interface; when needed, he can also take the API and data layer. He cares about clean component APIs, motion with a purpose and accessibility from the first commit.',
-      es: 'Joel es un desarrollador front-end enfocado en el espacio entre diseño e ingeniería. Su fuerte es la interfaz; cuando hace falta, también puede hacerse cargo de la API y la capa de datos. Le importan las APIs de componentes limpias, el movimiento con propósito y la accesibilidad desde el primer commit.'
+      en: 'Joel is a front-end developer focused on the space between design and engineering. His core is the interface; when needed, he can also take the API and data layer. He cares about clean component APIs, motion with a purpose, accessibility and security from the first commit, with CI/CD in the loop.',
+      es: 'Joel es un desarrollador front-end enfocado en el espacio entre diseño e ingeniería. Su fuerte es la interfaz; cuando hace falta, también puede hacerse cargo de la API y la capa de datos. Le importan las APIs de componentes limpias, el movimiento con propósito, la accesibilidad y la seguridad desde el primer commit, con CI/CD en el ciclo.'
     }
   },
   {
@@ -275,6 +293,6 @@ export const assistantAnswers: AssistantAnswer[] = [
 ]
 
 export const assistantFallback: Record<Locale, string> = {
-  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What's his stack?”, “What can he build?”, “How does he handle security?” or “Is he available?”",
-  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Cuál es su stack?», «¿Qué puede construir?», «¿Cómo maneja la seguridad?» o «¿Está disponible?».'
+  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What work has he done?”, “What's his stack?”, “How does he handle security?” or “Is he available?”",
+  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Qué trabajos ha hecho?», «¿Cuál es su stack?», «¿Cómo maneja la seguridad?» o «¿Está disponible?».'
 }
