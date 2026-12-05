@@ -16,8 +16,6 @@
 @import './responsive.css';
 @import './motion.css';
 
-/* Native cross-document view transitions for the EN/ES routes. Firefox does
-   not support them yet and keeps standard instant navigation. */
 @view-transition {
   navigation: auto;
 }

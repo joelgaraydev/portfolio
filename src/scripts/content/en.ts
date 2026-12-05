@@ -1,7 +1,3 @@
-/* =========================================================
-   Portfolio copy — English / Español
-   ========================================================= */
-
 export const en = {
   'meta.title': 'Joel — Front-end Developer · Portfolio',
   'meta.description':

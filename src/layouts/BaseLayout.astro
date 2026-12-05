@@ -26,7 +26,6 @@ const sitemapUrl = new URL(`${base}sitemap.xml`, site)
 const siteRoot = new URL(base, site)
 const websiteId = new URL('#website', siteRoot).href
 const personId = new URL('#person', siteRoot).href
-// Placeholder profiles stay out of structured data until they are replaced.
 const socialProfiles = [
   'https://github.com/tu-usuario',
   'https://www.linkedin.com/in/tu-usuario/'
@@ -107,7 +106,6 @@ const structuredDataJson = JSON.stringify(structuredData).replaceAll(
   '<',
   '\\u003c'
 )
-// Astro's script types do not include the render-blocking attribute yet.
 const renderBlocking = { blocking: 'render' } as Record<string, string>
 ---
 
@@ -144,8 +142,6 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
       media="(prefers-color-scheme: dark)"
     >
     <meta name="color-scheme" content="light dark">
-    <!-- Paint the canvas before the stylesheet resolves; the theme script
-         runs right after and overrides this with the stored choice. -->
     <style is:inline>
     html {
       background-color: #f3f0e8;
@@ -234,9 +230,7 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
           .forEach((meta) => {
             meta.setAttribute('content', color)
           })
-      } catch {
-        /* CSS prefers-color-scheme keeps the initial theme */
-      }
+      } catch {}
     })()
     </script>
   </head>

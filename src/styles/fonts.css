@@ -1,10 +1,3 @@
-/* =========================================================
-   Fonts
-   Downloaded from Google Fonts and self-hosted: latin subset
-   only, and only the cuts the site actually uses. Preloaded
-   in BaseLayout.astro. `swap` paints text immediately with
-   the fallback and swaps in the webfont when it arrives.
-   ========================================================= */
 @font-face {
   font-family: 'Inter Tight';
   font-style: normal;
@@ -30,11 +23,6 @@
   src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
 }
 
-/* =========================================================
-   Metric-matched local fallbacks
-   Keep line boxes and rhythm close to the real faces, so the
-   swap barely moves the layout while the fonts load.
-   ========================================================= */
 @font-face {
   font-family: 'Inter Tight Fallback';
   src:

@@ -12,10 +12,6 @@ const WORD_STEP = 60
 const LINE_1_START = 90
 const LINE_2_START = 260
 
-/**
- * Wrap each word in a clipping mask so the hero reveal can be staggered.
- * Tags and punctuation-only tokens (like the accent dot) stay untouched.
- */
 function splitWords(html: string): { html: string; count: number } {
   let index = 0
   const output = html.replace(/<[^>]+>|[^\s<]+/g, (token) => {
@@ -42,10 +38,6 @@ const marqueeItems = [
   t(lang, 'marquee.fullstack')
 ]
 
-/**
- * Repeat the group enough times to cover ultra-wide screens, then shift the
- * track by exactly one group per cycle so the loop never shows a gap.
- */
 const MARQUEE_GROUPS = 12
 const marqueeShift = `-${100 / MARQUEE_GROUPS}%`
 ---

@@ -1,6 +1,3 @@
-/* =========================================================
-   Hero
-   ========================================================= */
 .hero {
   padding-top: clamp(36px, 5.5vw, 76px);
 }
@@ -53,8 +50,6 @@
   margin-bottom: -0.08em;
 }
 
-/* Each word is its own clipping mask, so wraps on small screens keep
-   the stagger coherent and italic swashes never get cut off. */
 .hero-title .word {
   display: inline-block;
   padding: 0.12em 0.1em 0.18em;
@@ -230,9 +225,6 @@
   line-height: 1.4;
 }
 
-/* =========================================================
-   Marquee
-   ========================================================= */
 .marquee {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
@@ -278,7 +270,6 @@
 
 @keyframes marquee {
   to {
-    /* One group out of the ones rendered by Hero.astro. */
     transform: translateX(var(--marquee-shift, -50%));
   }
 }

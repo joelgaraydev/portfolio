@@ -31,19 +31,13 @@ export function initTheme(): void {
     try {
       const stored = window.localStorage.getItem(THEME_KEY)
       if (stored === 'dark' || stored === 'light') return stored
-    } catch {
-      /* localStorage can be unavailable in private mode */
-    }
+    } catch {}
 
     return systemTheme.matches ? 'dark' : 'light'
   }
 
   let currentTheme = getInitialTheme()
-  // Intentions are tracked synchronously: the theme inside a view transition
-  // is applied in a later callback, so two quick clicks would read it stale.
   let targetTheme = currentTheme
-  // The OS theme is handled by CSS; this flag only tells the toggle whether
-  // it should start from the effective system theme or from a manual choice.
   let hasManualChoice = hasStoredTheme()
 
   function applyTheme(
@@ -82,27 +76,21 @@ export function initTheme(): void {
 
     try {
       window.localStorage.setItem(THEME_KEY, currentTheme)
-    } catch {
-      /* ignore */
-    }
+    } catch {}
   }
 
-  // Expand a circle with the incoming theme over the whole page, from the
-  // toggle's position.
   function revealTheme(theme: Theme, origin: HTMLElement | null): void {
     if (typeof document.startViewTransition !== 'function') {
       applyTheme(theme)
       return
     }
 
-    // A newer toggle press takes over from the one still running.
     runningTransition?.skipTransition()
 
     const rect = origin?.getBoundingClientRect()
     const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
     const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2
 
-    // The reveal radius is computed in CSS from these coordinates.
     root.classList.add('theme-transition')
     root.style.setProperty('--vt-x', `${x}px`)
     root.style.setProperty('--vt-y', `${y}px`)
@@ -132,7 +120,6 @@ export function initTheme(): void {
     revealTheme(theme, origin)
   }
 
-  // No stored choice: leave data-theme out so CSS follows prefers-color-scheme.
   const stored = hasStoredTheme()
   applyTheme(currentTheme, {
     persist: false,
@@ -147,14 +134,10 @@ export function initTheme(): void {
     if (cleanUrl.href !== window.location.href) {
       window.history.replaceState(window.history.state, '', cleanUrl)
     }
-  } catch {
-    /* ignore */
-  }
+  } catch {}
 
   themeButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      // If the page was following the OS, start from the theme currently in
-      // effect. CSS may have changed it since this module was initialized.
       if (!hasManualChoice) {
         targetTheme = systemTheme.matches ? 'dark' : 'light'
         hasManualChoice = true

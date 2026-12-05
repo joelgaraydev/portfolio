@@ -1,4 +1,3 @@
-/* Mobile menu dialog */
 .site-menu {
   position: fixed;
   inset: 0;
@@ -25,20 +24,15 @@
   }
 }
 
-/* Closing keeps the dialog open while the surface collapses, then JS calls
-   close() once the transition finishes. */
 .site-menu[open][data-closing] {
   clip-path: circle(0 at 100% 0);
   pointer-events: none;
   transition-duration: 0.42s;
 }
 
-/* The page behind dims and blurs in before the panel covers it. */
 .site-menu[open]::backdrop {
   background-color: rgba(19, 18, 16, 0.4);
   backdrop-filter: blur(4px);
-  /* Make the backdrop a non-scrollable scroll container so scroll gestures
-     over it cannot chain to the page underneath. */
   overflow: hidden;
   overscroll-behavior: contain;
   transition:
@@ -53,7 +47,6 @@
   }
 }
 
-/* Content settles in behind the circular reveal. */
 .site-menu[open][data-closing]::backdrop {
   background-color: transparent;
   backdrop-filter: blur(0);
@@ -106,8 +99,6 @@
   }
 }
 
-/* Let the dialog scroll in short landscape viewports instead of squeezing
-   the header and footer as flex items. */
 .site-menu-inner {
   display: flex;
   flex-direction: column;
@@ -119,7 +110,6 @@
   padding: 0 var(--pad);
 }
 
-/* Keep the close control visible while the menu scrolls in landscape. */
 .site-menu-head {
   position: sticky;
   top: 0;
@@ -129,8 +119,6 @@
   align-items: center;
   justify-content: space-between;
   height: var(--header);
-  /* Drawn as a shadow so the border never shrinks the content box and shifts
-     the controls when the menu opens. */
   box-shadow: inset 0 -1px 0 var(--line);
   background: var(--paper);
 }
@@ -302,7 +290,6 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
     padding-left 0.35s var(--ease);
 }
 
-/* Accent rule that draws over the row line on hover, focus and press. */
 .menu-nav a::after {
   content: '';
   position: absolute;
@@ -330,8 +317,6 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
   color: var(--accent);
 }
 
-/* Quick press feedback for touch, then the clicked row stays marked while the
-   dialog closes. */
 .menu-nav a:active,
 .menu-nav a.is-chosen {
   padding-left: 16px;
@@ -390,15 +375,10 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
   gap: 6px;
 }
 
-/* Keep scroll gestures contained without touching the root overflow:
-   changing html/body overflow can jump the page scroll position. */
 .site-menu:modal {
   overscroll-behavior: contain;
 }
 
-/* The page scrollbar keeps its space (no layout shift), but its thumb is
-   hidden while the dialog is open so it does not double up with the dialog's
-   own scrollbar. */
 html:has(.site-menu[open]) {
   overflow-y: scroll;
   scrollbar-color: transparent transparent;

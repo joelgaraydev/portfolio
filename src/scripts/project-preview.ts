@@ -40,8 +40,6 @@ export function initProjectPreview(): void {
   let viewW = window.innerWidth
   let viewH = window.innerHeight
 
-  // Card size and viewport are stable between resizes. Reading them on every
-  // pointermove forces a layout on each event; measure once and reuse.
   function measureCard(): void {
     cardW = previewCard?.offsetWidth || 280
     cardH = previewCard?.offsetHeight || 373

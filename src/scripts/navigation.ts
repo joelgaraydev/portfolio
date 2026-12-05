@@ -6,28 +6,20 @@ export function initNavigation(): void {
   const navLinks = $$<HTMLAnchorElement>('[data-nav]')
   const initialHash = window.location.hash
 
-  // Every in-page section, not only the ones in the desktop nav, so the URL
-  // also follows #contact while scrolling.
   const pageSections = $$<HTMLElement>('main > section[id]')
 
   let scrollTicking = false
-  // Cache layout metrics: reading offsetTop for every section on each scroll
-  // frame forces a reflow. Refresh only when layout can actually change.
   let sectionTops: number[] = []
   let lastActive = ''
 
   function measureLayout(): void {
-    // While the modal locks the body, section offsets are meaningless.
     if (document.documentElement.classList.contains('menu-open')) return
 
     sectionTops = pageSections.map((section) => section.offsetTop)
   }
 
-  // Hold the hash sync until a deep link has been aligned, so the initial
-  // fragment is not replaced before the browser reaches its section.
   let hashSyncEnabled = !initialHash
 
-  /** Keep the address bar in sync with the section currently in view. */
   function syncLocationHash(hash: string): void {
     if (!hashSyncEnabled || hash === window.location.hash) return
 
@@ -37,9 +29,7 @@ export function initNavigation(): void {
         '',
         `${window.location.pathname}${window.location.search}${hash}`
       )
-    } catch {
-      /* keep the page state if the URL cannot be rewritten */
-    }
+    } catch {}
   }
 
   function updateScrollState(): void {
@@ -124,7 +114,6 @@ export function initNavigation(): void {
   }
 
   function alignLocationHash(behavior: ScrollBehavior = 'auto'): void {
-    // Read the hash captured before the scroll spy can rewrite the URL.
     const hash = initialHash
     if (!hash || hashCorrectionCancelled) return
 
@@ -136,8 +125,6 @@ export function initNavigation(): void {
     })
   }
 
-  // A direct /es/#services load can land before fonts settle, so re-align
-  // after load and once the fonts are ready.
   if (document.readyState === 'complete') {
     alignLocationHash('instant')
   } else {

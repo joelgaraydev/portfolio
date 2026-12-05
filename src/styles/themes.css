@@ -1,18 +1,8 @@
-/* =========================================================
-   Theme switch animation
-   ========================================================= */
-
-/* Let the circular reveal show the old theme through the new snapshot. The
-   animation lives in CSS so it starts with the transition and finishes with
-   it, without waiting for JavaScript. Linear keeps the sweep even and avoids
-   a slow, stuck-looking tail at the end. */
 html.theme-transition::view-transition-old(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* Radius that reaches the farthest viewport corner from the toggle, with a
-   tiny margin so subpixel rounding cannot leave a 1px sliver of the old theme. */
 html.theme-transition {
   --vt-far-x: max(var(--vt-x), calc(100dvw - var(--vt-x)));
   --vt-far-y: max(var(--vt-y), calc(100dvh - var(--vt-y)));
@@ -34,8 +24,6 @@ html.theme-transition::view-transition-new(root) {
   }
 }
 
-/* Small screens cover the viewport too fast for the circle to read as a
-   reveal, which looks like a flash. A short cross-fade is calmer there. */
 @media (max-width: 900px) {
   html.theme-transition::view-transition-new(root) {
     animation: theme-fade 180ms ease both;
@@ -53,34 +41,22 @@ html.theme-transition::view-transition-new(root) {
   }
 }
 
-/* Hover states and controls stay usable while the reveal runs. */
 html.theme-transition::view-transition {
   pointer-events: none;
 }
 
-/* The page is a frozen snapshot for the duration of the transition, so any
-   CSS transition starting inside it could be captured half-way. Snap values
-   instead of capturing them mid-way. */
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
   transition: none !important;
 }
 
-/* The snapshot freezes loop animations; pause the live ones too so they do not
-   jump when the transition ends. Finite entrance animations keep running. */
 html.theme-transition .status-dot::after,
 html.theme-transition .marquee-track,
 html.theme-transition .message p.is-typing::after {
   animation-play-state: paused;
 }
 
-/* =========================================================
-   Contrast surfaces
-   ========================================================= */
-
-/* The contrast sections always render opposite to the page, so their native
-   UI (form controls, scrollbars) should follow the surface they sit on. */
 .ai,
 .contact,
 .site-footer {
@@ -101,7 +77,6 @@ html[data-theme='dark'] .site-footer {
   }
 }
 
-/* Focus rings on contrast surfaces use the surface accent, not the page one. */
 .ai :focus-visible,
 .contact :focus-visible,
 .site-footer :focus-visible {

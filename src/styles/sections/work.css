@@ -1,6 +1,3 @@
-/* =========================================================
-   Work
-   ========================================================= */
 .work {
   position: relative;
 }
@@ -143,20 +140,14 @@
   color: light-dark(var(--ink), #111);
 }
 
-/* Let the icon follow the badge's responsive font size. */
 .project-badge .icon {
   height: 1em;
   width: 1em;
 }
 
-/* Native open/close: ::details-content plus interpolate-size lets the panel
-   animate from 0 to its intrinsic height. Browsers without either feature
-   keep the instant toggle. */
 .project::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
-  /* Keeps layout containment constant across states, so toggling
-     content-visibility cannot make the transition jitter. */
   contain: layout;
 }
 
@@ -291,7 +282,6 @@
   color: var(--accent-text);
 }
 
-/* Floating project preview */
 .project-preview {
   position: fixed;
   top: 0;
@@ -374,7 +364,6 @@
   display: flex;
 }
 
-/* Campaign wireframe */
 .preview-scene--campaign {
   align-items: stretch;
 }
@@ -462,7 +451,6 @@
   background: rgba(255, 255, 255, 0.75);
 }
 
-/* Approval flow */
 .preview-scene--approval {
   align-items: center;
   justify-content: center;
@@ -517,7 +505,6 @@
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* Compression comparison */
 .preview-scene--compress {
   align-items: center;
   justify-content: center;
@@ -569,7 +556,6 @@
   opacity: 0.8;
 }
 
-/* Bottom case data */
 .preview-bottom {
   display: flex;
   flex-direction: column;

@@ -11,11 +11,6 @@ function prefetch(href: string): void {
   document.head.append(link)
 }
 
-/**
- * The other language route is a full static page, so prefetch it only when
- * the visitor shows intent: hovering or focusing the switch, or opening the
- * mobile menu. Loading it on every page view competes with the current page.
- */
 export function initLanguagePrefetch(): void {
   const links = document.querySelectorAll<HTMLAnchorElement>('.lang-switch a')
   if (!links.length) return

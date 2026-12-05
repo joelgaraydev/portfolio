@@ -1,10 +1,6 @@
-/* =========================================================
-   Tokens
-   ========================================================= */
 :root {
   color-scheme: light dark;
 
-  /* Page colors resolve with the used color-scheme. */
   --paper: light-dark(#f3f0e8, #0f0e0c);
   --paper-2: light-dark(#ece8dd, #16130f);
   --ink: light-dark(#131210, #f3f0e8);
@@ -25,8 +21,6 @@
     rgba(15, 14, 12, 0.94)
   );
 
-  /* Contrast surfaces: dark in light mode, light in dark mode. These stay
-     independent of color-scheme because the sections force it for native UI. */
   --inverse-bg: #131210;
   --inverse-surface: #181611;
   --inverse-ink: #f3f0e8;
@@ -69,7 +63,6 @@ html[data-theme='dark'] {
   --inverse-shadow: rgba(19, 18, 16, 0.18);
 }
 
-/* No stored choice: CSS follows the OS. */
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
     --inverse-bg: #f3f0e8;

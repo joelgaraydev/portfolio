@@ -63,7 +63,6 @@ export function initMenu(): void {
     isClosing = true
     dialog.setAttribute('data-closing', '')
 
-    // Let the style change start the transition before waiting on it.
     window.requestAnimationFrame(() => {
       const animations = dialog.getAnimations()
       const finished = Promise.allSettled(
@@ -100,8 +99,6 @@ export function initMenu(): void {
     menu.removeAttribute('data-closing')
     setMenuState(false)
     unlockPageScroll()
-    // Focus must never move the page: while a section link is being followed,
-    // a focus scroll would interrupt the fragment navigation.
     menuButton.focus({ preventScroll: true })
 
     if (!pendingHash) return
@@ -109,9 +106,6 @@ export function initMenu(): void {
     const hash = pendingHash
     pendingHash = null
 
-    // Let the browser update the URL first, then make sure it really lands on
-    // the section instead of the previous scroll position. The CSS
-    // scroll-behavior (and its reduced-motion override) picks the easing.
     window.requestAnimationFrame(() => {
       scrollToHash(hash)
     })
@@ -131,7 +125,6 @@ export function initMenu(): void {
       }
 
       pendingHash = href
-      // Confirmation state on the chosen row while the dialog collapses.
       link.classList.add('is-chosen')
       closeMenu()
     })

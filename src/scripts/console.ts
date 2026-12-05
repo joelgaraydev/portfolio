@@ -23,7 +23,6 @@ let preparedAnswers: PreparedAnswer[] | null = null
 
 function loadAssistant(): Promise<AssistantModule> {
   assistantPromise ??= import('./assistant').catch((error) => {
-    // Let the next interaction retry after a transient network failure.
     assistantPromise = null
     throw error
   })
@@ -79,8 +78,6 @@ export function initConsole(): void {
   const promptButtons = $$<HTMLButtonElement>('[data-prompt-en]')
   const promptsScroll = $<HTMLElement>('[data-console-prompts]')
   const promptsTrack = $<HTMLElement>('[data-console-prompts-track]')
-  // UI strings live in the markup so the full EN/ES dictionaries stay out of
-  // the client bundle. The console only needs these three labels.
   const strings = {
     you: consoleForm?.dataset.you ?? 'You',
     required: consoleForm?.dataset.errorRequired ?? 'Type a question first.',
@@ -121,8 +118,6 @@ export function initConsole(): void {
     return fillTime(assistantFallback[currentLanguage] || assistantFallback.en)
   }
 
-  // Only show the edge fades when the suggestion row can actually scroll,
-  // and drop the one on the side the user has already reached.
   function updatePromptsScrollState(): void {
     if (!promptsScroll || !promptsTrack) return
 

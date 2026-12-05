@@ -1,7 +1,4 @@
 /* biome-ignore-all lint/correctness/noUnknownProperty: animation-trigger, timeline-trigger and trigger-scope are newer than Biome's property table. */
-/* =========================================================
-   Reveal on scroll
-   ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
   @supports (
       (animation-trigger: --reveal play-once) and
@@ -20,9 +17,6 @@
       }
     }
 
-    /* Play once when the block is 80px into the viewport, then keep the
-       final state. Browsers without animation-trigger show the content
-       without any reveal. */
     [data-reveal] {
       timeline-trigger: --reveal view() entry 80px cover 100%;
       trigger-scope: --reveal;
@@ -30,7 +24,6 @@
       animation-trigger: --reveal play-once;
     }
 
-    /* 55ms per sibling, capped at 220ms. */
     [data-reveal]:nth-child(2) {
       animation-delay: 55ms;
     }
@@ -49,9 +42,6 @@
   }
 }
 
-/* =========================================================
-   Reduced motion
-   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
