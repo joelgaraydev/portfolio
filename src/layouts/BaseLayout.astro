@@ -19,7 +19,8 @@ const site = Astro.site ?? Astro.url
 const canonicalUrl = new URL(Astro.url.pathname, site)
 const enUrl = new URL(enPath, site)
 const esUrl = new URL(esPath, site)
-const ogImage = new URL(`${base}og.png`, site)
+const ogLightImage = new URL(`${base}og-light.png`, site)
+const ogDarkImage = new URL(`${base}og-dark.png`, site)
 // Astro's script types do not include the render-blocking attribute yet.
 const renderBlocking = { blocking: 'render' } as Record<string, string>
 ---
@@ -44,16 +45,23 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Joel">
     <meta property="og:url" content={canonicalUrl.href}>
-    <meta property="og:image" content={ogImage.href}>
+    <meta property="og:image" content={ogLightImage.href}>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content={t(lang, 'meta.title')}>
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content={t(lang, 'meta.ogAltLight')}>
+    <meta property="og:image" content={ogDarkImage.href}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content={t(lang, 'meta.ogAltDark')}>
     <meta property="og:locale" content={isEs ? 'es_ES' : 'en_US'}>
     <meta property="og:locale:alternate" content={isEs ? 'en_US' : 'es_ES'}>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content={t(lang, 'meta.title')}>
     <meta name="twitter:description" content={t(lang, 'meta.description')}>
-    <meta name="twitter:image" content={ogImage.href}>
+    <meta name="twitter:image" content={ogLightImage.href}>
+    <meta name="twitter:image:alt" content={t(lang, 'meta.ogAltLight')}>
 
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
     <link

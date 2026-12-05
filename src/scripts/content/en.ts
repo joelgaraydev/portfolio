@@ -6,6 +6,8 @@ export const en = {
   'meta.title': 'Joel — Front-end Developer',
   'meta.description':
     'Joel is a front-end developer focused on product interfaces and design systems, with back-end range to ship complete apps. React, Astro, TypeScript and Node.js.',
+  'meta.ogAltLight': 'Joel — Front-end Developer, light theme',
+  'meta.ogAltDark': 'Joel — Front-end Developer, dark theme',
   skip: 'Skip to content',
 
   'nav.work': 'Work',

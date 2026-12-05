@@ -11,8 +11,18 @@ const THEME_COLOR: Record<Theme, string> = {
 export function initTheme(): void {
   const themeButtons = $$<HTMLButtonElement>('[data-theme-toggle]')
   const root = document.documentElement
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
   let runningTransition: ViewTransition | null = null
   let fallbackTimer = 0
+
+  function hasStoredTheme(): boolean {
+    try {
+      const stored = window.localStorage.getItem(THEME_KEY)
+      return stored === 'dark' || stored === 'light'
+    } catch {
+      return false
+    }
+  }
 
   function getInitialTheme(): Theme {
     const fromDom = root.dataset.theme
@@ -25,15 +35,16 @@ export function initTheme(): void {
       /* localStorage can be unavailable in private mode */
     }
 
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
+    return systemTheme.matches ? 'dark' : 'light'
   }
 
   let currentTheme = getInitialTheme()
   // Intentions are tracked synchronously: the theme inside a view transition
   // is applied in a later callback, so two quick clicks would read it stale.
   let targetTheme = currentTheme
+  // Keep following the OS only until the user makes an explicit choice, even
+  // when localStorage is unavailable and the preference cannot be stored.
+  let followSystemTheme = !hasStoredTheme()
 
   function applyTheme(
     theme: Theme,
@@ -52,6 +63,8 @@ export function initTheme(): void {
     })
 
     if (!persist) return
+
+    followSystemTheme = false
 
     try {
       window.localStorage.setItem(THEME_KEY, currentTheme)
@@ -123,6 +136,17 @@ export function initTheme(): void {
   // Do not persist the system preference on first visit: only an explicit
   // toggle should turn it into a stored choice.
   applyTheme(currentTheme, { persist: false })
+
+  // Follow OS theme changes until the user chooses a theme explicitly.
+  systemTheme.addEventListener('change', (event) => {
+    if (!followSystemTheme) return
+
+    const nextTheme: Theme = event.matches ? 'dark' : 'light'
+    if (nextTheme === currentTheme) return
+
+    targetTheme = nextTheme
+    applyTheme(nextTheme, { persist: false })
+  })
 
   try {
     const cleanUrl = new URL(window.location.href)

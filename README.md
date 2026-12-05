@@ -26,7 +26,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - **CSS custom properties** power the design system, light/dark themes and responsive layout.
 - **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
 - **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, scroll progress, active navigation, scroll reveals, hash alignment, the floating project preview and the scripted console.
-- Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted console answers live in `src/scripts/assistant.ts` and ship with the client script.
+- Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted console answers live in `src/scripts/assistant.ts` and load on the first console interaction.
 
 ## TypeScript
 
@@ -104,7 +104,7 @@ src/
     translations.ts          Dictionary assembly + TranslationKey
     content/en.ts            English copy
     content/es.ts            Spanish copy
-    assistant.ts             Scripted console answers
+    assistant.ts             Scripted console answers (lazy-loaded)
     project-preview.ts       Floating preview (co-located with Work)
     console.ts               Interactive console (co-located with Demo)
   styles/
@@ -120,6 +120,8 @@ src/
   env.d.ts
 public/
   favicon.svg
+  og-light.png               1200x630 Open Graph image, light theme
+  og-dark.png                1200x630 Open Graph image, dark theme
 astro.config.ts
 biome.json
 bunfig.toml
@@ -135,7 +137,7 @@ info.md                      GitHub profile README
 - **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
 - **Theme and layout CSS**: `src/styles/` (fonts, tokens, base, layout, sections, themes, responsive, motion).
 - **Client behaviour**: `src/scripts/` — global modules plus the co-located Work preview and Demo console.
-- **Social preview**: Open Graph tags in `BaseLayout.astro` (add a 1200×630 image and update `og:url`).
+- **Social preview**: `public/og-light.png` and `public/og-dark.png` (1200×630) plus the Open Graph tags in `BaseLayout.astro`. Most scrapers use the first image; the dark variant is declared as a second `og:image`.
 
 ## Deploy to GitHub Pages
 
@@ -154,7 +156,7 @@ This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correc
 
 ## Notes
 
-- The light/dark preference is stored in `localStorage`; no query parameters are used. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
+- The light/dark preference is stored in `localStorage` once the user toggles the theme; until then it follows the system `prefers-color-scheme`. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
 - Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.

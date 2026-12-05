@@ -1,8 +1,4 @@
-import {
-  type AssistantAnswer,
-  assistantAnswers,
-  assistantFallback
-} from './assistant'
+import type { AssistantAnswer } from './assistant'
 import { $, $$ } from './dom'
 import type { Locale } from './types'
 
@@ -17,6 +13,33 @@ type PreparedKey = {
 type PreparedAnswer = {
   answer: AssistantAnswer
   keys: PreparedKey[]
+}
+
+type AssistantModule = typeof import('./assistant')
+
+let assistantPromise: Promise<AssistantModule> | null = null
+let preparedAnswers: PreparedAnswer[] | null = null
+
+function loadAssistant(): Promise<AssistantModule> {
+  assistantPromise ??= import('./assistant').catch((error) => {
+    // Let the next interaction retry after a transient network failure.
+    assistantPromise = null
+    throw error
+  })
+  return assistantPromise
+}
+
+function prepareAnswers(answers: AssistantAnswer[]): PreparedAnswer[] {
+  return answers.map((answer) => ({
+    answer,
+    keys: answer.keys
+      .map((key) => normalizeText(key))
+      .filter((key) => key.length > 0)
+      .map((key) => {
+        const wordCount = key.split(' ').length
+        return { text: key, singleWord: wordCount === 1, wordCount }
+      })
+  }))
 }
 
 function normalizeText(value: string): string {
@@ -40,18 +63,6 @@ function normalizeQuestion(value: string): string {
     .replace(/\bxa\b/g, 'para')
 }
 
-// Keys are static, so normalize them once instead of on every question.
-const preparedAnswers: PreparedAnswer[] = assistantAnswers.map((answer) => ({
-  answer,
-  keys: answer.keys
-    .map((key) => normalizeText(key))
-    .filter((key) => key.length > 0)
-    .map((key) => {
-      const wordCount = key.split(' ').length
-      return { text: key, singleWord: wordCount === 1, wordCount }
-    })
-}))
-
 export function initConsole(): void {
   const prefersReduced = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
@@ -74,13 +85,17 @@ export function initConsole(): void {
       consoleForm?.dataset.errorLong ?? 'Keep it to 140 characters or fewer.'
   }
 
-  function getAnswer(question: string): string {
+  async function getAnswer(question: string): Promise<string> {
+    const { assistantAnswers, assistantFallback } = await loadAssistant()
+    const answers = preparedAnswers ?? prepareAnswers(assistantAnswers)
+    preparedAnswers = answers
+
     const normalized = normalizeQuestion(question)
     const words = normalized.split(' ').filter(Boolean)
     let best: AssistantAnswer | null = null
     let bestScore = 0
 
-    for (const { answer, keys } of preparedAnswers) {
+    for (const { answer, keys } of answers) {
       const score = keys.reduce((total, key) => {
         if (key.singleWord) {
           if (!words.includes(key.text)) return total
@@ -189,9 +204,18 @@ export function initConsole(): void {
     appendMessage('user', clean)
     consoleInput.value = ''
 
-    const answer = getAnswer(clean)
     const bubble = appendMessage('bot', '')
     bubble.classList.add('is-typing')
+
+    let answer: string
+    try {
+      answer = await getAnswer(clean)
+    } catch {
+      answer =
+        currentLanguage === 'es'
+          ? 'No pude cargar el asistente. Inténtalo de nuevo.'
+          : "I couldn't load the assistant. Please try again."
+    }
 
     await new Promise<void>((resolve) => window.setTimeout(resolve, 380))
     await typeText(bubble, answer)
@@ -203,6 +227,16 @@ export function initConsole(): void {
   }
 
   if (!consoleForm || !consoleInput) return
+
+  const consoleRoot = consoleForm.closest<HTMLElement>('.console')
+  const warmAssistant = (): void => {
+    loadAssistant().catch(() => {})
+  }
+
+  if (consoleRoot) {
+    consoleRoot.addEventListener('pointerenter', warmAssistant, { once: true })
+    consoleRoot.addEventListener('focusin', warmAssistant, { once: true })
+  }
 
   consoleForm.addEventListener('submit', (event) => {
     event.preventDefault()
