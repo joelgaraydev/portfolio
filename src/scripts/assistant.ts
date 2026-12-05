@@ -198,8 +198,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'media'
     ],
     text: {
-      en: "Joel has worked on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
-      es: 'Joel ha trabajado en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
+      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
+      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
     }
   },
   {

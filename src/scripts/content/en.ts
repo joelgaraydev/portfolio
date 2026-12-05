@@ -36,7 +36,7 @@ export const en = {
   'hero.title1': 'Precise interface',
   'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
   'hero.lede':
-    "I'm Joel, a front-end developer. I build fast, accessible product interfaces, and I also work on the API and database.",
+    "I'm Joel, a front-end developer with 4+ years of experience. I build fast, accessible product interfaces, and I also work on the API and database.",
   'hero.ctaWork': 'How I built it',
   'hero.ctaAI': 'Talk to Joel.ai',
   'hero.spec.role': 'Role',
@@ -111,10 +111,10 @@ export const en = {
     'The last 10% is what makes an interface feel finished. I sweat the spacing, states, motion and edge cases.',
 
   'experience.label': 'Experience',
-  'experience.note': 'Editorial & subscriptions',
+  'experience.note': '4+ years · Editorial & subscriptions',
   'experience.title': "Platforms where<br><em>I've built.</em>",
   'experience.intro':
-    'Editorial and subscription products where the CMS, the paywall and the front end have to work as one.',
+    '4+ years building editorial and subscription products where the CMS, the paywall and the front end have to work as one.',
   'experience.arcxp.text':
     'CMS-driven front ends: content models, editorial workflows and component integration.',
   'experience.arcxp.tags': 'CMS · Editorial · Content APIs',
