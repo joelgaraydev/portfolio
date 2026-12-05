@@ -119,7 +119,6 @@
   .project {
     --project-index: 32px;
     --project-gap: 14px;
-    --project-pad: 0px;
   }
 
   .project-row {

@@ -11,6 +11,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 24px);
   scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
 
