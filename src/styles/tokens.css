@@ -2,21 +2,31 @@
    Tokens
    ========================================================= */
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #ece8dd;
-  --ink: #131210;
-  --muted: #686259;
-  --line: rgba(19, 18, 16, 0.16);
-  --line-soft: rgba(19, 18, 16, 0.09);
-  --line-strong: rgba(19, 18, 16, 0.3);
-  --paper-soft: rgba(243, 240, 232, 0.68);
-  --accent: #d63b0f;
-  --accent-text: #b5320b;
-  --accent-light: #ff7a52;
-  --green: #2f9e6b;
-  --on-accent: #fff;
+  color-scheme: light dark;
 
-  /* Contrast surfaces: dark in light mode, light in dark mode. */
+  /* Page colors resolve with the used color-scheme. */
+  --paper: light-dark(#f3f0e8, #0f0e0c);
+  --paper-2: light-dark(#ece8dd, #16130f);
+  --ink: light-dark(#131210, #f3f0e8);
+  --muted: light-dark(#686259, #a39d92);
+  --line: light-dark(rgba(19, 18, 16, 0.16), rgba(243, 240, 232, 0.16));
+  --line-soft: light-dark(rgba(19, 18, 16, 0.09), rgba(243, 240, 232, 0.09));
+  --line-strong: light-dark(rgba(19, 18, 16, 0.3), rgba(243, 240, 232, 0.3));
+  --paper-soft: rgba(243, 240, 232, 0.68);
+  --accent: light-dark(#d63b0f, #ff6a3d);
+  --accent-text: light-dark(#b5320b, #ff6a3d);
+  --accent-light: light-dark(#ff7a52, #ff9a78);
+  --green: light-dark(#2f9e6b, #4fc98a);
+  --on-accent: light-dark(#fff, #111);
+
+  --header-bg: light-dark(rgba(243, 240, 232, 0.78), rgba(15, 14, 12, 0.82));
+  --header-bg-scrolled: light-dark(
+    rgba(243, 240, 232, 0.92),
+    rgba(15, 14, 12, 0.94)
+  );
+
+  /* Contrast surfaces: dark in light mode, light in dark mode. These stay
+     independent of color-scheme because the sections force it for native UI. */
   --inverse-bg: #131210;
   --inverse-surface: #181611;
   --inverse-ink: #f3f0e8;
@@ -39,26 +49,14 @@
   --pad: clamp(20px, 4.6vw, 72px);
   --max: 1560px;
   --header: 76px;
+}
 
+html[data-theme='light'] {
   color-scheme: light;
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
-
-  --paper: #0f0e0c;
-  --paper-2: #16130f;
-  --ink: #f3f0e8;
-  --muted: #a39d92;
-  --line: rgba(243, 240, 232, 0.16);
-  --line-soft: rgba(243, 240, 232, 0.09);
-  --line-strong: rgba(243, 240, 232, 0.3);
-  --paper-soft: rgba(243, 240, 232, 0.68);
-  --accent: #ff6a3d;
-  --accent-text: #ff6a3d;
-  --accent-light: #ff9a78;
-  --green: #4fc98a;
-  --on-accent: #111;
 
   --inverse-bg: #f3f0e8;
   --inverse-surface: #e8e3d7;
@@ -69,4 +67,19 @@ html[data-theme='dark'] {
   --inverse-green: #176b42;
   --inverse-green-rgb: 23 107 66;
   --inverse-shadow: rgba(19, 18, 16, 0.18);
+}
+
+/* No stored choice: CSS follows the OS. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --inverse-bg: #f3f0e8;
+    --inverse-surface: #e8e3d7;
+    --inverse-ink: #131210;
+    --inverse-ink-rgb: 19 18 16;
+    --inverse-accent: #b5320b;
+    --inverse-accent-rgb: 181 50 11;
+    --inverse-green: #176b42;
+    --inverse-green-rgb: 23 107 66;
+    --inverse-shadow: rgba(19, 18, 16, 0.18);
+  }
 }

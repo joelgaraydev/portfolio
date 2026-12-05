@@ -23,8 +23,8 @@
 }
 
 .project:is(:hover, :focus-visible) {
-  background: var(--ink);
-  color: var(--paper);
+  background: light-dark(var(--ink), #1b1813);
+  color: light-dark(var(--paper), var(--ink));
 }
 
 .project:focus-visible {
@@ -113,9 +113,9 @@
 }
 
 .project:is(:hover, :focus-visible) .project-badge {
-  border-color: var(--accent-light);
-  background: var(--accent-light);
-  color: var(--ink);
+  border-color: light-dark(var(--accent-light), var(--accent));
+  background: light-dark(var(--accent-light), var(--accent));
+  color: light-dark(var(--ink), #111);
 }
 
 .build-facts {

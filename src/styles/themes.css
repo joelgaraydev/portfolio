@@ -56,22 +56,8 @@ html.theme-transition .message p.is-typing::after {
   animation-play-state: paused;
 }
 
-/* Fallback for browsers without the View Transitions API. */
-html.theme-fallback,
-html.theme-fallback *,
-html.theme-fallback *::before,
-html.theme-fallback *::after {
-  transition:
-    background-color 0.4s ease,
-    border-color 0.4s ease,
-    color 0.4s ease,
-    fill 0.4s ease,
-    stroke 0.4s ease,
-    box-shadow 0.4s ease !important;
-}
-
 /* =========================================================
-   Dark theme overrides
+   Contrast surfaces
    ========================================================= */
 
 /* The contrast sections always render opposite to the page, so their native
@@ -88,28 +74,17 @@ html[data-theme='dark'] .site-footer {
   color-scheme: light;
 }
 
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .ai,
+  html:not([data-theme]) .contact,
+  html:not([data-theme]) .site-footer {
+    color-scheme: light;
+  }
+}
+
 /* Focus rings on contrast surfaces use the surface accent, not the page one. */
 .ai :focus-visible,
 .contact :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--inverse-accent);
-}
-
-html[data-theme='dark'] .site-header {
-  background-color: rgba(15, 14, 12, 0.82);
-}
-
-html[data-theme='dark'] .site-header.is-scrolled {
-  background-color: rgba(15, 14, 12, 0.94);
-}
-
-html[data-theme='dark'] .project:is(:hover, :focus-visible) {
-  background: #1b1813;
-  color: var(--ink);
-}
-
-html[data-theme='dark'] .project:is(:hover, :focus-visible) .project-badge {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #111;
 }

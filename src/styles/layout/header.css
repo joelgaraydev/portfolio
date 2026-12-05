@@ -6,7 +6,7 @@
   top: 0;
   z-index: 60;
   border-bottom: 1px solid transparent;
-  background: rgba(243, 240, 232, 0.78);
+  background: var(--header-bg);
   backdrop-filter: blur(18px) saturate(130%);
   -webkit-backdrop-filter: blur(18px) saturate(130%);
   transition:
@@ -16,7 +16,7 @@
 
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
-  background: rgba(243, 240, 232, 0.92);
+  background: var(--header-bg-scrolled);
 }
 
 .header-inner {

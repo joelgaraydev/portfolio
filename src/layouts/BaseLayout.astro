@@ -37,7 +37,16 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <link rel="alternate" hreflang="es" href={esUrl.href}>
     <link rel="alternate" hreflang="x-default" href={enUrl.href}>
     <link rel="prefetch" href={isEs ? enPath : esPath}>
-    <meta name="theme-color" content="#f3f0e8">
+    <meta
+      name="theme-color"
+      content="#f3f0e8"
+      media="(prefers-color-scheme: light)"
+    >
+    <meta
+      name="theme-color"
+      content="#0f0e0c"
+      media="(prefers-color-scheme: dark)"
+    >
     <meta name="color-scheme" content="light dark">
 
     <meta property="og:title" content={t(lang, 'meta.title')}>
@@ -90,22 +99,20 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <script is:inline {...renderBlocking}>
     ;(() => {
       const root = document.documentElement
-      root.classList.add('js')
       try {
         const key = 'joel-portfolio-theme'
         const stored = window.localStorage.getItem(key)
-        let theme = stored
-        if (theme !== 'dark' && theme !== 'light') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light'
-        }
-        root.dataset.theme = theme
-        const meta = document.querySelector('meta[name="theme-color"]')
-        if (meta)
-          meta.setAttribute('content', theme === 'dark' ? '#0f0e0c' : '#f3f0e8')
+        if (stored !== 'dark' && stored !== 'light') return
+
+        root.dataset.theme = stored
+        const color = stored === 'dark' ? '#0f0e0c' : '#f3f0e8'
+        document
+          .querySelectorAll('meta[name="theme-color"]')
+          .forEach((meta) => {
+            meta.setAttribute('content', color)
+          })
       } catch {
-        root.dataset.theme = 'light'
+        /* CSS prefers-color-scheme keeps the initial theme */
       }
     })()
     </script>

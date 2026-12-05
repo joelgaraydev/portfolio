@@ -22,6 +22,13 @@ export default defineConfig({
   },
   devToolbar: {
     enabled: false
+  },
+  vite: {
+    build: {
+      // Lightning CSS merges animation-timeline into the animation shorthand
+      // and corrupts animation-range. Keep the scroll-driven CSS intact.
+      cssMinify: 'esbuild'
+    }
   }
   // For GitHub Pages in a repo named "portfolio", add:
   // site: "https://tu-usuario.github.io",

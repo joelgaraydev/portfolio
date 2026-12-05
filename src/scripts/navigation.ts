@@ -3,7 +3,6 @@ import { scrollToHash } from './scroll'
 
 export function initNavigation(): void {
   const header = $<HTMLElement>('[data-header]')
-  const progressBar = $<HTMLElement>('[data-progress]')
   const navLinks = $$<HTMLAnchorElement>('[data-nav]')
   const initialHash = window.location.hash
 
@@ -15,7 +14,6 @@ export function initNavigation(): void {
   // Cache layout metrics: reading offsetTop for every section on each scroll
   // frame forces a reflow. Refresh only when layout can actually change.
   let sectionTops: number[] = []
-  let maxScroll = 0
   let lastActive = ''
 
   function measureLayout(): void {
@@ -23,10 +21,6 @@ export function initNavigation(): void {
     if (document.documentElement.classList.contains('menu-open')) return
 
     sectionTops = pageSections.map((section) => section.offsetTop)
-    maxScroll = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight
-    )
   }
 
   // Hold the hash sync until a deep link has been aligned, so the initial
@@ -56,12 +50,6 @@ export function initNavigation(): void {
 
     const scrollY = window.scrollY
     header?.classList.toggle('is-scrolled', scrollY > 10)
-
-    if (progressBar) {
-      const ratio =
-        maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0
-      progressBar.style.transform = `scaleX(${ratio})`
-    }
 
     let active = ''
     pageSections.forEach((section, index) => {
@@ -159,25 +147,4 @@ export function initNavigation(): void {
   }
 
   document.fonts?.ready.then(() => alignLocationHash('instant'))
-
-  if ('IntersectionObserver' in window) {
-    const revealElements = $$<HTMLElement>('[data-reveal]')
-
-    document.documentElement.classList.add('reveal-init')
-
-    const observer = new IntersectionObserver(
-      (entries, entryObserver) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-visible')
-          entryObserver.unobserve(entry.target)
-        })
-      },
-      { rootMargin: '0px 0px -7% 0px', threshold: 0.08 }
-    )
-
-    revealElements.forEach((element) => {
-      observer.observe(element)
-    })
-  }
 }

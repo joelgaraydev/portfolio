@@ -1,31 +1,34 @@
 # Animaciones y estado: qué sigue en JavaScript y por qué
 
-Auditoría de las partes que todavía usan JavaScript para animar o cambiar estado en el portfolio. El criterio es estricto: **solo se mueve a CSS si el resultado visible y el comportamiento son equivalentes**. Cuando CSS cambia el resultado, se queda en JS.
+Auditoría de las partes que todavía usan JavaScript para animar o cambiar estado en el portfolio. El criterio general es **solo se mueve a CSS si el resultado visible y el comportamiento son equivalentes**. La excepción es el reveal: usa `animation-trigger`, que reproduce el fade-up único, pero solo está en Chromium; en el resto de navegadores no hay animación.
 
 ## Resumen
 
-| Área | JS actual | Por qué no CSS todavía |
+| Área | Implementación actual | Estado |
 | --- | --- | --- |
-| Trigger del reveal | `IntersectionObserver` + `.is-visible` | `animation-timeline: view()` convertiría el fade-up de 0.85s en un efecto *scrub* reversible. `animation-trigger` sería el equivalente, pero aún no es Baseline. |
+| Trigger del reveal | `animation-trigger` + `play-once` | Es CSS en Chromium 146+. En el resto no hay animación: el contenido se muestra estático. |
 | Preview de proyectos | `pointerenter`/`pointermove` + rAF + clamp | CSS no conoce la posición del cursor. Anclar con `anchor-positioning` pegaría la tarjeta a la fila, no al puntero; una transición CSS cambiaría el *trailing* del lerp. |
 | Typewriter de la consola | `setInterval` + `textContent` | El texto es dinámico, multilínea y actualiza un `aria-live`. CSS no puede trocear texto real y mantener esa semántica. |
 | Header `is-scrolled` | Clase a los 10px + transición de 0.18s | Una scroll-driven animation podría animar fondo/borde, pero no reproducir el cambio de estado a 10px con su transición temporal. El listener de scroll sigue siendo necesario para el scrollspy. |
 | Scrollspy / nav activa | Scroll listener + `aria-current` | `scroll-target-group` + `:target-current` solo está en Chromium y elige la sección activa de otra forma. `aria-current` sigue necesitando JS. |
 | Semántica del modal | `showModal()`, `close()`, foco y bloqueo del fondo | CSS anima la apertura y el cierre desde el botón CLOSE (`data-closing`). No puede abrir un `<dialog>` modal, marcarlo como top layer, inertizar el resto, gestionar foco/Escape ni fijar el `body` sin perder el scroll. |
-| Cambio de tema | `startViewTransition`, `localStorage`, `meta theme-color` | La animación ya es CSS/View Transitions. CSS no puede iniciar una View Transition, persistir la preferencia ni actualizar el meta. |
+| Cambio de tema | `light-dark()`, `prefers-color-scheme`, `startViewTransition`, `localStorage` | Los colores y el tema del sistema son CSS; JS solo persiste, inicia la View Transition y actualiza el meta. |
 | Mensajes de error de la consola | Texto bilingüe + `aria-invalid` + `aria-describedby` | La presentación del borde ya es CSS con `:has()`. El texto dinámico, el foco y el anuncio accesible necesitan JS. |
-| Fallback del progress bar | `scroll` listener + `scaleX()` | Solo se ejecuta si el navegador no soporta `animation-timeline: scroll()`. Sin scroll timelines no hay forma CSS de calcular el progreso. |
+| Barra de progreso | `animation-timeline: scroll()` | 100% CSS. Sin scroll timelines la barra queda a 0; no hay fallback JS. |
 | Scroll a anclas | `scrollToHash()` + clamp + alineación de hash | Hace falta para los deep links y el offset del header. `scroll-padding-top` ya resuelve la parte CSS. |
 
 ## Detalle
 
 ### 1. Reveal al hacer scroll
 
-- Archivos: `src/scripts/navigation.ts`, `src/styles/motion.css`.
-- El JS solo añade `reveal-init` y `is-visible`; la animación es CSS.
-- `animation-timeline: view()` haría que el elemento se anime según su posición en el scrollport: se acelera al hacer scroll rápido, se frena al hacerlo lento y se invierte al subir. El efecto actual es un fade-up de 0.85s que ocurre **una vez** al entrar.
-- `animation-trigger` (scroll-triggered animations) sería el reemplazo exacto, pero a la fecha de esta auditoría no es Baseline en Firefox/Safari.
-- Mantener el `IntersectionObserver` es la opción que conserva el resultado.
+- Archivo: `src/styles/motion.css`.
+- Ya no hay JS: `timeline-trigger` crea un trigger de vista y `animation-trigger: --reveal play-once` lanza el fade-up de 0.85s una sola vez cuando el bloque entra 80px en el viewport.
+- `play-once` conserva el estado final: al subir no se invierte y al volver a bajar no se repite.
+- El stagger de 55ms por hermano (máximo 220ms) se mantiene con `animation-delay` en `:nth-child()`.
+- `@supports ((animation-trigger: --reveal play-once) and (timeline-trigger: --reveal view()) and (trigger-scope: --reveal))` limita todo a navegadores compatibles. Sin soporte no se aplica ninguna animación y el contenido se ve estático.
+- `trigger-scope` evita que los triggers `--reveal` de cada bloque colisionen entre sí.
+- No se combina con `animation-timeline` en la misma animación: en Chrome 156 la animación se queda con progreso 0. Son mecanismos distintos: `animation-trigger` dispara una animación temporal y `animation-timeline` ata el progreso al scroll.
+- A fecha de esta auditoría `animation-trigger` solo está en Chromium 146+; Firefox y Safari no lo soportan.
 
 ### 2. Preview flotante de proyectos
 
@@ -78,8 +81,12 @@ Auditoría de las partes que todavía usan JavaScript para animar o cambiar esta
 ### 7. Cambio de tema
 
 - Archivos: `src/scripts/theme.ts`, `src/styles/themes.css`, `src/styles/tokens.css`.
-- La animación (círculo con `clip-path`) y los colores son CSS. El radio se calcula en CSS con `hypot()`/`max()`.
-- Sigue en JS: `document.startViewTransition()`, el origen del círculo, la persistencia en `localStorage`, el `data-theme` y el `meta theme-color`.
+- Los colores usan `light-dark()` y `color-scheme`; `prefers-color-scheme` aplica el tema del sistema sin JS. Sin elección guardada no se escribe `data-theme`.
+- `html[data-theme='light'/'dark']` solo fuerza `color-scheme` cuando el usuario elige. Los tokens inversos se cambian con `[data-theme]` y con la media query `prefers-color-scheme` para el caso sin atributo.
+- La animación (círculo con `clip-path`) y el radio siguen en CSS. `theme-transition` sigue limitando el círculo al cambio de tema: `:active-view-transition` sola afectaría también a las transiciones EN/ES.
+- Sigue en JS: `document.startViewTransition()`, el origen del círculo, la persistencia en `localStorage`, el `data-theme` cuando hay elección manual y el `meta theme-color`. El meta usa dos etiquetas con `media` para seguir al SO por defecto; al elegir manualmente, JS actualiza ambas.
+- `aria-pressed` se sincroniza al cargar y al cambiar de tema. Si el SO cambia con la página abierta y no hay elección manual, el tema cambia por CSS pero el estado ARIA no se actualiza hasta el siguiente click.
+- El fallback `fadeTheme`/`theme-fallback` se eliminó: las View Transitions same-document son Baseline; sin soporte el tema cambia de golpe, sin crossfade.
 - CSS no puede iniciar una View Transition ni persistir la preferencia entre páginas.
 
 ### 8. Formulario de la consola
@@ -91,9 +98,10 @@ Auditoría de las partes que todavía usan JavaScript para animar o cambiar esta
 
 ### 9. Barra de progreso de scroll
 
-- Archivos: `src/styles/base.css`, `src/scripts/navigation.ts`.
-- En navegadores con scroll-driven animations, la barra es 100% CSS.
-- El JS solo actualiza `transform` como fallback si `CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')` falla. Sin esa API no hay forma CSS de conocer el progreso.
+- Archivo: `src/styles/base.css`.
+- La barra es 100% CSS: `animation-timeline: scroll(root block)` + `animation-range: 0% 100%` mapean `scaleX()` al progreso real del scroll.
+- No hay fallback JS: sin scroll timelines la barra se queda en `scaleX(0)`.
+- El build usa esbuild para CSS (`vite.build.cssMinify`) porque Lightning CSS fusionaba `animation-timeline` en el shorthand `animation` y corrompía `animation-range`.
 
 ### 10. Scroll a anclas
 
@@ -105,9 +113,13 @@ Auditoría de las partes que todavía usan JavaScript para animar o cambiar esta
 
 Para evitar duplicarlo en el futuro:
 
-- Barra de progreso de scroll (scroll-driven animation + fallback JS).
-- Stagger del reveal (`:nth-child()`).
-- Trigger visual del reveal (`IntersectionObserver` + CSS transition).
+- Barra de progreso de scroll (`animation-timeline: scroll()`, sin JS).
+- Stagger del reveal (`:nth-child()` + `animation-delay`).
+- Reveal al scroll (`animation-trigger` + `play-once`, sin JS).
+- Tema del sistema con `light-dark()` + `prefers-color-scheme`; `color-scheme` por tema en `tokens.css`.
+- `meta theme-color` con dos etiquetas `media` para seguir al SO.
+- Cambio de tema sin fallback JS: View Transitions same-document o cambio instantáneo.
+- Minificador CSS con esbuild para conservar timeline y range.
 - Scroll lock del modal (`overscroll-behavior` + `::backdrop`).
 - Borde de error del formulario (`:has()` + `aria-invalid`).
 - Estado activo de nav e idioma (`[aria-current]`).
@@ -125,7 +137,7 @@ Para evitar duplicarlo en el futuro:
 
 - **Reset global de reduced motion**: `motion.css` usa `animation-duration: 0.01ms !important` sobre todo. La guía `motion` desaconseja ese reset global; se puede refactorizar por componente.
 - **Pausa del marquee**: el marquee dura más de 5s y no tiene botón de pausa accesible; WCAG 2.2.2 pide un control visible.
-- **Reveal con `animation-trigger`**: cuando sea Baseline, se puede sustituir el `IntersectionObserver` sin cambiar el fade-up.
+- **Reveal en Firefox y Safari**: al no estar `animation-trigger`, el contenido aparece sin animación. Es intencional: no se añade `IntersectionObserver`.
 - **Scrollspy con `scroll-target-group`**: cuando esté en todos los navegadores y se acepte su criterio de sección activa.
 
 ## Regla para futuras mejoras
@@ -134,5 +146,5 @@ Antes de mover algo a CSS:
 
 1. Confirmar que el resultado visual y el comportamiento son idénticos.
 2. Confirmar que el estado no depende de una API imperativa (foco, `showModal()`, View Transitions, `localStorage`).
-3. Confirmar soporte o añadir un fallback con detección de capacidad, no con user-agent.
+3. Confirmar soporte con detección de capacidad, no con user-agent. Si el efecto es decorativo, se acepta mostrarlo estático sin animación.
 4. Si CSS cambia el resultado, dejarlo en JS y documentarlo aquí.

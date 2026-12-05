@@ -235,6 +235,18 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
   transform: rotate(0deg) scale(1);
 }
 
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-toggle .icon-moon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.35);
+  }
+
+  html:not([data-theme]) .theme-toggle .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
 .menu-nav {
   display: flex;
   flex: 1;

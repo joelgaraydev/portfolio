@@ -1,4 +1,4 @@
-import { $, $$ } from './dom'
+import { $$ } from './dom'
 
 type Theme = 'dark' | 'light'
 
@@ -10,10 +10,10 @@ const THEME_COLOR: Record<Theme, string> = {
 
 export function initTheme(): void {
   const themeButtons = $$<HTMLButtonElement>('[data-theme-toggle]')
+  const themeColors = $$<HTMLMetaElement>('meta[name="theme-color"]')
   const root = document.documentElement
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
   let runningTransition: ViewTransition | null = null
-  let fallbackTimer = 0
 
   function hasStoredTheme(): boolean {
     try {
@@ -42,21 +42,35 @@ export function initTheme(): void {
   // Intentions are tracked synchronously: the theme inside a view transition
   // is applied in a later callback, so two quick clicks would read it stale.
   let targetTheme = currentTheme
-  // Keep following the OS only until the user makes an explicit choice, even
-  // when localStorage is unavailable and the preference cannot be stored.
-  let followSystemTheme = !hasStoredTheme()
+  // The OS theme is handled by CSS; this flag only tells the toggle whether
+  // it should start from the effective system theme or from a manual choice.
+  let hasManualChoice = hasStoredTheme()
 
   function applyTheme(
     theme: Theme,
-    { persist = true }: { persist?: boolean } = {}
+    {
+      persist = true,
+      syncAttribute = true,
+      syncMeta = true
+    }: {
+      persist?: boolean
+      syncAttribute?: boolean
+      syncMeta?: boolean
+    } = {}
   ): void {
     currentTheme = theme
-    root.dataset.theme = currentTheme
-    root.style.colorScheme = currentTheme
 
-    const themeColor = $<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor)
-      themeColor.setAttribute('content', THEME_COLOR[currentTheme])
+    if (syncAttribute) {
+      root.dataset.theme = currentTheme
+    } else {
+      root.removeAttribute('data-theme')
+    }
+
+    if (syncMeta) {
+      themeColors.forEach((meta) => {
+        meta.setAttribute('content', THEME_COLOR[currentTheme])
+      })
+    }
 
     themeButtons.forEach((button) => {
       button.setAttribute('aria-pressed', String(currentTheme === 'dark'))
@@ -64,7 +78,7 @@ export function initTheme(): void {
 
     if (!persist) return
 
-    followSystemTheme = false
+    hasManualChoice = true
 
     try {
       window.localStorage.setItem(THEME_KEY, currentTheme)
@@ -73,26 +87,11 @@ export function initTheme(): void {
     }
   }
 
-  // Browsers without View Transitions get a soft crossfade between the
-  // color tokens instead of the circle.
-  function fadeTheme(theme: Theme): void {
-    root.classList.add('theme-fallback')
-    // Commit the transition rules before the colors change, otherwise the
-    // browser would coalesce both styles and skip the animation.
-    root.getBoundingClientRect()
-    applyTheme(theme)
-
-    window.clearTimeout(fallbackTimer)
-    fallbackTimer = window.setTimeout(() => {
-      root.classList.remove('theme-fallback')
-    }, 450)
-  }
-
   // Expand a circle with the incoming theme over the whole page, from the
   // toggle's position.
   function revealTheme(theme: Theme, origin: HTMLElement | null): void {
     if (typeof document.startViewTransition !== 'function') {
-      fadeTheme(theme)
+      applyTheme(theme)
       return
     }
 
@@ -133,19 +132,12 @@ export function initTheme(): void {
     revealTheme(theme, origin)
   }
 
-  // Do not persist the system preference on first visit: only an explicit
-  // toggle should turn it into a stored choice.
-  applyTheme(currentTheme, { persist: false })
-
-  // Follow OS theme changes until the user chooses a theme explicitly.
-  systemTheme.addEventListener('change', (event) => {
-    if (!followSystemTheme) return
-
-    const nextTheme: Theme = event.matches ? 'dark' : 'light'
-    if (nextTheme === currentTheme) return
-
-    targetTheme = nextTheme
-    applyTheme(nextTheme, { persist: false })
+  // No stored choice: leave data-theme out so CSS follows prefers-color-scheme.
+  const stored = hasStoredTheme()
+  applyTheme(currentTheme, {
+    persist: false,
+    syncAttribute: stored,
+    syncMeta: stored
   })
 
   try {
@@ -161,6 +153,13 @@ export function initTheme(): void {
 
   themeButtons.forEach((button) => {
     button.addEventListener('click', () => {
+      // If the page was following the OS, start from the theme currently in
+      // effect. CSS may have changed it since this module was initialized.
+      if (!hasManualChoice) {
+        targetTheme = systemTheme.matches ? 'dark' : 'light'
+        hasManualChoice = true
+      }
+
       targetTheme = targetTheme === 'dark' ? 'light' : 'dark'
       switchTheme(targetTheme, button)
     })
