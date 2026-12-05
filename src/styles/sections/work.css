@@ -139,6 +139,30 @@
   transform: rotate(45deg);
 }
 
+/* Native open/close: ::details-content plus interpolate-size lets the panel
+   animate from 0 to its intrinsic height. Browsers without either feature
+   keep the instant toggle. */
+.project::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  /* Keeps layout containment constant across states, so toggling
+     content-visibility cannot make the transition jitter. */
+  contain: layout;
+}
+
+.project:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project::details-content {
+    transition:
+      block-size 0.5s var(--ease),
+      content-visibility 0.5s;
+    transition-behavior: allow-discrete;
+  }
+}
+
 .project-detail {
   padding: 0 var(--project-pad) clamp(24px, 3vw, 34px)
     calc(var(--project-pad) + var(--project-index) + var(--project-gap));
