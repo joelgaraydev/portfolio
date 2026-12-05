@@ -10,22 +10,19 @@ const { lang = 'en' }: Props = Astro.props
 
 <section class="section stack" id="stack" aria-labelledby="stack-title">
   <div class="section-inner">
-    <div class="section-head" data-reveal>
-      <p class="section-label">
-        <span class="section-index">06</span>
-        <span>{t(lang, 'stack.label')}</span>
-      </p>
-      <p class="section-note">{t(lang, 'stack.note')}</p>
-    </div>
+    <p class="section-label stack-label">
+      <span class="section-index">06</span>
+      <span>{t(lang, 'stack.label')}</span>
+    </p>
 
-    <div class="split-intro" data-reveal>
+    <div class="split-intro">
       <h2 id="stack-title">
         <Fragment set:html={t(lang, 'stack.title')} />
       </h2>
       <p>{t(lang, 'stack.intro')}</p>
     </div>
 
-    <div class="stack-rows" data-reveal>
+    <div class="stack-rows">
       <div class="stack-row">
         <h3>{t(lang, 'stack.languages')}</h3>
         <ul class="stack-items">
@@ -88,7 +85,7 @@ const { lang = 'en' }: Props = Astro.props
       </div>
     </div>
 
-    <p class="stack-note" data-reveal>
+    <p class="stack-note">
       {t(lang, 'stack.footer')}
     </p>
   </div>

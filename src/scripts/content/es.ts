@@ -38,25 +38,9 @@ export const es = {
     'Soy Joel, desarrollador front-end con más de <span data-years>{years}</span> años de experiencia. Construyo interfaces de producto rápidas, accesibles y cuidadas al detalle, y los sistemas que hay detrás.',
   'hero.ctaWork': 'Ver el trabajo',
   'hero.ctaAI': 'Habla con Joel.ai',
-  'hero.spec.role': 'Rol',
-  'hero.spec.roleValue': 'Desarrollador front-end',
-  'hero.spec.focus': 'Enfoque',
-  'hero.spec.focusValue': 'Interfaces de producto y sistemas de diseño',
-  'hero.spec.stack': 'Stack',
-  'hero.spec.stackValue': 'TypeScript · React · Astro · Bun · PostgreSQL',
-  'hero.spec.status': 'Estado',
-  'hero.spec.statusValue': 'Disponible',
-
-  'marquee.product': 'Interfaces de producto',
-  'marquee.performance': 'Rendimiento',
-  'marquee.accessibility': 'Accesibilidad',
-  'marquee.apis': 'APIs',
-  'marquee.fullstack': 'Full-stack',
-  'marquee.designSystems': 'Sistemas de diseño',
 
   'work.label': 'Trabajo seleccionado',
-  'work.note': '2022–<span data-current-year>{year}</span> · Casos',
-  'work.title': 'Trabajo real,<br><em>en producción.</em>',
+  'work.title': 'Trabajo real,<br>en producción.',
   'work.intro':
     'Tres proyectos, tres restricciones. El problema, la decisión y lo que cambió. Abre un caso para ver el detalle completo.',
   'work.detail.role': 'Rol',
@@ -117,16 +101,10 @@ export const es = {
   'work.case3.previewCategory': 'Producto propio',
   'work.case3.previewRole': 'Web + escritorio',
   'work.case3.previewResult': 'Lotes de 16 imágenes · sin conexión',
-  'work.more': 'Cada caso incluye rol, restricción, decisión y resultado.',
   'work.ask': 'Hablemos de tu proyecto',
-  'work.fact1.label': 'Casos seleccionados',
-  'work.fact2.label': 'Años de experiencia',
-  'work.fact3.label': 'Idiomas',
-  'work.fact4.label': 'Web moderna',
 
   'about.label': 'Sobre mí',
-  'about.note': 'Front-end, de punta a punta',
-  'about.title': 'Diseño con criterio.<br><em>Rendimiento primero.</em>',
+  'about.title': 'Diseño con criterio.<br>Rendimiento primero.',
   'about.lede':
     'Llevo productos de una idea inicial a una interfaz funcional, y me quedo para el último 10%.',
   'about.p1':
@@ -148,8 +126,7 @@ export const es = {
     'El último 10% es lo que hace que una interfaz se sienta terminada. Cuido el espaciado, los estados, el movimiento y los casos borde.',
 
   'services.label': 'Servicios',
-  'services.note': 'Para equipos y trabajo freelance',
-  'services.title': 'Lo que puedo<br><em>resolver.</em>',
+  'services.title': 'Lo que puedo<br>resolver.',
   'services.intro':
     'Me responsabilizo del desarrollo front-end, desde el primer componente hasta el último detalle.',
   'services.1.title': 'Interfaces de producto',
@@ -169,7 +146,7 @@ export const es = {
   'services.cta': 'Cuéntame qué estás construyendo',
 
   'ai.label': 'Demo interactiva',
-  'ai.title': 'Esto funciona.<br><em>Compruébalo.</em>',
+  'ai.title': 'Esto funciona.<br>Compruébalo.',
   'ai.lede':
     'Un pequeño asistente guionado que responde preguntas sobre Joel, el sitio y el stack. Lo que importa es la interfaz que lo rodea.',
   'ai.step1.title': 'La restricción',
@@ -203,8 +180,7 @@ export const es = {
   'ai.error.long': 'Máximo 140 caracteres.',
 
   'stack.label': 'Stack',
-  'stack.note': 'Probado en producción',
-  'stack.title': 'Las herramientas cambian.<br><em>Los fundamentos no.</em>',
+  'stack.title': 'Las herramientas cambian.<br>Los fundamentos no.',
   'stack.intro':
     'Un stack práctico, elegido por velocidad, mantenibilidad y una experiencia de desarrollo que no se interpone.',
   'stack.languages': 'Lenguajes',

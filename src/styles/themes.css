@@ -51,8 +51,6 @@ html.theme-transition *::after {
   transition: none !important;
 }
 
-html.theme-transition .status-dot::after,
-html.theme-transition .marquee-track,
 html.theme-transition .message p.is-typing::after {
   animation-play-state: paused;
 }

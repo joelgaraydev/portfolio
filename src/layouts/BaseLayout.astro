@@ -94,7 +94,7 @@ const structuredData = {
       '@id': personId,
       name: 'Joel',
       url: siteRoot.href,
-      jobTitle: t(lang, 'hero.spec.roleValue'),
+      jobTitle: isEs ? 'Desarrollador front-end' : 'Front-end developer',
       description: t(lang, 'meta.personDescription'),
       knowsAbout,
       knowsLanguage: ['en', 'es'],
@@ -235,13 +235,14 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     </script>
   </head>
   <body id="top">
+    <div
+      class="grain"
+      aria-hidden="true"
+      style={`--grain: url(${base}grain.svg)`}
+    ></div>
     <a class="skip-link" href="#main">
       {t(lang, 'skip')}
     </a>
-    <div class="scroll-progress" aria-hidden="true">
-      <span data-progress></span>
-    </div>
-
     <header class="site-header" data-header>
       <div class="header-inner">
         <a class="brand" href="#top" aria-label={t(lang, 'aria.home')}>

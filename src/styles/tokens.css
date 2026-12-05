@@ -28,7 +28,6 @@
   --inverse-accent: #ff7a52;
   --inverse-accent-rgb: 255 122 82;
   --inverse-green: #57c983;
-  --inverse-green-rgb: 87 201 131;
   --inverse-shadow: rgba(0, 0, 0, 0.5);
 
   --sans: 'Inter Tight', 'Inter Tight Fallback', Arial, Helvetica, sans-serif;
@@ -59,7 +58,6 @@ html[data-theme='dark'] {
   --inverse-accent: #b5320b;
   --inverse-accent-rgb: 181 50 11;
   --inverse-green: #176b42;
-  --inverse-green-rgb: 23 107 66;
   --inverse-shadow: rgba(19, 18, 16, 0.18);
 }
 
@@ -72,7 +70,6 @@ html[data-theme='dark'] {
     --inverse-accent: #b5320b;
     --inverse-accent-rgb: 181 50 11;
     --inverse-green: #176b42;
-    --inverse-green-rgb: 23 107 66;
     --inverse-shadow: rgba(19, 18, 16, 0.18);
   }
 }

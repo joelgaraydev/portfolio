@@ -6,21 +6,6 @@
   color: var(--inverse-ink);
 }
 
-.contact::before {
-  content: '';
-  position: absolute;
-  top: -20vw;
-  left: 30vw;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(
-    circle,
-    rgb(var(--inverse-accent-rgb) / 0.12),
-    transparent 68%
-  );
-  pointer-events: none;
-}
-
 .contact-inner {
   position: relative;
   z-index: 1;
@@ -110,10 +95,10 @@ html[lang='es'] .contact h2 {
 }
 
 .contact-bottom p {
-  max-width: 44ch;
+  max-width: 46ch;
   color: rgb(var(--inverse-ink-rgb) / 0.62);
-  font-size: 13.5px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.65;
 }
 
 .socials {
@@ -161,8 +146,4 @@ html[lang='es'] .contact h2 {
 
 .contact .status-dot {
   background: var(--inverse-green);
-}
-
-.contact .status-dot::after {
-  border-color: rgb(var(--inverse-green-rgb) / 0.4);
 }

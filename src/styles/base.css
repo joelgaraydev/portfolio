@@ -25,6 +25,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* A fixed grain sits over the whole page at very low opacity; it keeps the
+   paper surfaces from reading as flat digital fills. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.03;
+}
+
 h1,
 h2,
 h3,
@@ -140,37 +152,4 @@ html::-webkit-scrollbar-thumb:hover {
 
 .accent {
   color: var(--accent);
-}
-
-.scroll-progress {
-  height: 2px;
-  inset: 0 0 auto;
-  pointer-events: none;
-  position: fixed;
-  z-index: 120;
-}
-
-.scroll-progress span {
-  background: var(--accent);
-  display: block;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-  .scroll-progress span {
-    animation: scroll-progress auto linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0% 100%;
-  }
 }

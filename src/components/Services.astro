@@ -15,22 +15,19 @@ const { lang = 'en' }: Props = Astro.props
   aria-labelledby="services-title"
 >
   <div class="section-inner">
-    <div class="section-head" data-reveal>
-      <p class="section-label">
-        <span class="section-index">04</span>
-        <span>{t(lang, 'services.label')}</span>
-      </p>
-      <p class="section-note">{t(lang, 'services.note')}</p>
-    </div>
+    <p class="section-label services-label">
+      <span class="section-index">04</span>
+      <span>{t(lang, 'services.label')}</span>
+    </p>
 
-    <div class="split-intro" data-reveal>
+    <div class="split-intro">
       <h2 id="services-title">
         <Fragment set:html={t(lang, 'services.title')} />
       </h2>
       <p>{t(lang, 'services.intro')}</p>
     </div>
 
-    <div class="services-grid" data-reveal>
+    <div class="services-grid">
       <article class="service">
         <span class="service-index">01</span>
         <h3>{t(lang, 'services.1.title')}</h3>
@@ -53,7 +50,7 @@ const { lang = 'en' }: Props = Astro.props
       </article>
     </div>
 
-    <div class="services-foot" data-reveal>
+    <div class="services-foot">
       <p>{t(lang, 'services.foot')}</p>
       <a href="#contact">
         <span>{t(lang, 'services.cta')}</span>

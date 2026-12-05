@@ -1,37 +1,6 @@
 .ai {
   background: var(--inverse-bg);
   color: var(--inverse-ink);
-  overflow: hidden;
-  position: relative;
-}
-
-.ai::after {
-  background-image:
-    linear-gradient(rgb(var(--inverse-ink-rgb) / 0.035) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      rgb(var(--inverse-ink-rgb) / 0.035) 1px,
-      transparent 1px
-    );
-  background-size: 80px 80px;
-  content: '';
-  inset: 0;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 18%,
-    #000 82%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 18%,
-    #000 82%,
-    transparent
-  );
-  pointer-events: none;
-  position: absolute;
 }
 
 .ai-inner {
@@ -39,8 +8,6 @@
   display: grid;
   gap: clamp(40px, 7vw, 100px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  position: relative;
-  z-index: 1;
 }
 
 .ai-copy h2 {
@@ -49,14 +16,6 @@
   letter-spacing: -0.045em;
   line-height: 0.96;
   margin: 24px 0 28px;
-}
-
-.ai-copy h2 em {
-  color: var(--inverse-accent);
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
 }
 
 .ai-lede {
@@ -94,10 +53,10 @@
 
 .ai-steps p {
   color: rgb(var(--inverse-ink-rgb) / 0.62);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.65;
   margin-top: 4px;
-  max-width: 44ch;
+  max-width: 46ch;
 }
 
 .console-wrap {
@@ -131,24 +90,6 @@
   text-transform: uppercase;
 }
 
-.console-dots {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 5px;
-}
-
-.console-dots i {
-  background: rgb(var(--inverse-ink-rgb) / 0.22);
-  border-radius: 50%;
-  height: 6px;
-  width: 6px;
-}
-
-.console-dots i:first-child {
-  background: var(--inverse-accent);
-  box-shadow: 0 0 0 3px rgb(var(--inverse-accent-rgb) / 0.12);
-}
-
 .console-title {
   align-items: baseline;
   display: flex;
@@ -175,22 +116,17 @@
 
 .console-status {
   align-items: center;
-  background: rgb(var(--inverse-green-rgb) / 0.08);
-  border: 1px solid rgb(var(--inverse-green-rgb) / 0.26);
-  color: var(--inverse-green);
+  color: var(--inverse-accent);
   display: inline-flex;
   flex: 0 0 auto;
-  gap: 7px;
-  letter-spacing: 0.08em;
+  gap: 8px;
+  letter-spacing: 0.1em;
   margin-left: auto;
-  padding: 4px 8px;
   white-space: nowrap;
 }
 
 .console-status i {
-  background: var(--inverse-green);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgb(var(--inverse-green-rgb) / 0.14);
+  background: var(--inverse-accent);
   height: 5px;
   width: 5px;
 }

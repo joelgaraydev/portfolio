@@ -38,25 +38,9 @@ export const en = {
     "I'm Joel, a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. I build fast, accessible, carefully crafted product interfaces — and the systems behind them.",
   'hero.ctaWork': 'See the work',
   'hero.ctaAI': 'Talk to Joel.ai',
-  'hero.spec.role': 'Role',
-  'hero.spec.roleValue': 'Front-end developer',
-  'hero.spec.focus': 'Focus',
-  'hero.spec.focusValue': 'Product interfaces & design systems',
-  'hero.spec.stack': 'Stack',
-  'hero.spec.stackValue': 'TypeScript · React · Astro · Bun · PostgreSQL',
-  'hero.spec.status': 'Status',
-  'hero.spec.statusValue': 'Open to work',
-
-  'marquee.product': 'Product interfaces',
-  'marquee.performance': 'Performance',
-  'marquee.accessibility': 'Accessibility',
-  'marquee.apis': 'APIs',
-  'marquee.fullstack': 'Full-stack',
-  'marquee.designSystems': 'Design systems',
 
   'work.label': 'Selected work',
-  'work.note': '2022–<span data-current-year>{year}</span> · Case studies',
-  'work.title': 'Real work,<br><em>in production.</em>',
+  'work.title': 'Real work,<br>in production.',
   'work.intro':
     'Three projects, three constraints. The problem, the decision and what changed. Open a case to see the full breakdown.',
   'work.detail.role': 'Role',
@@ -117,16 +101,10 @@ export const en = {
   'work.case3.previewCategory': 'Own product',
   'work.case3.previewRole': 'Web + desktop',
   'work.case3.previewResult': '16-image batches · offline',
-  'work.more': 'Each case includes role, constraint, decision and result.',
   'work.ask': "Let's talk about your project",
-  'work.fact1.label': 'Selected cases',
-  'work.fact2.label': 'Years of experience',
-  'work.fact3.label': 'Languages',
-  'work.fact4.label': 'Modern web',
 
   'about.label': 'About',
-  'about.note': 'Front-end, end to end',
-  'about.title': 'Design-minded.<br><em>Performance-obsessed.</em>',
+  'about.title': 'Design-minded.<br>Performance first.',
   'about.lede':
     'I take products from an early idea to a working interface — and I stay for the last 10%.',
   'about.p1':
@@ -148,8 +126,7 @@ export const en = {
     'The last 10% is what makes an interface feel finished. I sweat the spacing, states, motion and edge cases.',
 
   'services.label': 'Services',
-  'services.note': 'For teams & freelance work',
-  'services.title': 'What I can<br><em>solve.</em>',
+  'services.title': 'What I can<br>solve.',
   'services.intro':
     'I take responsibility for the front end, from the first component to the final detail.',
   'services.1.title': 'Product interfaces',
@@ -169,7 +146,7 @@ export const en = {
   'services.cta': "Tell me what you're building",
 
   'ai.label': 'Interactive demo',
-  'ai.title': 'It works.<br><em>Try it.</em>',
+  'ai.title': 'It works.<br>Try it.',
   'ai.lede':
     'A small scripted assistant that answers questions about Joel, the site and the stack. The interface around it is the point.',
   'ai.step1.title': 'The constraint',
@@ -203,8 +180,7 @@ export const en = {
   'ai.error.long': 'Keep it to 140 characters or fewer.',
 
   'stack.label': 'Stack',
-  'stack.note': 'Proven in production',
-  'stack.title': "Tools change.<br><em>Fundamentals don't.</em>",
+  'stack.title': "Tools change.<br>Fundamentals don't.",
   'stack.intro':
     'A practical stack, chosen for speed, maintainability and a developer experience that does not get in the way.',
   'stack.languages': 'Languages',

@@ -11,7 +11,7 @@ const { lang = 'en' }: Props = Astro.props
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-inner">
-    <div class="contact-top" data-reveal>
+    <div class="contact-top">
       <p class="section-label section-label-light">
         <span class="section-index">07</span>
         <span>{t(lang, 'contact.label')}</span>
@@ -22,18 +22,18 @@ const { lang = 'en' }: Props = Astro.props
       </p>
     </div>
 
-    <h2 id="contact-title" data-reveal>
+    <h2 id="contact-title">
       <Fragment set:html={t(lang, 'contact.title')} />
     </h2>
 
-    <a class="contact-email" href="mailto:hola@joel.dev" data-reveal>
+    <a class="contact-email" href="mailto:hola@joel.dev">
       hola@joel.dev
       <span aria-hidden="true">
         <Icon name="arrow-up-right" size={30} />
       </span>
     </a>
 
-    <div class="contact-bottom" data-reveal>
+    <div class="contact-bottom">
       <p>{t(lang, 'contact.copy')}</p>
       <ul class="socials">
         <li>

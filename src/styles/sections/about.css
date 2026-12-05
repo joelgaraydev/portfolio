@@ -1,3 +1,7 @@
+.about-label {
+  margin-bottom: 18px;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
@@ -10,13 +14,6 @@
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.94;
-}
-
-.about-lead h2 em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
 }
 
 .about-lede {
@@ -83,17 +80,22 @@
 
 .principles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
   margin-top: clamp(64px, 9vw, 120px);
-}
-
-.principle {
-  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
+.principle {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 0.7fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(20px, 2.6vw, 28px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
 .principle-index {
+  padding-top: 3px;
   color: var(--accent-text);
   font-family: var(--mono);
   font-size: 10px;
@@ -101,15 +103,16 @@
 }
 
 .principle h3 {
-  margin: 28px 0 10px;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
   font-weight: 500;
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .principle p {
-  max-width: 36ch;
+  max-width: 52ch;
   color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.6;
 }

@@ -1,6 +1,5 @@
 ---
 import { type Locale, t } from '../i18n'
-import { getYearsOfExperience } from '../scripts/time'
 import Icon from './Icon.astro'
 
 interface Props {
@@ -8,30 +7,25 @@ interface Props {
 }
 
 const { lang = 'en' }: Props = Astro.props
-
-const years = getYearsOfExperience()
 ---
 
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="section-inner">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <p class="section-label">
         <span class="section-index">02</span>
         <span>{t(lang, 'work.label')}</span>
       </p>
-      <p class="section-note">
-        <Fragment set:html={t(lang, 'work.note')} />
-      </p>
     </div>
 
-    <div class="split-intro" data-reveal>
+    <div class="split-intro">
       <h2 id="work-title">
         <Fragment set:html={t(lang, 'work.title')} />
       </h2>
       <p>{t(lang, 'work.intro')}</p>
     </div>
 
-    <div class="project-list" data-reveal>
+    <div class="project-list">
       <details
         class="project"
         name="work-cases"
@@ -177,27 +171,7 @@ const years = getYearsOfExperience()
       </details>
     </div>
 
-    <div class="build-facts" data-reveal>
-      <div class="build-fact">
-        <strong>3</strong>
-        <span>{t(lang, 'work.fact1.label')}</span>
-      </div>
-      <div class="build-fact">
-        <strong data-years-plus>{years}+</strong>
-        <span>{t(lang, 'work.fact2.label')}</span>
-      </div>
-      <div class="build-fact">
-        <strong>2</strong>
-        <span>{t(lang, 'work.fact3.label')}</span>
-      </div>
-      <div class="build-fact">
-        <strong>100%</strong>
-        <span>{t(lang, 'work.fact4.label')}</span>
-      </div>
-    </div>
-
-    <div class="work-foot" data-reveal>
-      <p>{t(lang, 'work.more')}</p>
+    <div class="work-foot">
       <a href="#contact">
         <span>{t(lang, 'work.ask')}</span>
         <span aria-hidden="true">

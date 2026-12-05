@@ -12,6 +12,10 @@ const WORD_STEP = 60
 const LINE_1_START = 90
 const LINE_2_START = 260
 
+/**
+ * Wrap each word in a clipping mask so the hero reveal can be staggered.
+ * Tags and punctuation-only tokens (like the accent dot) stay untouched.
+ */
 function splitWords(html: string): { html: string; count: number } {
   let index = 0
   const output = html.replace(/<[^>]+>|[^\s<]+/g, (token) => {
@@ -28,18 +32,6 @@ function splitWords(html: string): { html: string; count: number } {
 const title1 = splitWords(t(lang, 'hero.title1'))
 const title2 = splitWords(t(lang, 'hero.title2'))
 const dotDelay = LINE_2_START + (title2.count - 1) * WORD_STEP + 520
-
-const marqueeItems = [
-  t(lang, 'marquee.product'),
-  t(lang, 'marquee.designSystems'),
-  t(lang, 'marquee.accessibility'),
-  t(lang, 'marquee.performance'),
-  t(lang, 'marquee.apis'),
-  t(lang, 'marquee.fullstack')
-]
-
-const MARQUEE_GROUPS = 12
-const marqueeShift = `-${100 / MARQUEE_GROUPS}%`
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -78,39 +70,5 @@ const marqueeShift = `-${100 / MARQUEE_GROUPS}%`
         </a>
       </div>
     </div>
-
-    <dl class="spec-strip">
-      <div>
-        <dt>{t(lang, 'hero.spec.role')}</dt>
-        <dd>{t(lang, 'hero.spec.roleValue')}</dd>
-      </div>
-      <div>
-        <dt>{t(lang, 'hero.spec.focus')}</dt>
-        <dd>{t(lang, 'hero.spec.focusValue')}</dd>
-      </div>
-      <div>
-        <dt>{t(lang, 'hero.spec.stack')}</dt>
-        <dd>{t(lang, 'hero.spec.stackValue')}</dd>
-      </div>
-      <div>
-        <dt>{t(lang, 'hero.spec.status')}</dt>
-        <dd>
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>{t(lang, 'hero.spec.statusValue')}</span>
-        </dd>
-      </div>
-    </dl>
   </div>
 </section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" style={`--marquee-shift: ${marqueeShift}`}>
-    {Array.from({ length: MARQUEE_GROUPS }, () => (
-      <ul class="marquee-group">
-        {marqueeItems.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    ))}
-  </div>
-</div>
