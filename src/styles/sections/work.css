@@ -185,8 +185,8 @@
 }
 
 .work-foot a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 /* Floating project preview */

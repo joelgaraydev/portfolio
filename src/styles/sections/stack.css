@@ -54,7 +54,7 @@
 }
 
 .stack-items li:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .stack-note {

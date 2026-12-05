@@ -159,8 +159,8 @@
 }
 
 .header-cta:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent-text);
 }
 
 .header-cta:hover .arrow {

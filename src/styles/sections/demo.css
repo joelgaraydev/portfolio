@@ -96,7 +96,7 @@
 }
 
 .ai-steps p {
-  color: rgb(var(--inverse-ink-rgb) / 0.58);
+  color: rgb(var(--inverse-ink-rgb) / 0.62);
   font-size: 13px;
   line-height: 1.6;
   margin-top: 4px;
@@ -123,7 +123,7 @@
 .console-head {
   align-items: center;
   border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.12);
-  color: rgb(var(--inverse-ink-rgb) / 0.5);
+  color: rgb(var(--inverse-ink-rgb) / 0.68);
   display: flex;
   font-family: var(--mono);
   font-size: 9px;
@@ -202,7 +202,7 @@
 }
 
 .message-label {
-  color: rgb(var(--inverse-ink-rgb) / 0.4);
+  color: rgb(var(--inverse-ink-rgb) / 0.68);
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.14em;
@@ -311,7 +311,7 @@
 }
 
 .console-form input::placeholder {
-  color: rgb(var(--inverse-ink-rgb) / 0.38);
+  color: rgb(var(--inverse-ink-rgb) / 0.62);
 }
 
 .console-form input:disabled {
@@ -366,7 +366,7 @@
 }
 
 .console-note {
-  color: rgb(var(--inverse-ink-rgb) / 0.32);
+  color: rgb(var(--inverse-ink-rgb) / 0.68);
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.08em;

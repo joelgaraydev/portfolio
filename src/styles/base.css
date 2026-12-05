@@ -167,22 +167,6 @@ html::-webkit-scrollbar-thumb:hover {
   transform-origin: 0 50%;
 }
 
-/* The bar is pure scroll feedback, so let the scroll timeline drive it on the
-   compositor. Browsers without scroll-driven animations keep the JS fallback
-   in navigation.ts. */
-@keyframes scroll-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-  .scroll-progress span {
-    animation: scroll-progress auto linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0% 100%;
-  }
-}
+/* The bar is updated on the existing scroll rAF in navigation.ts. The CSS
+   scroll-driven version was removed because the minifier merged
+   animation-timeline into the animation shorthand, invalidating it. */
