@@ -46,7 +46,7 @@ Language content is route-based:
 - `/en/` — English
 - `/es/` — Spanish
 
-The selector prefers the first supported language in `navigator.languages` and falls back to English. Both language routes are statically rendered with translated content and metadata, `<html lang>`, canonical links and `hreflang` alternates. The `EN / ES` switch is a pair of links between the routes, so the current language is shareable through the URL; no separate language preference is stored. The theme is the only client-side preference and it remains in `localStorage`.
+The selector prefers the first supported language in `navigator.languages` and falls back to English. Both language routes are statically rendered with translated content and metadata, `<html lang>`, canonical links and `hreflang` alternates. The `EN / ES` switch is a pair of links between the routes, so the current language is shareable through the URL; no separate language preference is stored. The alternate route is prefetched only on intent (hovering or focusing the switch, or opening the mobile menu), so the initial load does not download the other locale. The theme is the only client-side preference and it remains in `localStorage`.
 
 ## CSS architecture
 
@@ -99,10 +99,11 @@ src/
   components/                Hero, Work, About, Services, Demo, Stack, Contact
   i18n.ts                    t(lang, key) helper + locale exports
   scripts/
-    main.ts                  Global entry point (theme, menu, navigation)
+    main.ts                  Single client entry for all page behaviour
     theme.ts                 Theme persistence and view-transition reveal
     menu.ts                  Mobile dialog menu
     navigation.ts            Header state, active nav, hash sync and anchor alignment
+    prefetch.ts              Intent-based prefetch for the alternate locale
     scroll.ts                Offset-aware anchor scrolling
     dom.ts                   Typed query helpers
     types.ts                 Locale type
