@@ -3,7 +3,7 @@
 .site-footer {
   padding: 0 var(--pad);
   background: var(--inverse-bg);
-  color: rgb(var(--inverse-ink-rgb) / 0.45);
+  color: rgb(var(--inverse-ink-rgb) / 0.72);
 }
 
 .site-footer-inner {
@@ -23,7 +23,7 @@
 }
 
 .site-footer a {
-  color: rgb(var(--inverse-ink-rgb) / 0.7);
+  color: rgb(var(--inverse-ink-rgb) / 0.88);
   transition: color 0.25s ease;
 }
 

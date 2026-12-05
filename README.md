@@ -89,6 +89,7 @@ src/
   pages/index.astro          Language selector (/)
   pages/en/index.astro       English route (/en/)
   pages/es/index.astro       Spanish route (/es/)
+  pages/llms.txt.ts          Generated /llms.txt for AI agents
   layouts/HomePage.astro     Shared page composition per locale
   layouts/BaseLayout.astro   Head, metadata, header, menu, footer, scripts
   components/                Hero, Work, About, Experience, Services, Demo, Stack, Contact
@@ -120,6 +121,7 @@ src/
   env.d.ts
 public/
   favicon.svg
+  robots.txt
   og-light.png               1200x630 Open Graph image, light theme
   og-dark.png                1200x630 Open Graph image, dark theme
 astro.config.ts
@@ -158,6 +160,7 @@ This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correc
 
 - The light/dark preference is stored in `localStorage` once the user toggles the theme; until then it follows the system `prefers-color-scheme`. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
 - Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
+- `/llms.txt` describes the site for AI agents; `/robots.txt` allows crawling. Both are emitted at the site root at build time.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
 - The console is a scripted demo: no API keys, no network requests and no data collection.

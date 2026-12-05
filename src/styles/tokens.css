@@ -11,6 +11,7 @@
   --line-strong: rgba(19, 18, 16, 0.3);
   --paper-soft: rgba(243, 240, 232, 0.68);
   --accent: #d63b0f;
+  --accent-text: #b5320b;
   --accent-light: #ff7a52;
   --green: #2f9e6b;
   --on-accent: #fff;
@@ -54,6 +55,7 @@ html[data-theme='dark'] {
   --line-strong: rgba(243, 240, 232, 0.3);
   --paper-soft: rgba(243, 240, 232, 0.68);
   --accent: #ff6a3d;
+  --accent-text: #ff6a3d;
   --accent-light: #ff9a78;
   --green: #4fc98a;
   --on-accent: #111;

@@ -97,7 +97,7 @@
 }
 
 .principle-index {
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.08em;

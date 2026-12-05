@@ -259,7 +259,7 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 }
 
 .menu-nav .menu-index {
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 400;

@@ -33,7 +33,7 @@
 }
 
 .section-label .section-index {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .section-label-light {

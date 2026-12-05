@@ -32,7 +32,7 @@
 }
 
 .kicker .kicker-index {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .kicker-muted {
