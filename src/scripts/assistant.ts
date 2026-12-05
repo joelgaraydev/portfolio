@@ -121,8 +121,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'caso de estudio'
     ],
     text: {
-      en: 'This page is the case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted interactive console — built with Astro and Bun, with TypeScript for the interactive parts and view transitions between pages. Scroll up to How I built it for the build notes.',
-      es: 'Esta página es el caso: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y una consola interactiva guionada, construida con Astro y Bun, con TypeScript para las partes interactivas y transiciones entre páginas. Sube a Cómo lo hice para ver las notas.'
+      en: 'This site is a case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted console — built with Astro and Bun, with TypeScript for the interactive parts. The Selected work section collects the client cases; each one opens with role, constraint, decision and result.',
+      es: 'Esta página es un caso de estudio: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y una consola guionada, construida con Astro y Bun, con TypeScript para las partes interactivas. La sección de trabajo seleccionado reúne los casos; cada uno abre con rol, restricción, decisión y resultado.'
     }
   },
   {
@@ -198,8 +198,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'media'
     ],
     text: {
-      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
-      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
+      en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
+      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
     }
   },
   {
@@ -238,6 +238,34 @@ export const assistantAnswers: AssistantAnswer[] = [
     }
   },
   {
+    keys: [
+      'ci/cd',
+      'ci cd',
+      'cicd',
+      'continuous delivery',
+      'continuous deployment',
+      'deploy',
+      'deployment',
+      'security',
+      'secure',
+      'app security',
+      'owasp',
+      'auth',
+      'authentication',
+      'validation',
+      'despliegue',
+      'entrega continua',
+      'seguridad',
+      'seguro',
+      'autenticacion',
+      'validacion'
+    ],
+    text: {
+      en: 'Security is a constraint from the first commit: validation on both sides, least privilege, controlled dependencies and security headers. CI/CD closes the loop with automated checks, previews and reproducible deploys — security is reviewed in every change, not at the end.',
+      es: 'La seguridad es una restricción desde el primer commit: validación en ambos lados, permisos mínimos, dependencias controladas y cabeceras de seguridad. CI/CD cierra el ciclo con checks automáticos, previews y despliegues reproducibles; la seguridad se revisa en cada cambio, no al final.'
+    }
+  },
+  {
     keys: ['thanks', 'thank you', 'gracias', 'thx', 'te agradezco'],
     text: {
       en: 'Anytime. If you want to take the conversation further, the fastest route is hola@joel.dev.',
@@ -247,6 +275,6 @@ export const assistantAnswers: AssistantAnswer[] = [
 ]
 
 export const assistantFallback: Record<Locale, string> = {
-  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What's his stack?”, “How did you build this site?”, “What can he build?” or “Is he available?”",
-  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Cuál es su stack?», «¿Cómo hiciste este sitio?», «¿Qué puede construir?» o «¿Está disponible?».'
+  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What's his stack?”, “What can he build?”, “How does he handle security?” or “Is he available?”",
+  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Cuál es su stack?», «¿Qué puede construir?», «¿Cómo maneja la seguridad?» o «¿Está disponible?».'
 }

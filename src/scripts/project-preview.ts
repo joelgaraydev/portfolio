@@ -13,20 +13,20 @@ export function initProjectPreview(): void {
   const finePointer = window.matchMedia(
     '(hover: hover) and (pointer: fine)'
   ).matches
-  const currentLanguage: 'en' | 'es' =
-    document.documentElement.lang === 'es' ? 'es' : 'en'
 
   const preview = $<HTMLElement>('[data-preview]')
-  const projects = $$<HTMLElement>('.project')
+  const rows = $$<HTMLElement>('.project-row')
 
-  if (!preview || !projects.length || !finePointer || prefersReduced) return
+  if (!preview || !rows.length || !finePointer || prefersReduced) return
 
   const previewEl = preview
   const previewCard = $<HTMLElement>('.preview-card', preview)
   const previewIndex = $<HTMLElement>('[data-preview-index]', preview)
-  const previewInitial = $<HTMLElement>('[data-preview-initial]', preview)
+  const previewCategory = $<HTMLElement>('[data-preview-category]', preview)
   const previewName = $<HTMLElement>('[data-preview-name]', preview)
   const previewMeta = $<HTMLElement>('[data-preview-meta]', preview)
+  const previewRole = $<HTMLElement>('[data-preview-role]', preview)
+  const previewResult = $<HTMLElement>('[data-preview-result]', preview)
 
   let targetX = 0
   let targetY = 0
@@ -105,8 +105,11 @@ export function initProjectPreview(): void {
     }
   }
 
-  projects.forEach((project) => {
-    project.addEventListener(
+  rows.forEach((row) => {
+    const project = row.closest<HTMLElement>('.project')
+    if (!project) return
+
+    row.addEventListener(
       'pointerenter',
       (event) => {
         if (!previewCard) return
@@ -114,18 +117,22 @@ export function initProjectPreview(): void {
         measureCard()
 
         const projectName =
-          currentLanguage === 'es'
-            ? project.dataset.nameEs
-            : project.dataset.nameEn
+          $<HTMLElement>('.project-name', row)?.textContent?.trim() || ''
 
         previewEl.style.setProperty('--pv', project.dataset.accent || '#d63b0f')
         previewEl.dataset.visual = project.dataset.visual || ''
         if (previewIndex) previewIndex.textContent = project.dataset.index || ''
-        if (previewInitial) {
-          previewInitial.textContent = (projectName || '?').charAt(0)
+        if (previewCategory) {
+          previewCategory.textContent = project.dataset.previewCategory || ''
         }
-        if (previewName) previewName.textContent = projectName || ''
+        if (previewName) previewName.textContent = projectName
         if (previewMeta) previewMeta.textContent = project.dataset.meta || ''
+        if (previewRole) {
+          previewRole.textContent = project.dataset.previewRole || ''
+        }
+        if (previewResult) {
+          previewResult.textContent = project.dataset.previewResult || ''
+        }
 
         isHovering = true
         isVisible = true
@@ -135,7 +142,7 @@ export function initProjectPreview(): void {
       { signal }
     )
 
-    project.addEventListener(
+    row.addEventListener(
       'pointermove',
       (event) => {
         if (!isHovering) return
@@ -148,7 +155,7 @@ export function initProjectPreview(): void {
       { signal }
     )
 
-    project.addEventListener(
+    row.addEventListener(
       'pointerleave',
       () => {
         isHovering = false

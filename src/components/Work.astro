@@ -25,107 +25,163 @@ const { lang = 'en' }: Props = Astro.props
       <p>{t(lang, 'work.intro')}</p>
     </div>
 
+    <!--
+      Row 01: editorial campaigns (work.case2.*), anonymized.
+      Row 02: private finance project (work.case1.*), anonymized.
+      Row 03: Aligera (work.case3.*), a product of my own.
+    -->
     <div class="project-list" data-reveal>
-      <article
+      <details
         class="project"
-        data-accent="#ff4a1c"
-        data-visual="dashboard"
-        data-index="01"
-        data-name-en="Design system"
-        data-name-es="Sistema de diseño"
-        data-meta="CSS"
-      >
-        <span class="project-index" aria-hidden="true"> 01 </span>
-        <span class="project-body">
-          <span class="project-name">{t(lang, 'work.build1.name')}</span>
-          <span class="project-desc">{t(lang, 'work.build1.desc')}</span>
-          <span class="project-tags">{t(lang, 'work.build1.tags')}</span>
-        </span>
-        <span class="project-end">
-          <span class="project-meta">CSS</span>
-          <span class="project-badge" aria-hidden="true"> ✳ </span>
-        </span>
-      </article>
-
-      <article
-        class="project"
+        name="work-cases"
         data-accent="#2b57ff"
-        data-visual="commerce"
+        data-visual="campaign"
+        data-index="01"
+        data-meta={t(lang, 'work.case2.meta')}
+        data-preview-category={t(lang, 'work.case2.previewCategory')}
+        data-preview-role={t(lang, 'work.case2.previewRole')}
+        data-preview-result={t(lang, 'work.case2.previewResult')}
+      >
+        <summary class="project-row">
+          <span class="project-index" aria-hidden="true"> 01 </span>
+          <span class="project-body">
+            <span class="project-name">{t(lang, 'work.case2.name')}</span>
+            <span class="project-desc">{t(lang, 'work.case2.desc')}</span>
+            <span class="project-tags">{t(lang, 'work.case2.tags')}</span>
+          </span>
+          <span class="project-end">
+            <span class="project-meta">{t(lang, 'work.case2.meta')}</span>
+            <span class="project-badge" aria-hidden="true"> ✳ </span>
+          </span>
+        </summary>
+        <div class="project-detail">
+          <dl class="project-facts">
+            <div>
+              <dt>{t(lang, 'work.detail.role')}</dt>
+              <dd>{t(lang, 'work.case2.role')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.constraint')}</dt>
+              <dd>{t(lang, 'work.case2.constraint')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.decision')}</dt>
+              <dd>{t(lang, 'work.case2.decision')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.result')}</dt>
+              <dd>{t(lang, 'work.case2.result')}</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+
+      <details
+        class="project"
+        name="work-cases"
+        data-accent="#ff4a1c"
+        data-visual="approval"
         data-index="02"
-        data-name-en="Bilingual architecture"
-        data-name-es="Arquitectura bilingüe"
-        data-meta="EN / ES"
+        data-meta={t(lang, 'work.case1.meta')}
+        data-preview-category={t(lang, 'work.case1.previewCategory')}
+        data-preview-role={t(lang, 'work.case1.previewRole')}
+        data-preview-result={t(lang, 'work.case1.previewResult')}
       >
-        <span class="project-index" aria-hidden="true"> 02 </span>
-        <span class="project-body">
-          <span class="project-name">{t(lang, 'work.build2.name')}</span>
-          <span class="project-desc">{t(lang, 'work.build2.desc')}</span>
-          <span class="project-tags">{t(lang, 'work.build2.tags')}</span>
-        </span>
-        <span class="project-end">
-          <span class="project-meta">EN / ES</span>
-          <span class="project-badge" aria-hidden="true"> ✳ </span>
-        </span>
-      </article>
+        <summary class="project-row">
+          <span class="project-index" aria-hidden="true"> 02 </span>
+          <span class="project-body">
+            <span class="project-name">{t(lang, 'work.case1.name')}</span>
+            <span class="project-desc">{t(lang, 'work.case1.desc')}</span>
+            <span class="project-tags">{t(lang, 'work.case1.tags')}</span>
+          </span>
+          <span class="project-end">
+            <span class="project-meta">{t(lang, 'work.case1.meta')}</span>
+            <span class="project-badge" aria-hidden="true"> ✳ </span>
+          </span>
+        </summary>
+        <div class="project-detail">
+          <dl class="project-facts">
+            <div>
+              <dt>{t(lang, 'work.detail.role')}</dt>
+              <dd>{t(lang, 'work.case1.role')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.constraint')}</dt>
+              <dd>{t(lang, 'work.case1.constraint')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.decision')}</dt>
+              <dd>{t(lang, 'work.case1.decision')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.result')}</dt>
+              <dd>{t(lang, 'work.case1.result')}</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
 
-      <article
+      <details
         class="project"
-        data-accent="#6a4cff"
-        data-visual="editor"
-        data-index="03"
-        data-name-en="Interactive console"
-        data-name-es="Consola interactiva"
-        data-meta="TS"
-      >
-        <span class="project-index" aria-hidden="true"> 03 </span>
-        <span class="project-body">
-          <span class="project-name">{t(lang, 'work.build3.name')}</span>
-          <span class="project-desc">{t(lang, 'work.build3.desc')}</span>
-          <span class="project-tags">{t(lang, 'work.build3.tags')}</span>
-        </span>
-        <span class="project-end">
-          <span class="project-meta">TS</span>
-          <span class="project-badge" aria-hidden="true"> ✳ </span>
-        </span>
-      </article>
-
-      <article
-        class="project"
+        name="work-cases"
         data-accent="#2f9e6b"
-        data-visual="dashboard"
-        data-index="04"
-        data-name-en="Astro + Bun"
-        data-name-es="Astro + Bun"
-        data-meta="SSG"
+        data-visual="compress"
+        data-index="03"
+        data-meta={t(lang, 'work.case3.meta')}
+        data-preview-category={t(lang, 'work.case3.previewCategory')}
+        data-preview-role={t(lang, 'work.case3.previewRole')}
+        data-preview-result={t(lang, 'work.case3.previewResult')}
       >
-        <span class="project-index" aria-hidden="true"> 04 </span>
-        <span class="project-body">
-          <span class="project-name">{t(lang, 'work.build4.name')}</span>
-          <span class="project-desc">{t(lang, 'work.build4.desc')}</span>
-          <span class="project-tags">{t(lang, 'work.build4.tags')}</span>
-        </span>
-        <span class="project-end">
-          <span class="project-meta">SSG</span>
-          <span class="project-badge" aria-hidden="true"> ✳ </span>
-        </span>
-      </article>
+        <summary class="project-row">
+          <span class="project-index" aria-hidden="true"> 03 </span>
+          <span class="project-body">
+            <span class="project-name">{t(lang, 'work.case3.name')}</span>
+            <span class="project-desc">{t(lang, 'work.case3.desc')}</span>
+            <span class="project-tags">{t(lang, 'work.case3.tags')}</span>
+          </span>
+          <span class="project-end">
+            <span class="project-meta">{t(lang, 'work.case3.meta')}</span>
+            <span class="project-badge" aria-hidden="true"> ✳ </span>
+          </span>
+        </summary>
+        <div class="project-detail">
+          <dl class="project-facts">
+            <div>
+              <dt>{t(lang, 'work.detail.role')}</dt>
+              <dd>{t(lang, 'work.case3.role')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.constraint')}</dt>
+              <dd>{t(lang, 'work.case3.constraint')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.decision')}</dt>
+              <dd>{t(lang, 'work.case3.decision')}</dd>
+            </div>
+            <div>
+              <dt>{t(lang, 'work.detail.result')}</dt>
+              <dd>{t(lang, 'work.case3.result')}</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
     </div>
 
     <div class="build-facts" data-reveal>
       <div class="build-fact">
-        <strong>0</strong>
+        <strong>3</strong>
         <span>{t(lang, 'work.fact1.label')}</span>
       </div>
       <div class="build-fact">
-        <strong>2</strong>
+        <strong>4+</strong>
         <span>{t(lang, 'work.fact2.label')}</span>
       </div>
       <div class="build-fact">
-        <strong>1</strong>
+        <strong>2</strong>
         <span>{t(lang, 'work.fact3.label')}</span>
       </div>
       <div class="build-fact">
-        <strong>0</strong>
+        <strong>100%</strong>
         <span>{t(lang, 'work.fact4.label')}</span>
       </div>
     </div>
@@ -143,15 +199,74 @@ const { lang = 'en' }: Props = Astro.props
     <div class="preview-card">
       <div class="preview-top">
         <span data-preview-index>01</span>
-        <span>{t(lang, 'work.previewLabel')}</span>
+        <span data-preview-category>Editorial</span>
       </div>
       <div class="preview-art">
-        <span class="preview-initial" data-preview-initial> D </span>
-        <span class="preview-grid" aria-hidden="true"></span>
+        <div class="preview-scene preview-scene--campaign">
+          <div class="scene-browser">
+            <span class="scene-dots"><i></i><i></i><i></i></span>
+            <div class="scene-hero">
+              <span class="scene-title"></span>
+              <span class="scene-line"></span>
+              <span class="scene-line scene-line--short"></span>
+              <span class="scene-cta"></span>
+            </div>
+            <div class="scene-cols">
+              <span></span>
+              <span></span>
+            </div>
+            <div class="scene-form">
+              <span></span>
+              <span></span>
+              <span class="scene-submit"></span>
+            </div>
+          </div>
+        </div>
+        <div class="preview-scene preview-scene--approval">
+          <div class="scene-flow">
+            <span class="scene-node">
+              <b>01</b>
+              <em>{t(lang, 'work.preview.flow.request')}</em>
+            </span>
+            <span class="scene-connector"></span>
+            <span class="scene-node scene-node--approved">
+              <b>✓</b>
+              <em>{t(lang, 'work.preview.flow.approval')}</em>
+            </span>
+            <span class="scene-connector"></span>
+            <span class="scene-node">
+              <b>03</b>
+              <em>{t(lang, 'work.preview.flow.cash')}</em>
+            </span>
+          </div>
+        </div>
+        <div class="preview-scene preview-scene--compress">
+          <div class="scene-compress">
+            <div class="scene-weight scene-weight--before">
+              <span>{t(lang, 'work.preview.compress.before')}</span>
+              <i></i>
+            </div>
+            <div class="scene-weight scene-weight--after">
+              <span>{t(lang, 'work.preview.compress.after')}</span>
+              <i></i>
+            </div>
+            <span class="scene-format">
+              {t(lang, 'work.preview.compress.same')}
+            </span>
+          </div>
+        </div>
       </div>
       <div class="preview-bottom">
-        <span data-preview-name>Design system</span>
-        <span data-preview-meta>CSS</span>
+        <div class="preview-heading">
+          <span class="preview-name" data-preview-name>
+            Campañas editoriales
+          </span>
+          <span class="preview-meta" data-preview-meta>2022–2026</span>
+        </div>
+        <span class="preview-role" data-preview-role>Front-end + Piano.io</span>
+        <span class="preview-result" data-preview-result>
+          Secciones, forms y APIs
+        </span>
       </div>
     </div>
   </div>

@@ -12,7 +12,7 @@ const { lang = 'en' }: Props = Astro.props
   <div class="section-inner">
     <div class="section-head" data-reveal>
       <p class="section-label">
-        <span class="section-index">07</span>
+        <span class="section-index">06</span>
         <span>{t(lang, 'stack.label')}</span>
       </p>
       <p class="section-note">{t(lang, 'stack.note')}</p>
@@ -66,10 +66,19 @@ const { lang = 'en' }: Props = Astro.props
         </ul>
       </div>
       <div class="stack-row">
+        <h3>{t(lang, 'stack.delivery')}</h3>
+        <ul class="stack-items">
+          <li>CI/CD</li>
+          <li>Docker</li>
+          <li>{t(lang, 'stack.security')}</li>
+          <li>{t(lang, 'stack.auth')}</li>
+          <li>{t(lang, 'stack.validation')}</li>
+        </ul>
+      </div>
+      <div class="stack-row">
         <h3>{t(lang, 'stack.craft')}</h3>
         <ul class="stack-items">
           <li>Git</li>
-          <li>Docker</li>
           <li>Vite</li>
           <li>Jest</li>
           <li>Figma</li>

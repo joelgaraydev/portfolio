@@ -12,7 +12,6 @@ export const en = {
 
   'nav.work': 'Work',
   'nav.about': 'About',
-  'nav.experience': 'Experience',
   'nav.services': 'Services',
   'nav.demo': 'Demo',
   'nav.stack': 'Stack',
@@ -39,7 +38,7 @@ export const en = {
   'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
   'hero.lede':
     "I'm Joel, a front-end developer with 4+ years of experience. I build fast, accessible product interfaces, and I also work on the API and database.",
-  'hero.ctaWork': 'How I built it',
+  'hero.ctaWork': 'See the work',
   'hero.ctaAI': 'Talk to Joel.ai',
   'hero.spec.role': 'Role',
   'hero.spec.roleValue': 'Front-end developer',
@@ -55,34 +54,75 @@ export const en = {
   'marquee.fullstack': 'Full-stack',
   'marquee.designSystems': 'Design systems',
 
-  'work.label': 'How I built it',
-  'work.note': '2026 · Build notes',
-  'work.title': 'This site is<br><em>the case study.</em>',
+  'work.label': 'Selected work',
+  'work.note': '2026 · Case studies',
+  'work.title': 'Real work,<br><em>in production.</em>',
   'work.intro':
-    "This page doesn't describe the work — it demonstrates it. A design system with a point of view, a bilingual architecture and an interactive console that lives entirely in your browser.",
-  'work.build1.name': 'Design system',
-  'work.build1.desc':
-    'A custom type scale, spacing and color system built with CSS custom properties — light and dark themes, self-hosted fonts and a circular theme transition. No UI component library.',
-  'work.build1.tags': 'CSS · Design tokens · Typography',
-  'work.build2.name': 'Bilingual architecture',
-  'work.build2.desc':
-    'Every string, meta tag, aria-label and console reply switches between English and Spanish. Two static routes share one layout, and the root detects the browser language.',
-  'work.build2.tags': 'Astro · i18n · Accessibility',
-  'work.build3.name': 'Interactive console',
-  'work.build3.desc':
-    'A scripted assistant that matches keywords in two languages, types its answers and never sends a byte outside your browser.',
-  'work.build3.tags': 'TypeScript · UX · Accessibility',
-  'work.build4.name': 'Astro + Bun',
-  'work.build4.desc':
-    'The site is built with Astro and Bun, shipped as static HTML, with route-based view transitions and a small TypeScript bundle for the interactive parts.',
-  'work.build4.tags': 'Astro · Bun · Static build',
-  'work.previewLabel': 'How I built it',
-  'work.more': 'No templates. No page builders. Built from scratch.',
-  'work.ask': 'Ask me about the build',
-  'work.fact1.label': 'Component libraries',
-  'work.fact2.label': 'Languages',
-  'work.fact3.label': 'Interactive demo',
-  'work.fact4.label': 'API keys',
+    'Three projects, three constraints. The problem, the decision and what changed. Open a case to read the full note.',
+  'work.detail.role': 'Role',
+  'work.detail.constraint': 'Constraint',
+  'work.detail.decision': 'Decision',
+  'work.detail.result': 'Result',
+  'work.case1.name': 'Cash and approvals',
+  'work.case1.desc':
+    'Private platform for a savings and credit organization: money requests, role-based approvals, loans and cash control. Client name and data omitted.',
+  'work.case1.tags': 'TanStack Start · SolidJS · PostgreSQL',
+  'work.case1.meta': '2025–2026',
+  'work.case1.role': 'Full-stack: interface, API and data model.',
+  'work.case1.constraint':
+    'Every cash operation moves real money and passed through several hands. There was no single source of who requested, processed and approved it.',
+  'work.case1.decision':
+    'I modeled every operation as a pending request with a required approver (subtreasurer), rather than a record saved straight into the ledger.',
+  'work.case1.result':
+    'Approval became a domain invariant, visible in the interface: every new operation shows who requested it, who processed it and who approved it.',
+  'work.case2.name': 'Editorial campaigns',
+  'work.case2.desc':
+    'Full landing pages and campaigns for a news publication: sections, interactivity, forms, API usage and integrations, plus Piano.io experience configuration and templates.',
+  'work.case2.tags':
+    'Arc XP · Piano.io · JavaScript · SolidJS · Angular · React',
+  'work.case2.meta': '2022–2026',
+  'work.case2.role':
+    'Front-end and Piano.io specialist: landing structure, sections, interaction, forms, APIs, integrations and templates.',
+  'work.case2.constraint':
+    'Each campaign had its own design and a fixed date, but all shared the same CMS, paywall and the need to load fast on mobile. Forms, APIs and Piano.io pieces also had to be integrated without bloating the front end.',
+  'work.case2.decision':
+    'I built each campaign as a complete landing — sections, interaction, forms and API calls — on reusable components. In Piano.io I configured experiences in Composer (segments, rules and tests) and reworked the offer templates to make them lighter.',
+  'work.case2.result':
+    'Campaigns shipped end to end with working forms and integrations; the optimized templates cut page weight without breaking the paywall or analytics.',
+  'work.case3.name': 'Aligera',
+  'work.case3.desc':
+    'Image optimizer for web and Windows: compresses batches without changing the format and, on desktop, without uploading a single photo to a server.',
+  'work.case3.tags': 'Bun · React · Tauri · TypeScript',
+  'work.case3.meta': '2026',
+  'work.case3.role':
+    'Product and full-stack development: interface, optimization API, desktop packaging and tests.',
+  'work.case3.constraint':
+    'Compress without converting formats (a JPG had to stay a JPG), keep visual quality and never send photos to a server.',
+  'work.case3.decision':
+    'I used native Bun.Image to recompress in the same format and packaged the same Bun back end as a Tauri sidecar: the offline app reuses the API instead of rewriting it.',
+  'work.case3.result':
+    'Web and desktop share the same engine; the app processes batches of up to 16 images offline and 41 tests cover validation, EXIF and compression.',
+  'work.preview.flow.request': 'Request',
+  'work.preview.flow.approval': 'Approval',
+  'work.preview.flow.cash': 'Cash',
+  'work.preview.compress.before': 'Before',
+  'work.preview.compress.after': 'After',
+  'work.preview.compress.same': 'Same format',
+  'work.case1.previewCategory': 'Private',
+  'work.case1.previewRole': 'Full-stack',
+  'work.case1.previewResult': 'Role-based approval',
+  'work.case2.previewCategory': 'Editorial',
+  'work.case2.previewRole': 'Front-end + Piano.io',
+  'work.case2.previewResult': 'Sections, forms and APIs',
+  'work.case3.previewCategory': 'Own product',
+  'work.case3.previewRole': 'Web + desktop',
+  'work.case3.previewResult': '16-image batches · offline',
+  'work.more': 'Every case opens with role, constraint, decision and result.',
+  'work.ask': 'Talk about your project',
+  'work.fact1.label': 'Selected cases',
+  'work.fact2.label': 'Years of experience',
+  'work.fact3.label': 'Languages',
+  'work.fact4.label': 'Custom code',
 
   'about.label': 'About',
   'about.note': 'Front-end, end to end',
@@ -90,9 +130,9 @@ export const en = {
   'about.lede':
     "I take products from a rough idea to a working interface — and I'm comfortable in the API and data layer when the product needs it.",
   'about.p1':
-    'My job starts where the mockup ends. I build the component system, care about clean component APIs, motion with a purpose and accessibility from the first commit.',
+    'My job starts where the mockup ends. I build the component system, care about clean component APIs, motion with a purpose, accessibility and security from the first commit.',
   'about.p2':
-    'I like systems that scale and pages that load fast. My core is the browser; when a feature needs it, I can also move through the API and the database.',
+    'I like systems that scale and pages that load fast. My core is the browser; when a feature needs it, I can also move through the API and the database, with CI/CD and security in the loop.',
   'about.facts.based': 'Based',
   'about.facts.remote': 'Remote-first',
   'about.facts.languages': 'Languages',
@@ -111,21 +151,9 @@ export const en = {
   'about.principle3.title': 'The details are the product',
   'about.principle3.text':
     'The last 10% is what makes an interface feel finished. I sweat the spacing, states, motion and edge cases.',
-
-  'experience.label': 'Experience',
-  'experience.note': '4+ years · Editorial & subscriptions',
-  'experience.title': "Platforms where<br><em>I've built.</em>",
-  'experience.intro':
-    '4+ years building editorial and subscription products where the CMS, the paywall and the front end have to work as one.',
-  'experience.arcxp.text':
-    'CMS-driven front ends: content models, editorial workflows and component integration.',
-  'experience.arcxp.tags': 'CMS · Editorial · Content APIs',
-  'experience.piano.text':
-    'Paywalls, entitlements and subscription flows for editorial products.',
-  'experience.piano.tags': 'Paywall · Subscriptions · Auth',
-  'experience.cms.text':
-    'Headless CMS and content APIs: from content models to the last component.',
-  'experience.cms.tags': 'CMS · Content modeling · API',
+  'about.principle4.title': 'Security at every layer',
+  'about.principle4.text':
+    'Validation on both sides, least privilege and controlled dependencies from the first commit. CI/CD closes the loop with automated checks and reproducible deploys.',
 
   'services.label': 'Services',
   'services.note': 'For teams & freelance',
@@ -137,14 +165,15 @@ export const en = {
     'Dashboards, tools and flows that feel fast, clear and finished.',
   'services.2.title': 'Front-end + API',
   'services.2.text':
-    'The API and data layer behind the interface: auth, data modeling and deployment when the project calls for it.',
+    'The API and data layer behind the interface: auth, validation, CI/CD and deployment when the project calls for it.',
   'services.3.title': 'Landing pages & sites',
   'services.3.text':
     'Responsive, editorial sites built for speed, SEO and conversion.',
   'services.4.title': 'Design systems',
   'services.4.text':
     'Tokens, components and documentation that keep a product consistent as it grows.',
-  'services.foot': 'Performance and accessibility are part of every build.',
+  'services.foot':
+    'Performance, accessibility and security are part of every build.',
   'services.cta': "Tell me what you're building",
 
   'ai.label': 'Interactive demo',
@@ -163,15 +192,16 @@ export const en = {
   'ai.console.title': 'joel.ai / scripted demo',
   'ai.console.ready': 'ready',
   'ai.greeting':
-    "Hi — I'm a small scripted demo. Ask me what Joel does, his stack, this site, services or availability.",
+    "Hi — I'm a small scripted demo. Ask me what Joel does, his stack, this site, services, security or availability.",
   'ai.you': 'You',
   'ai.prompt.role': 'What he does',
   'ai.prompt.stack': 'His stack',
   'ai.prompt.work': 'How I built it',
   'ai.prompt.services': 'Services',
   'ai.prompt.experience': 'Experience',
+  'ai.prompt.security': 'Security',
   'ai.prompt.availability': 'Availability',
-  'ai.placeholder': 'Ask what he does, his stack, services or availability...',
+  'ai.placeholder': 'Ask what he does, his stack, services or security...',
   'ai.note': 'Scripted demo · no API keys · nothing leaves your browser',
   'ai.error.required': 'Type a question first.',
   'ai.error.long': 'Keep it to 140 characters or fewer.',
@@ -185,11 +215,15 @@ export const en = {
   'stack.frameworks': 'Frameworks',
   'stack.runtime': 'Runtime & data',
   'stack.platforms': 'Platforms',
+  'stack.delivery': 'Delivery & security',
+  'stack.security': 'Security',
+  'stack.auth': 'Auth',
+  'stack.validation': 'Validation',
   'stack.craft': 'Craft',
   'stack.accessibility': 'Accessibility',
   'stack.aiPairing': 'AI pair programming',
   'stack.footer':
-    'Also in the loop: design systems, motion, testing, performance budgets and Core Web Vitals.',
+    'Also in the loop: design systems, motion, testing, security reviews, performance budgets and Core Web Vitals.',
 
   'contact.label': 'Contact',
   'contact.status': 'Open to work',

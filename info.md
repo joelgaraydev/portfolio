@@ -33,6 +33,7 @@ I like systems that scale, pages that load fast and details a person notices wit
 - **Performance as a feature.** Lean bundles, sensible caching, Core Web Vitals budgets and perceived speed designed on purpose.
 - **Accessibility by default.** Semantic HTML, keyboard-first flows and contrast as a baseline — not a final checklist.
 - **Front-end first, back-end when needed.** I can take a feature from interface to API and database without losing the craft of the front end.
+- **Security and CI/CD.** Validation on both sides, least privilege, controlled dependencies, automated checks and reproducible deployments — security is reviewed in every change.
 
 ## How I built it
 
@@ -45,12 +46,12 @@ This page is the work. It is built with **Astro + Bun**, shipped as static HTML 
 | **Interactive console** | A scripted assistant that matches keywords in two languages, types its answers and never sends data anywhere. | TypeScript · UX · Accessibility |
 | **Astro + Bun** | The site is built with Astro and Bun, shipped as static HTML with route-based view transitions and a small client bundle. | Astro · Bun · Static build |
 
-> Explore the live build notes on my [portfolio](https://tu-usuario.github.io/portfolio/).
+> Explore selected work and build notes on my [portfolio](https://tu-usuario.github.io/portfolio/).
 
 ## Platform experience
 
 - **Arc XP** — CMS-driven front ends, editorial workflows and content integration.
-- **Piano.io** — paywalls, entitlements and subscription flows.
+- **Piano.io** — templates, Composer experiences, paywalls and subscription flows.
 - **Headless CMS** — content modeling and API integration.
 
 ## Toolkit

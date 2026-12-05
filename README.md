@@ -92,7 +92,7 @@ src/
   pages/llms.txt.ts          Generated /llms.txt for AI agents
   layouts/HomePage.astro     Shared page composition per locale
   layouts/BaseLayout.astro   Head, metadata, header, menu, footer, scripts
-  components/                Hero, Work, About, Experience, Services, Demo, Stack, Contact
+  components/                Hero, Work, About, Services, Demo, Stack, Contact
   i18n.ts                    t(lang, key) helper + locale exports
   scripts/
     main.ts                  Global entry point (theme, menu, navigation)
@@ -114,7 +114,7 @@ src/
     tokens.css               Design tokens
     base.css                 Reset, base elements, scroll progress
     layout/                  header.css, menu.css, footer.css
-    sections/                shared.css, hero.css, work.css, about.css, experience.css, services.css, demo.css, stack.css, contact.css
+    sections/                shared.css, hero.css, work.css, about.css, services.css, demo.css, stack.css, contact.css
     themes.css               Light/dark overrides
     responsive.css           Breakpoints
     motion.css               Reveal + reduced motion
@@ -133,9 +133,8 @@ info.md                      GitHub profile README
 ## Customize
 
 - **Name / email / social links**: `src/layouts/BaseLayout.astro`, `src/components/Contact.astro`, `src/scripts/content/`, `info.md`, and the Open Graph `og:url` in `BaseLayout.astro`.
-- **Copy, console answers and build notes**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
+- **Site copy, selected work and console answers**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
 - **Fonts**: replace the woff2 files in `src/assets/fonts/`, then update `src/styles/fonts.css`, the preloads in `src/layouts/BaseLayout.astro` and the fallback metrics.
-- **Experience platforms**: `src/components/Experience.astro` + `src/scripts/content/` + `info.md`.
 - **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
 - **Theme and layout CSS**: `src/styles/` (fonts, tokens, base, layout, sections, themes, responsive, motion).
 - **Client behaviour**: `src/scripts/` — global modules plus the co-located Work preview and Demo console.

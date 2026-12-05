@@ -12,7 +12,6 @@ export const es = {
 
   'nav.work': 'Trabajo',
   'nav.about': 'Sobre mí',
-  'nav.experience': 'Experiencia',
   'nav.services': 'Servicios',
   'nav.demo': 'Demo',
   'nav.stack': 'Stack',
@@ -39,7 +38,7 @@ export const es = {
   'hero.title2': '<em>Producto con criterio</em><i class="accent">.</i>',
   'hero.lede':
     'Soy Joel, desarrollador front-end con +4 años de experiencia. Construyo interfaces de producto rápidas y accesibles, y también trabajo en la API y la base de datos.',
-  'hero.ctaWork': 'Cómo lo hice',
+  'hero.ctaWork': 'Ver el trabajo',
   'hero.ctaAI': 'Habla con Joel.ai',
   'hero.spec.role': 'Rol',
   'hero.spec.roleValue': 'Desarrollador front-end',
@@ -55,34 +54,75 @@ export const es = {
   'marquee.fullstack': 'Full-stack',
   'marquee.designSystems': 'Sistemas de diseño',
 
-  'work.label': 'Cómo lo hice',
-  'work.note': '2026 · Notas de build',
-  'work.title': 'Este sitio es<br><em>el caso de estudio.</em>',
+  'work.label': 'Trabajo seleccionado',
+  'work.note': '2026 · Casos',
+  'work.title': 'Trabajo real,<br><em>en producción.</em>',
   'work.intro':
-    'Esta página no cuenta el trabajo: lo demuestra. Un sistema de diseño con identidad propia, una arquitectura bilingüe y una consola interactiva que vive entera en tu navegador.',
-  'work.build1.name': 'Sistema de diseño',
-  'work.build1.desc':
-    'Una escala tipográfica, espaciado y color propios, construidos con variables CSS: temas claro y oscuro, fuentes alojadas localmente y una transición de tema circular. Sin librería de componentes.',
-  'work.build1.tags': 'CSS · Tokens · Tipografía',
-  'work.build2.name': 'Arquitectura bilingüe',
-  'work.build2.desc':
-    'Cada texto, meta tag, aria-label y respuesta de la consola cambia entre inglés y español. Dos rutas estáticas comparten un layout y la raíz detecta el idioma del navegador.',
-  'work.build2.tags': 'Astro · i18n · Accesibilidad',
-  'work.build3.name': 'Consola interactiva',
-  'work.build3.desc':
-    'Un asistente guionado que entiende palabras clave en dos idiomas, escribe sus respuestas y no envía ni un byte fuera de tu navegador.',
-  'work.build3.tags': 'TypeScript · UX · Accesibilidad',
-  'work.build4.name': 'Astro + Bun',
-  'work.build4.desc':
-    'El sitio se construye con Astro y Bun, se publica como HTML estático y usa transiciones entre rutas y un bundle pequeño de TypeScript para las partes interactivas.',
-  'work.build4.tags': 'Astro · Bun · Build estático',
-  'work.previewLabel': 'Cómo lo hice',
-  'work.more': 'Sin plantillas. Sin page builders. Hecho desde cero.',
-  'work.ask': 'Pregúntame cómo lo hice',
-  'work.fact1.label': 'Librerías de componentes',
-  'work.fact2.label': 'Idiomas',
-  'work.fact3.label': 'Demo interactiva',
-  'work.fact4.label': 'API keys',
+    'Tres proyectos, tres restricciones. El problema, la decisión y lo que cambió. Abre un caso para leer la nota completa.',
+  'work.detail.role': 'Rol',
+  'work.detail.constraint': 'Restricción',
+  'work.detail.decision': 'Decisión',
+  'work.detail.result': 'Resultado',
+  'work.case1.name': 'Caja y aprobaciones',
+  'work.case1.desc':
+    'Plataforma privada para una organización de ahorro y crédito: solicitudes de dinero, aprobaciones por rol, préstamos y control de caja. Nombre y datos del cliente omitidos.',
+  'work.case1.tags': 'TanStack Start · SolidJS · PostgreSQL',
+  'work.case1.meta': '2025–2026',
+  'work.case1.role': 'Full-stack: interfaz, API y modelo de datos.',
+  'work.case1.constraint':
+    'Toda operación de caja mueve dinero real y pasaba por varias manos. No existía una fuente única de quién pedía, procesaba y aprobaba.',
+  'work.case1.decision':
+    'Modelé cada operación como una solicitud pendiente con aprobador obligatorio (subtesorero), en lugar de un registro que se guarda directo en la caja.',
+  'work.case1.result':
+    'La aprobación quedó como invariante del dominio y visible en la interfaz: cada operación nueva muestra quién la pidió, quién la procesó y quién la aprobó.',
+  'work.case2.name': 'Campañas editoriales',
+  'work.case2.desc':
+    'Landings y campañas completas para un diario: secciones, interactividad, formularios, uso de APIs e integraciones, más la configuración de experiencias y plantillas en Piano.io.',
+  'work.case2.tags':
+    'Arc XP · Piano.io · JavaScript · SolidJS · Angular · React',
+  'work.case2.meta': '2022–2026',
+  'work.case2.role':
+    'Front-end y especialista en Piano.io: estructura de la landing, secciones, interacción, formularios, APIs, integraciones y plantillas.',
+  'work.case2.constraint':
+    'Cada campaña tenía su propio diseño y una fecha fija, pero todas compartían el mismo CMS, el paywall y la necesidad de cargar rápido en móvil. Además había que integrar formularios, APIs y piezas de Piano.io sin inflar el front-end.',
+  'work.case2.decision':
+    'Construí cada campaña como una landing completa — secciones, interacción, formularios y llamadas a APIs — sobre componentes reutilizables. En Piano.io configuré experiencias en Composer (segmentos, reglas y tests) y replanteé las plantillas de oferta para que cargaran más rápido.',
+  'work.case2.result':
+    'Campañas entregadas de punta a punta, con formularios e integraciones funcionando; las plantillas optimizadas redujeron el peso de la página sin romper el paywall ni las analíticas.',
+  'work.case3.name': 'Aligera',
+  'work.case3.desc':
+    'Optimizador de imágenes web y app de Windows: comprime lotes sin cambiar el formato y, en escritorio, sin subir una sola foto a un servidor.',
+  'work.case3.tags': 'Bun · React · Tauri · TypeScript',
+  'work.case3.meta': '2026',
+  'work.case3.role':
+    'Producto y desarrollo full-stack: interfaz, API de optimización, empaquetado de escritorio y pruebas.',
+  'work.case3.constraint':
+    'Comprimir sin convertir formatos (un JPG tenía que seguir siendo JPG), mantener la calidad visual y no mandar las fotos a un servidor.',
+  'work.case3.decision':
+    'Usé Bun.Image nativo para recomprimir en el mismo formato y empaqueté el mismo back-end Bun como sidecar de Tauri: la app offline reutiliza la API en vez de reescribirla.',
+  'work.case3.result':
+    'Web y escritorio comparten el mismo motor; la app procesa lotes de hasta 16 imágenes sin conexión y 41 pruebas cubren validación, EXIF y compresión.',
+  'work.preview.flow.request': 'Solicitud',
+  'work.preview.flow.approval': 'Aprobación',
+  'work.preview.flow.cash': 'Caja',
+  'work.preview.compress.before': 'Antes',
+  'work.preview.compress.after': 'Después',
+  'work.preview.compress.same': 'Mismo formato',
+  'work.case1.previewCategory': 'Privado',
+  'work.case1.previewRole': 'Full-stack',
+  'work.case1.previewResult': 'Aprobación por rol',
+  'work.case2.previewCategory': 'Editorial',
+  'work.case2.previewRole': 'Front-end + Piano.io',
+  'work.case2.previewResult': 'Secciones, forms y APIs',
+  'work.case3.previewCategory': 'Producto propio',
+  'work.case3.previewRole': 'Web + escritorio',
+  'work.case3.previewResult': 'Lotes de 16 · offline',
+  'work.more': 'Cada caso abre con rol, restricción, decisión y resultado.',
+  'work.ask': 'Hablemos de tu proyecto',
+  'work.fact1.label': 'Casos seleccionados',
+  'work.fact2.label': 'Años de experiencia',
+  'work.fact3.label': 'Idiomas',
+  'work.fact4.label': 'Código a medida',
 
   'about.label': 'Sobre mí',
   'about.note': 'Front-end, de punta a punta',
@@ -90,9 +130,9 @@ export const es = {
   'about.lede':
     'Llevo productos de una idea cruda a una interfaz funcional, y me muevo con soltura en la API y la capa de datos cuando el proyecto lo necesita.',
   'about.p1':
-    'Mi trabajo empieza donde termina el mockup. Construyo el sistema de componentes, cuido las APIs limpias, el movimiento con propósito y la accesibilidad desde el primer commit.',
+    'Mi trabajo empieza donde termina el mockup. Construyo el sistema de componentes, cuido las APIs limpias, el movimiento con propósito, la accesibilidad y la seguridad desde el primer commit.',
   'about.p2':
-    'Me gustan los sistemas que escalan y las páginas que cargan rápido. Mi terreno principal es el navegador; cuando una funcionalidad lo necesita, también me muevo por la API y la base de datos.',
+    'Me gustan los sistemas que escalan y las páginas que cargan rápido. Mi terreno principal es el navegador; cuando una funcionalidad lo necesita, también me muevo por la API y la base de datos, con CI/CD y seguridad en el ciclo.',
   'about.facts.based': 'Ubicación',
   'about.facts.remote': 'Remoto',
   'about.facts.languages': 'Idiomas',
@@ -111,21 +151,9 @@ export const es = {
   'about.principle3.title': 'Los detalles son el producto',
   'about.principle3.text':
     'El último 10% es lo que hace que una interfaz se sienta terminada. Cuido el espaciado, los estados, el movimiento y los casos borde.',
-
-  'experience.label': 'Experiencia',
-  'experience.note': '+4 años · Editorial y suscripciones',
-  'experience.title': 'Plataformas donde<br><em>he construido.</em>',
-  'experience.intro':
-    '+4 años construyendo productos editoriales y de suscripción donde el CMS, el paywall y el front-end tienen que funcionar como una sola cosa.',
-  'experience.arcxp.text':
-    'Front-ends conectados a CMS: modelos de contenido, flujos editoriales e integración de componentes.',
-  'experience.arcxp.tags': 'CMS · Editorial · APIs de contenido',
-  'experience.piano.text':
-    'Muros de pago, permisos y flujos de suscripción para productos editoriales.',
-  'experience.piano.tags': 'Paywall · Suscripciones · Auth',
-  'experience.cms.text':
-    'CMS headless y APIs de contenido: del modelo de contenido al último componente.',
-  'experience.cms.tags': 'CMS · Modelado · API',
+  'about.principle4.title': 'Seguridad en cada capa',
+  'about.principle4.text':
+    'Validación en ambos lados, permisos mínimos y dependencias controladas desde el primer commit. CI/CD cierra el ciclo con checks automáticos y despliegues reproducibles.',
 
   'services.label': 'Servicios',
   'services.note': 'Para equipos y freelance',
@@ -137,14 +165,15 @@ export const es = {
     'Paneles, herramientas y flujos que se sienten rápidos, claros y terminados.',
   'services.2.title': 'Front-end + API',
   'services.2.text':
-    'La API y la capa de datos detrás de la interfaz: autenticación, modelado y despliegue cuando el proyecto lo necesita.',
+    'La API y la capa de datos detrás de la interfaz: autenticación, validación, CI/CD y despliegue cuando el proyecto lo necesita.',
   'services.3.title': 'Landings y sitios',
   'services.3.text':
     'Sitios responsive y editoriales, construidos para velocidad, SEO y conversión.',
   'services.4.title': 'Sistemas de diseño',
   'services.4.text':
     'Tokens, componentes y documentación que mantienen el producto consistente mientras crece.',
-  'services.foot': 'Rendimiento y accesibilidad son parte de cada proyecto.',
+  'services.foot':
+    'Rendimiento, accesibilidad y seguridad son parte de cada proyecto.',
   'services.cta': 'Cuéntame qué estás construyendo',
 
   'ai.label': 'Demo interactiva',
@@ -163,16 +192,16 @@ export const es = {
   'ai.console.title': 'joel.ai / demo guionada',
   'ai.console.ready': 'listo',
   'ai.greeting':
-    'Hola, soy una pequeña demo guionada. Pregúntame qué hace Joel, su stack, este sitio, servicios o disponibilidad.',
+    'Hola, soy una pequeña demo guionada. Pregúntame qué hace Joel, su stack, este sitio, servicios, seguridad o disponibilidad.',
   'ai.you': 'Tú',
   'ai.prompt.role': 'Qué hace',
   'ai.prompt.stack': 'Su stack',
   'ai.prompt.work': 'Cómo lo hice',
   'ai.prompt.services': 'Servicios',
   'ai.prompt.experience': 'Experiencia',
+  'ai.prompt.security': 'Seguridad',
   'ai.prompt.availability': 'Disponibilidad',
-  'ai.placeholder':
-    'Pregunta qué hace, su stack, servicios o disponibilidad...',
+  'ai.placeholder': 'Pregunta qué hace, su stack, servicios o seguridad...',
   'ai.note': 'Demo guionada · sin API keys · nada sale de tu navegador',
   'ai.error.required': 'Escribe una pregunta primero.',
   'ai.error.long': 'Máximo 140 caracteres.',
@@ -186,11 +215,15 @@ export const es = {
   'stack.frameworks': 'Frameworks',
   'stack.runtime': 'Runtime y datos',
   'stack.platforms': 'Plataformas',
+  'stack.delivery': 'Entrega y seguridad',
+  'stack.security': 'Seguridad',
+  'stack.auth': 'Autenticación',
+  'stack.validation': 'Validación',
   'stack.craft': 'Oficio',
   'stack.accessibility': 'Accesibilidad',
   'stack.aiPairing': 'Programación asistida por IA',
   'stack.footer':
-    'También en el flujo: sistemas de diseño, movimiento, testing, presupuestos de rendimiento y Core Web Vitals.',
+    'También en el flujo: sistemas de diseño, movimiento, testing, revisiones de seguridad, presupuestos de rendimiento y Core Web Vitals.',
 
   'contact.label': 'Contacto',
   'contact.status': 'Disponible para trabajar',

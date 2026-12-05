@@ -13,18 +13,23 @@ Joel builds fast, accessible product interfaces with React, Astro and TypeScript
 
 ## Pages
 
-- [English portfolio](${url('en/')}): English version with work notes, experience, services and contact.
+- [English portfolio](${url('en/')}): English version with selected work, services and contact.
 - [Spanish portfolio](${url('es/')}): Spanish version with the same content and sections.
 
 ## About Joel
 
 - Front-end developer focused on the space between design and engineering.
-- Core work: product interfaces, design systems, performance, accessibility and motion with a purpose.
+- Core work: product interfaces, design systems, performance, accessibility, security and motion with a purpose.
 - Daily tools: TypeScript, React and Astro; SolidJS and TanStack Start when a project needs them.
 - Back-end range: Node.js, Bun, Hono and PostgreSQL.
-- Platform experience: Arc XP, Piano.io and headless CMS.
+- Security and delivery: validation on both sides, least privilege, security headers, CI/CD and reproducible deployments.
+- Platform experience: Arc XP, Piano.io (templates, Composer experiences, paywalls) and headless CMS.
 
 ## Selected work
+
+The portfolio includes a selected work section with three case studies. Each one opens with the role, the constraint, the decision and the result.
+
+## Build notes
 
 - Design system: custom type scale, spacing and color tokens with light and dark themes, built with CSS custom properties.
 - Bilingual architecture: English and Spanish static routes with translated metadata, ARIA labels and interface copy.
