@@ -10,7 +10,7 @@
 
 **Front-end developer — interface first, full product when needed.**
 
-I build fast, accessible product interfaces with React, Astro and TypeScript, and I can take the API and data layer when a project needs it.
+With 4+ years of experience, I build fast, accessible product interfaces with React, Astro and TypeScript, and I can take the API and data layer when a project needs it.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-131210?style=flat-square&logo=googlechrome&logoColor=f3f0e8)](https://tu-usuario.github.io/portfolio/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-131210?style=flat-square&logo=linkedin&logoColor=f3f0e8)](https://www.linkedin.com/in/tu-usuario/)
@@ -46,7 +46,7 @@ This page is the work. It is built with **Astro + Bun**, shipped as static HTML 
 | **Interactive console** | A scripted assistant that matches keywords in two languages, types its answers and never sends data anywhere. | TypeScript · UX · Accessibility |
 | **Astro + Bun** | The site is built with Astro and Bun, shipped as static HTML with route-based view transitions and a small client bundle. | Astro · Bun · Static build |
 
-> Explore selected work and build notes on my [portfolio](https://tu-usuario.github.io/portfolio/).
+> Explore selected work and case studies on my [portfolio](https://tu-usuario.github.io/portfolio/).
 
 ## Platform experience
 
@@ -109,7 +109,7 @@ AI helps me explore directions, scaffold components, write tests and document de
 
 [hola@joel.dev](mailto:hola@joel.dev) · [Portfolio](https://tu-usuario.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/tu-usuario/)
 
-<sub>Designed and built with care.</sub>
+<sub>Designed and built with precision.</sub>
 
 </div>
 

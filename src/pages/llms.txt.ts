@@ -7,38 +7,53 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# Joel — Front-end Developer
 
-> Bilingual portfolio for Joel, a front-end developer focused on product interfaces, design systems, performance and accessibility.
+> Bilingual portfolio for Joel, a front-end developer with 4+ years of experience building fast, accessible product interfaces and the systems behind them.
 
-Joel builds fast, accessible product interfaces with React, Astro and TypeScript. When a project needs it, he also works across the API and data layer. The site is available in English and Spanish.
+Joel works between design and engineering: product interfaces, design systems, performance, accessibility and security, with the depth to ship complete products. His daily tools are TypeScript, React and Astro; SolidJS, TanStack Start and Tauri when a project needs them. The site is available in English and Spanish.
 
 ## Pages
 
-- [English portfolio](${url('en/')}): English version with selected work, services and contact.
+- [Language selector](${url('')}): reads the browser language and redirects to English or Spanish.
+- [English portfolio](${url('en/')}): English version with selected work, services, stack and contact.
 - [Spanish portfolio](${url('es/')}): Spanish version with the same content and sections.
 
 ## About Joel
 
-- Front-end developer focused on the space between design and engineering.
+- Front-end developer with 4+ years of experience, focused on the space between design and engineering.
 - Core work: product interfaces, design systems, performance, accessibility, security and motion with a purpose.
-- Daily tools: TypeScript, React and Astro; SolidJS and TanStack Start when a project needs them.
-- Back-end range: Node.js, Bun, Hono and PostgreSQL.
-- Security and delivery: validation on both sides, least privilege, security headers, CI/CD and reproducible deployments.
-- Platform experience: Arc XP, Piano.io (templates, Composer experiences, paywalls) and headless CMS.
+- Daily tools: TypeScript, React and Astro; SolidJS and TanStack Start when a project needs them, plus Bun for runtime and tooling.
+- Back-end range: Node.js, Bun, Hono, Express and PostgreSQL, plus SQLite, MongoDB and Drizzle.
+- Security and delivery: validation on both sides, least privilege, security headers, controlled dependencies, Docker, CI/CD and reproducible deployments.
+- Platform experience: Arc XP, Piano.io (Composer experiences, templates, paywalls) and headless CMS.
+- Languages: English and Spanish. Remote-first and available worldwide.
 
 ## Selected work
 
-The portfolio includes a selected work section with three case studies. Each one opens with the role, the constraint, the decision and the result.
+Three case studies. Each one opens with the role, the constraint, the decision and the result.
 
-## Build notes
+- **Editorial campaigns (2022–2026)** — Arc XP, Piano.io, JavaScript, TypeScript, SolidJS, Angular and React. Complete landing pages and campaigns for a news publication: sections, interactivity, forms, APIs and integrations, plus Piano.io experiences and offer-template optimization. Campaigns shipped end to end; the lighter templates kept the paywall and analytics working.
+- **Cash and approvals (2025–2026)** — TanStack Start, SolidJS and PostgreSQL. Private finance platform for a savings and credit organization: money requests, role-based approvals, loans and cash control. Full-stack role: interface, API and data model. Every cash operation is modeled as a pending request with a required approver, so approval is a visible core rule of the system. Client and data withheld for confidentiality.
+- **Aligera (2026)** — Bun, React, Tauri and TypeScript. Image optimizer for web and desktop that compresses batches without changing the format and, on desktop, without uploading photos to a server. Native Bun.Image recompresses in the same format and the Bun back end ships as a Tauri sidecar. Web and desktop share one engine; the app processes batches of up to 16 images offline, and 41 automated tests cover validation, EXIF handling and compression.
 
-- Design system: custom type scale, spacing and color tokens with light and dark themes, built with CSS custom properties.
+## Services
+
+- Product interfaces: dashboards, tools and flows that feel fast, clear and finished.
+- Front-end + API: auth, validation, CI/CD and deployment behind the interface.
+- Landing pages and sites: responsive, editorial sites built for speed, SEO and conversion.
+- Design systems: tokens, components and documentation that keep a product consistent as it grows.
+
+## How the site is built
+
+- Design system: custom type scale, spacing and color tokens with light and dark themes, built with CSS custom properties and light-dark().
 - Bilingual architecture: English and Spanish static routes with translated metadata, ARIA labels and interface copy.
-- Interactive console: a scripted, client-side demo that matches keywords in English and Spanish. It is not a live AI model, sends no data and has no API keys.
-- Astro + Bun: static build with native cross-document view transitions and a small client-side TypeScript layer.
+- Scripted console: a client-side demo that matches keywords in English and Spanish. It is not a live AI model, sends no data and has no API keys.
+- Astro + Bun: static build with native cross-document view transitions, CSS-first scroll reveals and a small client-side TypeScript layer.
+- Performance and accessibility: semantic HTML, keyboard-first flows, self-hosted subsetted fonts and a small bundle.
 
 ## Contact
 
 - Email: [hola@joel.dev](mailto:hola@joel.dev)
+- Availability: open to full-time front-end roles and select freelance projects, with API and data work when needed. Remote-first. CV available on request.
 - Portfolio: [English](${url('en/')}) · [Español](${url('es/')})
 
 ## Usage

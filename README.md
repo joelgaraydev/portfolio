@@ -1,6 +1,6 @@
 # Joel — Portfolio (Astro + Bun)
 
-Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**, **Bun**, route-based i18n, global CSS, self-hosted fonts and a small TypeScript layer for the theme, navigation, scroll effects and the scripted interactive console.
+Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**, **Bun**, route-based i18n, global CSS, self-hosted fonts, CSS-first motion and a small TypeScript layer for the theme, navigation, anchor alignment and the scripted interactive console.
 
 ## Commands
 
@@ -25,7 +25,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - **Bun** installs dependencies and runs scripts.
 - **CSS custom properties** power the design system, light/dark themes and responsive layout.
 - **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
-- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, scroll progress, active navigation, scroll reveals, hash alignment, the floating project preview and the scripted console.
+- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, active navigation, hash alignment, the floating project preview and the scripted console. Scroll progress and reveal-on-scroll are CSS-only.
 - Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted console answers live in `src/scripts/assistant.ts` and load on the first console interaction.
 
 ## TypeScript
@@ -34,7 +34,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - Shared locale types live in `src/scripts/types.ts`; `TranslationKey` is derived from the English dictionary so missing keys fail at compile time.
 - Each entry script initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
 - Behaviour is split by responsibility: `theme.ts`, `menu.ts` and `navigation.ts` are global; `project-preview.ts` and `console.ts` are co-located with the components that use them.
-- `theme.ts` uses the View Transitions API for the circular theme reveal, with a crossfade fallback and `prefers-reduced-motion` support.
+- `theme.ts` uses the View Transitions API for the circular theme reveal, falls back to an instant change when it is unavailable and respects `prefers-reduced-motion`. The reveal itself is CSS (`themes.css`); JS starts the transition, persists the choice and updates the meta tags.
 - The console validates questions with native string checks, so no validation library ships to the browser.
 - Bun runtime types come from `@types/bun`; there is no direct `@types/node` dependency.
 
@@ -98,7 +98,7 @@ src/
     main.ts                  Global entry point (theme, menu, navigation)
     theme.ts                 Theme persistence and view-transition reveal
     menu.ts                  Mobile dialog menu
-    navigation.ts            Header state, scroll progress, active nav, reveals
+    navigation.ts            Header state, active nav, hash sync and anchor alignment
     scroll.ts                Offset-aware anchor scrolling
     dom.ts                   Typed query helpers
     types.ts                 Locale type
@@ -158,7 +158,7 @@ This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correc
 ## Notes
 
 - The light/dark preference is stored in `localStorage` once the user toggles the theme; until then it follows the system `prefers-color-scheme`. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
-- Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
+- Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API and changes instantly when it is unavailable. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
 - `/llms.txt` describes the site for AI agents; `/robots.txt` allows crawling. Both are emitted at the site root at build time.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
