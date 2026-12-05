@@ -158,8 +158,7 @@ const { lang = 'en' }: Props = Astro.props
 </section>
 
 <script>
-import { onPageLoad } from '../scripts/lifecycle'
 import { initProjectPreview } from '../scripts/project-preview'
 
-onPageLoad(initProjectPreview)
+initProjectPreview()
 </script>

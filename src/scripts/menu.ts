@@ -106,8 +106,8 @@ export function initMenu(): void {
     const hash = pendingHash
     pendingHash = null
 
-    // Let the router update the URL first, then make sure the browser really
-    // lands on the section instead of the previous scroll position. The CSS
+    // Let the browser update the URL first, then make sure it really lands on
+    // the section instead of the previous scroll position. The CSS
     // scroll-behavior (and its reduced-motion override) picks the easing.
     window.requestAnimationFrame(() => {
       scrollToHash(hash)

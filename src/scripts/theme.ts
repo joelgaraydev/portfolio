@@ -8,24 +8,6 @@ const THEME_COLOR: Record<Theme, string> = {
   light: '#f3f0e8'
 }
 
-// Keep the chosen theme on the incoming document before the view transition
-// snapshots it, so a soft navigation does not flash the default theme.
-document.addEventListener('astro:before-swap', (event) => {
-  const theme = document.documentElement.dataset.theme
-  if (theme !== 'dark' && theme !== 'light') return
-
-  const newDocument = (event as Event & { newDocument: Document }).newDocument
-  const newRoot = newDocument.documentElement
-  newRoot.classList.add('js')
-  newRoot.dataset.theme = theme
-  newRoot.style.colorScheme = theme
-
-  const themeColor = newDocument.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]'
-  )
-  if (themeColor) themeColor.setAttribute('content', THEME_COLOR[theme])
-})
-
 export function initTheme(): void {
   const themeButtons = $$<HTMLButtonElement>('[data-theme-toggle]')
   const root = document.documentElement

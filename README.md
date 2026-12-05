@@ -21,7 +21,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 
 ## How it is built
 
-- **Astro** provides the pages, layout, components, static routes, native i18n and `ClientRouter` view transitions.
+- **Astro** provides the pages, layout, components, static routes, native i18n and native cross-document view transitions.
 - **Bun** installs dependencies and runs scripts.
 - **CSS custom properties** power the design system, light/dark themes and responsive layout.
 - **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
@@ -32,7 +32,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 
 - Strict Astro config: `tsconfig.json` extends `astro/tsconfigs/strict`.
 - Shared locale types live in `src/scripts/types.ts`; `TranslationKey` is derived from the English dictionary so missing keys fail at compile time.
-- `lifecycle.ts` runs initializers on first load and after every `ClientRouter` navigation; `scroll.ts` centralizes offset-aware anchor scrolling.
+- Each entry script initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
 - Behaviour is split by responsibility: `theme.ts`, `menu.ts` and `navigation.ts` are global; `project-preview.ts` and `console.ts` are co-located with the components that use them.
 - `theme.ts` uses the View Transitions API for the circular theme reveal, with a crossfade fallback and `prefers-reduced-motion` support.
 - The console validates questions with native string checks, so no validation library ships to the browser.
@@ -90,12 +90,11 @@ src/
   pages/en/index.astro       English route (/en/)
   pages/es/index.astro       Spanish route (/es/)
   layouts/HomePage.astro     Shared page composition per locale
-  layouts/BaseLayout.astro   Head, ClientRouter, header, menu, footer, scripts
+  layouts/BaseLayout.astro   Head, metadata, header, menu, footer, scripts
   components/                Hero, Work, About, Experience, Services, Demo, Stack, Contact
   i18n.ts                    t(lang, key) helper + locale exports
   scripts/
     main.ts                  Global entry point (theme, menu, navigation)
-    lifecycle.ts             Runs init on first load + ClientRouter navigation
     theme.ts                 Theme persistence and view-transition reveal
     menu.ts                  Mobile dialog menu
     navigation.ts            Header state, scroll progress, active nav, reveals
@@ -156,7 +155,7 @@ This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correc
 ## Notes
 
 - The light/dark preference is stored in `localStorage`; no query parameters are used. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
-- Route changes use Astro `ClientRouter` view transitions; the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`.
+- Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API with a crossfade fallback. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
 - The console is a scripted demo: no API keys, no network requests and no data collection.

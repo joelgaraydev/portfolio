@@ -1,15 +1,7 @@
 import { $, $$ } from './dom'
 import { scrollToHash } from './scroll'
 
-let controller: AbortController | null = null
-let revealObserver: IntersectionObserver | null = null
-let isFirstLoad = true
-
 export function initNavigation(): void {
-  controller?.abort()
-  controller = new AbortController()
-  const { signal } = controller
-
   const supportsScrollDriven = CSS.supports(
     '(animation-timeline: scroll()) and (animation-range: 0% 100%)'
   )
@@ -43,7 +35,7 @@ export function initNavigation(): void {
 
   // Hold the hash sync until a deep link has been aligned, so the initial
   // fragment is not replaced before the browser reaches its section.
-  let hashSyncEnabled = !isFirstLoad || !initialHash
+  let hashSyncEnabled = !initialHash
 
   /** Keep the address bar in sync with the section currently in view. */
   function syncLocationHash(hash: string): void {
@@ -105,26 +97,19 @@ export function initNavigation(): void {
     window.requestAnimationFrame(updateScrollState)
   }
 
-  window.addEventListener('scroll', requestScrollUpdate, {
-    passive: true,
-    signal
-  })
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true })
   window.addEventListener(
     'resize',
     () => {
       measureLayout()
       requestScrollUpdate()
     },
-    { passive: true, signal }
+    { passive: true }
   )
-  window.addEventListener(
-    'load',
-    () => {
-      measureLayout()
-      updateScrollState()
-    },
-    { signal }
-  )
+  window.addEventListener('load', () => {
+    measureLayout()
+    updateScrollState()
+  })
 
   measureLayout()
   updateScrollState()
@@ -135,13 +120,9 @@ export function initNavigation(): void {
       requestScrollUpdate()
     })
     layoutObserver.observe(document.body)
-    signal.addEventListener('abort', () => layoutObserver.disconnect(), {
-      once: true
-    })
   }
 
   document.fonts?.ready.then(() => {
-    if (signal.aborted) return
     measureLayout()
     requestScrollUpdate()
   })
@@ -156,45 +137,36 @@ export function initNavigation(): void {
   for (const eventName of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
     window.addEventListener(eventName, cancelHashCorrection, {
       passive: true,
-      once: true,
-      signal
+      once: true
     })
   }
 
   function alignLocationHash(behavior: ScrollBehavior = 'auto'): void {
     // Read the hash captured before the scroll spy can rewrite the URL.
     const hash = initialHash
-    if (!hash || hashCorrectionCancelled || signal.aborted) return
+    if (!hash || hashCorrectionCancelled) return
 
     window.requestAnimationFrame(() => {
-      if (hashCorrectionCancelled || signal.aborted) return
+      if (hashCorrectionCancelled) return
       scrollToHash(hash, behavior)
       hashSyncEnabled = true
+      requestScrollUpdate()
     })
   }
 
-  if (isFirstLoad) {
-    // A direct /es/#services load can be restored to a stale history scroll
-    // position by the router, so re-align after load and once fonts settle.
-    if (document.readyState === 'complete') {
-      alignLocationHash('instant')
-    } else {
-      window.addEventListener('load', () => alignLocationHash('instant'), {
-        once: true,
-        signal
-      })
-    }
-
-    document.fonts?.ready.then(() => alignLocationHash('instant'))
+  // A direct /es/#services load can land before fonts settle, so re-align
+  // after load and once the fonts are ready.
+  if (document.readyState === 'complete') {
+    alignLocationHash('instant')
   } else {
-    // The CSS scroll-behavior decides between smooth and instant.
-    alignLocationHash()
+    window.addEventListener('load', () => alignLocationHash('instant'), {
+      once: true
+    })
   }
 
-  revealObserver?.disconnect()
-  revealObserver = null
+  document.fonts?.ready.then(() => alignLocationHash('instant'))
 
-  if (isFirstLoad && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const revealElements = $$<HTMLElement>('[data-reveal]')
 
     document.documentElement.classList.add('reveal-init')
@@ -210,11 +182,8 @@ export function initNavigation(): void {
       { rootMargin: '0px 0px -7% 0px', threshold: 0.08 }
     )
 
-    revealObserver = observer
     revealElements.forEach((element) => {
       observer.observe(element)
     })
   }
-
-  isFirstLoad = false
 }

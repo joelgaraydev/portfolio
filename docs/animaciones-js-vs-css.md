@@ -15,7 +15,7 @@ Auditoría de las partes que todavía usan JavaScript para animar o cambiar esta
 | Cambio de tema | `startViewTransition`, `localStorage`, `meta theme-color` | La animación ya es CSS/View Transitions. CSS no puede iniciar una View Transition, persistir la preferencia ni actualizar el meta. |
 | Mensajes de error de la consola | Texto bilingüe + `aria-invalid` + `aria-describedby` | La presentación del borde ya es CSS con `:has()`. El texto dinámico, el foco y el anuncio accesible necesitan JS. |
 | Fallback del progress bar | `scroll` listener + `scaleX()` | Solo se ejecuta si el navegador no soporta `animation-timeline: scroll()`. Sin scroll timelines no hay forma CSS de calcular el progreso. |
-| Scroll a anclas | `scrollToHash()` + clamp + alineación de hash | Hace falta por el `ClientRouter`, los deep links y el offset del header. `scroll-padding-top` ya resuelve la parte CSS. |
+| Scroll a anclas | `scrollToHash()` + clamp + alineación de hash | Hace falta para los deep links y el offset del header. `scroll-padding-top` ya resuelve la parte CSS. |
 
 ## Detalle
 
@@ -99,7 +99,7 @@ Auditoría de las partes que todavía usan JavaScript para animar o cambiar esta
 
 - Archivos: `src/scripts/scroll.ts`, `src/scripts/navigation.ts`, `src/scripts/menu.ts`.
 - `scroll-padding-top` ya está en CSS y el tipo de scroll (smooth/auto) lo decide `scroll-behavior`.
-- Sigue en JS el ajuste fino: alinear el hash al cargar con `ClientRouter`, evitar que el router restaure una posición vieja y hacer clamp al rango real de scroll. No es una animación, es navegación/estado.
+- Sigue en JS el ajuste fino: alinear el hash al cargar, corregirlo cuando las fuentes terminan de asentarse y hacer clamp al rango real de scroll. No es una animación, es navegación/estado.
 
 ## Lo que ya es CSS
 

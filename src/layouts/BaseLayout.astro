@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions'
 import instrumentSerifItalicFont from '../assets/fonts/instrument-serif-italic-latin.woff2?url'
 import interTightFont from '../assets/fonts/inter-tight-latin.woff2?url'
 import jetBrainsMonoFont from '../assets/fonts/jetbrains-mono-latin.woff2?url'
@@ -21,19 +20,22 @@ const canonicalUrl = new URL(Astro.url.pathname, site)
 const enUrl = new URL(enPath, site)
 const esUrl = new URL(esPath, site)
 const ogImage = new URL(`${base}og.png`, site)
+// Astro's script types do not include the render-blocking attribute yet.
+const renderBlocking = { blocking: 'render' } as Record<string, string>
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <ClientRouter />
+    <link rel="expect" href="#main" blocking="render">
     <title>{t(lang, 'meta.title')}</title>
     <meta name="description" content={t(lang, 'meta.description')}>
     <link rel="canonical" href={canonicalUrl.href}>
     <link rel="alternate" hreflang="en" href={enUrl.href}>
     <link rel="alternate" hreflang="es" href={esUrl.href}>
     <link rel="alternate" hreflang="x-default" href={enUrl.href}>
+    <link rel="prefetch" href={isEs ? enPath : esPath}>
     <meta name="theme-color" content="#f3f0e8">
     <meta name="color-scheme" content="light dark">
 
@@ -77,7 +79,7 @@ const ogImage = new URL(`${base}og.png`, site)
       fetchpriority="low"
     >
 
-    <script is:inline>
+    <script is:inline {...renderBlocking}>
     ;(() => {
       const root = document.documentElement
       root.classList.add('js')
