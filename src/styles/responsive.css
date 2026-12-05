@@ -100,11 +100,11 @@
   }
 
   .console {
-    min-height: 520px;
+    min-height: 480px;
   }
 
   .console-log {
-    max-height: 340px;
+    max-height: 380px;
   }
 
   .stack-row {
@@ -257,7 +257,7 @@
   }
 
   .project-tags {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .project-end {
@@ -289,7 +289,7 @@
   }
 
   .console-log {
-    max-height: 300px;
+    max-height: 360px;
     min-height: 220px;
   }
 
@@ -298,7 +298,7 @@
   }
 
   .console-title {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .console-prompts {
@@ -306,8 +306,8 @@
   }
 
   .console-prompts button {
-    padding: 7px 8px;
-    font-size: 8px;
+    padding: 8px 10px;
+    font-size: 10px;
   }
 
   .console-form {
@@ -345,7 +345,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .menu-nav a {

@@ -31,7 +31,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'Joel is a front-end developer with 4+ years of experience. His core is the interface: product experiences, design systems, performance, accessibility and security. When a project needs it, he also works across the API and data layer, with CI/CD in the loop. TypeScript, React and Astro are his daily tools.',
-      es: 'Joel es desarrollador front-end con +4 años de experiencia. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento, accesibilidad y seguridad. Cuando un proyecto lo necesita, también trabaja en la API y la capa de datos, con CI/CD en el ciclo. TypeScript, React y Astro son sus herramientas diarias.'
+      es: 'Joel es desarrollador front-end con más de 4 años de experiencia. Su fuerte es la interfaz: experiencias de producto, sistemas de diseño, rendimiento, accesibilidad y seguridad. Cuando un proyecto lo necesita, también trabaja en la API y la capa de datos, con CI/CD en el ciclo. TypeScript, React y Astro son sus herramientas diarias.'
     }
   },
   {
@@ -92,7 +92,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'His daily stack is TypeScript, React and Astro, with SolidJS and TanStack Start when the project calls for it. On the server side: Node.js, Bun, Hono and PostgreSQL. On the editorial side: Arc XP, Piano.io and headless CMS. The tools are only half the story — accessibility, security, performance budgets and clean component APIs matter just as much, backed by Docker and CI/CD in the delivery pipeline.',
-      es: 'Su stack diario es TypeScript, React y Astro, con SolidJS y TanStack Start cuando el proyecto lo pide. Del lado del servidor: Node.js, Bun, Hono y PostgreSQL. En el lado editorial: Arc XP, Piano.io y CMS headless. Las herramientas son solo la mitad: accesibilidad, seguridad, presupuestos de rendimiento y APIs de componentes limpias importan igual, con Docker y CI/CD en el flujo de entrega.'
+      es: 'Su stack diario es TypeScript, React y Astro, con SolidJS y TanStack Start cuando el proyecto lo pide. Del lado del servidor: Node.js, Bun, Hono y PostgreSQL. En el lado editorial: Arc XP, Piano.io y CMS headless. Las herramientas son solo la mitad: accesibilidad, seguridad, presupuestos de rendimiento e interfaces de componentes limpias importan igual, con Docker y CI/CD en el flujo de entrega.'
     }
   },
   {
@@ -162,7 +162,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: "AI helps with exploration, scaffolding, tests and documentation. It doesn't make product decisions: architecture, accessibility and the final review stay with Joel.",
-      es: 'La IA ayuda a explorar, armar componentes, escribir tests y documentar. No toma decisiones de producto: la arquitectura, la accesibilidad y la revisión final quedan en manos de Joel.'
+      es: 'La IA ayuda a explorar, armar componentes, escribir pruebas y documentar. No toma decisiones de producto: la arquitectura, la accesibilidad y la revisión final quedan en manos de Joel.'
     }
   },
   {
@@ -192,7 +192,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'Yes — Joel is open to front-end roles and select freelance projects, and can cover the API or data layer when needed. Remote-friendly. You can ask for his CV or start a conversation at hola@joel.dev.',
-      es: 'Sí, Joel está disponible para roles front-end y proyectos freelance seleccionados, y puede cubrir la API o la capa de datos cuando hace falta. Remoto. Puedes pedir su CV o empezar una conversación en hola@joel.dev.'
+      es: 'Sí, Joel está disponible para puestos front-end y proyectos freelance seleccionados, y puede cubrir la API o la capa de datos cuando hace falta. Remoto. Puedes pedir su CV o empezar una conversación en hola@joel.dev.'
     }
   },
   {
@@ -217,7 +217,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: "Joel has 4+ years of experience on editorial and subscription products with Arc XP, Piano.io and headless CMSs — content models, paywalls, entitlements, Piano.io templates, Composer experiences and front-end integration. From 2022 to 2026 he built campaign landings with sections, forms, APIs and integrations. It's the kind of work where the CMS, the paywall and the interface have to cooperate.",
-      es: 'Joel tiene +4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Entre 2022 y 2026 construyó landings de campaña con secciones, formularios, APIs e integraciones. Es el tipo de trabajo donde el CMS, el paywall y la interfaz tienen que coordinarse.'
+      es: 'Joel tiene más de 4 años de experiencia en productos editoriales y de suscripción con Arc XP, Piano.io y CMS headless: modelos de contenido, muros de pago, permisos, plantillas de Piano.io, experiencias en Composer e integración front-end. Entre 2022 y 2026 construyó landings de campaña con secciones, formularios, APIs e integraciones. Es el tipo de trabajo donde el CMS, el muro de pago y la interfaz tienen que coordinarse.'
     }
   },
   {
@@ -234,7 +234,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'Joel is a front-end developer focused on the space between design and engineering. His core is the interface; when needed, he can also take the API and data layer. He cares about clean component APIs, motion with a purpose, accessibility and security from the first commit, with CI/CD in the loop.',
-      es: 'Joel es un desarrollador front-end enfocado en el espacio entre diseño e ingeniería. Su fuerte es la interfaz; cuando hace falta, también puede hacerse cargo de la API y la capa de datos. Le importan las APIs de componentes limpias, el movimiento con propósito, la accesibilidad y la seguridad desde el primer commit, con CI/CD en el ciclo.'
+      es: 'Joel es un desarrollador front-end enfocado en el espacio entre diseño e ingeniería. Su fuerte es la interfaz; cuando hace falta, también puede hacerse cargo de la API y la capa de datos. Le importan las interfaces de componentes limpias, el movimiento con propósito, la accesibilidad y la seguridad desde el primer commit, con CI/CD en el ciclo.'
     }
   },
   {
@@ -252,7 +252,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'Performance and accessibility are constraints from day one, not clean-up tasks. Think semantic HTML, keyboard-first flows, Core Web Vitals budgets and component APIs that are hard to misuse.',
-      es: 'Rendimiento y accesibilidad son restricciones desde el día uno, no tareas de limpieza. HTML semántico, flujos con teclado, presupuestos de Core Web Vitals y APIs de componentes difíciles de usar mal.'
+      es: 'Rendimiento y accesibilidad son restricciones desde el día uno, no tareas de limpieza. HTML semántico, flujos con teclado, presupuestos de Core Web Vitals e interfaces de componentes difíciles de usar mal.'
     }
   },
   {
@@ -280,7 +280,7 @@ export const assistantAnswers: AssistantAnswer[] = [
     ],
     text: {
       en: 'Security is a constraint from the first commit: validation on both sides, least privilege, controlled dependencies and security headers. CI/CD closes the loop with automated checks, previews and reproducible deploys — security is reviewed in every change, not at the end.',
-      es: 'La seguridad es una restricción desde el primer commit: validación en ambos lados, permisos mínimos, dependencias controladas y cabeceras de seguridad. CI/CD cierra el ciclo con checks automáticos, previews y despliegues reproducibles; la seguridad se revisa en cada cambio, no al final.'
+      es: 'La seguridad es una restricción desde el primer commit: validación en ambos lados, permisos mínimos, dependencias controladas y cabeceras de seguridad. CI/CD cierra el ciclo con comprobaciones automáticas, vistas previas y despliegues reproducibles; la seguridad se revisa en cada cambio, no al final.'
     }
   },
   {

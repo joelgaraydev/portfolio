@@ -20,7 +20,7 @@
 .service-index {
   color: var(--accent-text);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 

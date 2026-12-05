@@ -38,17 +38,6 @@ const { lang = 'en' }: Props = Astro.props
             <dt>{t(lang, 'about.facts.languages')}</dt>
             <dd>{t(lang, 'about.facts.languagesValue')}</dd>
           </div>
-          <div>
-            <dt>{t(lang, 'about.facts.focus')}</dt>
-            <dd>{t(lang, 'about.facts.focusValue')}</dd>
-          </div>
-          <div>
-            <dt>{t(lang, 'about.facts.status')}</dt>
-            <dd>
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>{t(lang, 'about.facts.statusValue')}</span>
-            </dd>
-          </div>
         </dl>
       </div>
     </div>
@@ -68,11 +57,6 @@ const { lang = 'en' }: Props = Astro.props
         <span class="principle-index">03</span>
         <h3>{t(lang, 'about.principle3.title')}</h3>
         <p>{t(lang, 'about.principle3.text')}</p>
-      </article>
-      <article class="principle" data-reveal>
-        <span class="principle-index">04</span>
-        <h3>{t(lang, 'about.principle4.title')}</h3>
-        <p>{t(lang, 'about.principle4.text')}</p>
       </article>
     </div>
   </div>

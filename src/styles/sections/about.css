@@ -71,7 +71,7 @@
   margin-bottom: 6px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -86,7 +86,7 @@
 
 .principles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 4vw, 56px);
   margin-top: clamp(64px, 9vw, 120px);
 }
@@ -99,7 +99,7 @@
 .principle-index {
   color: var(--accent-text);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 

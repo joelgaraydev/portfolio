@@ -115,7 +115,7 @@
   box-shadow: 0 30px 90px var(--inverse-shadow);
   display: flex;
   flex-direction: column;
-  min-height: 560px;
+  min-height: 500px;
   overflow: hidden;
   position: relative;
 }
@@ -126,7 +126,7 @@
   color: rgb(var(--inverse-ink-rgb) / 0.68);
   display: flex;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   gap: 12px;
   letter-spacing: 0.1em;
   padding: 14px 16px;
@@ -204,7 +204,7 @@
 .message-label {
   color: rgb(var(--inverse-ink-rgb) / 0.68);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -259,10 +259,13 @@
 }
 
 .console-prompts button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
   border: 1px solid rgb(var(--inverse-ink-rgb) / 0.16);
   color: rgb(var(--inverse-ink-rgb) / 0.62);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   padding: 8px 10px;
   text-transform: uppercase;
@@ -330,7 +333,7 @@
 .console-error {
   color: var(--inverse-accent);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   line-height: 1.6;
   padding: 0 16px 10px;
@@ -368,7 +371,7 @@
 .console-note {
   color: rgb(var(--inverse-ink-rgb) / 0.68);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   padding: 0 16px 14px;
   text-transform: uppercase;

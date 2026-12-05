@@ -5,7 +5,7 @@
 export const es = {
   'meta.title': 'Joel — Desarrollador Front-end',
   'meta.description':
-    'Joel es un desarrollador front-end enfocado en interfaces de producto y sistemas de diseño, con experiencia back-end para llevar productos completos. React, Astro, TypeScript y Node.js.',
+    'Joel es un desarrollador front-end enfocado en interfaces de producto y sistemas de diseño, con experiencia en back-end para llevar productos completos. React, Astro, TypeScript y Node.js.',
   'meta.ogAltLight': 'Joel — Desarrollador Front-end, tema claro',
   'meta.ogAltDark': 'Joel — Desarrollador Front-end, tema oscuro',
   skip: 'Saltar al contenido',
@@ -37,7 +37,7 @@ export const es = {
   'hero.title1': 'Interfaz con precisión',
   'hero.title2': '<em>Producto con criterio</em><i class="accent">.</i>',
   'hero.lede':
-    'Soy Joel, desarrollador front-end con +4 años de experiencia. Construyo interfaces de producto rápidas, accesibles y cuidadas al detalle; cuando el proyecto lo requiere, también trabajo en la API y los datos.',
+    'Soy Joel, desarrollador front-end con más de 4 años de experiencia. Construyo interfaces de producto rápidas, accesibles y cuidadas al detalle, y los sistemas que hay detrás.',
   'hero.ctaWork': 'Ver el trabajo',
   'hero.ctaAI': 'Habla con Joel.ai',
   'hero.spec.role': 'Rol',
@@ -49,13 +49,15 @@ export const es = {
   'hero.spec.status': 'Estado',
   'hero.spec.statusValue': 'Disponible',
 
+  'marquee.product': 'Interfaces de producto',
+  'marquee.performance': 'Rendimiento',
   'marquee.accessibility': 'Accesibilidad',
   'marquee.apis': 'APIs',
   'marquee.fullstack': 'Full-stack',
   'marquee.designSystems': 'Sistemas de diseño',
 
   'work.label': 'Trabajo seleccionado',
-  'work.note': '2026 · Casos',
+  'work.note': '2022–2026 · Casos',
   'work.title': 'Trabajo real,<br><em>en producción.</em>',
   'work.intro':
     'Tres proyectos, tres restricciones. El problema, la decisión y lo que cambió. Abre un caso para ver el detalle completo.',
@@ -79,16 +81,16 @@ export const es = {
   'work.case2.desc':
     'Landings y campañas completas para un diario: secciones, interactividad, formularios, uso de APIs e integraciones, más la configuración de experiencias y plantillas en Piano.io.',
   'work.case2.tags':
-    'Arc XP · Piano.io · JavaScript · TypeScript · SolidJS · Angular · React',
+    'Arc XP · Piano.io · TypeScript · SolidJS · Angular · React',
   'work.case2.meta': '2022–2026',
   'work.case2.role':
     'Front-end y especialista en Piano.io: estructura de la landing, secciones, interacción, formularios, APIs, integraciones y plantillas.',
   'work.case2.constraint':
-    'Cada campaña tenía su propio diseño y una fecha fija, pero todas compartían el mismo CMS, el paywall y la necesidad de cargar rápido en móvil. Además había que integrar formularios, APIs y piezas de Piano.io sin comprometer el rendimiento.',
+    'Cada campaña tenía su propio diseño y una fecha fija, pero todas compartían el mismo CMS, el muro de pago y la necesidad de cargar rápido en móvil. Además había que integrar formularios, APIs y piezas de Piano.io sin comprometer el rendimiento.',
   'work.case2.decision':
-    'Construí cada campaña como una landing completa, con secciones, interacción, formularios y consumo de APIs sobre componentes reutilizables. En Piano.io configuré experiencias en Composer (segmentos, reglas y tests) y optimicé las plantillas de oferta para reducir su peso y tiempo de carga.',
+    'Construí cada campaña como una landing completa, con secciones, interacción, formularios y consumo de APIs sobre componentes reutilizables. En Piano.io configuré experiencias en Composer (segmentos, reglas y pruebas) y optimicé las plantillas de oferta para reducir su peso y tiempo de carga.',
   'work.case2.result':
-    'Campañas entregadas de principio a fin, con formularios e integraciones funcionando; las plantillas optimizadas redujeron el peso de la página sin romper el paywall ni las analíticas.',
+    'Campañas entregadas de principio a fin, con formularios e integraciones funcionando; las plantillas optimizadas redujeron el peso de la página sin romper el muro de pago ni las analíticas.',
   'work.case3.name': 'Aligera',
   'work.case3.desc':
     'Optimizador de imágenes para web y escritorio: comprime lotes sin cambiar el formato y, en la app, sin subir una sola foto a un servidor.',
@@ -116,32 +118,27 @@ export const es = {
   'work.case2.previewResult': 'Secciones, formularios y APIs',
   'work.case3.previewCategory': 'Producto propio',
   'work.case3.previewRole': 'Web + escritorio',
-  'work.case3.previewResult': 'Lotes de 16 · sin conexión',
-  'work.more': 'Cada caso abre con rol, restricción, decisión y resultado.',
+  'work.case3.previewResult': 'Lotes de 16 imágenes · sin conexión',
+  'work.more': 'Cada caso incluye rol, restricción, decisión y resultado.',
   'work.ask': 'Hablemos de tu proyecto',
   'work.fact1.label': 'Casos seleccionados',
   'work.fact2.label': 'Años de experiencia',
   'work.fact3.label': 'Idiomas',
-  'work.fact4.label': 'Código a medida',
+  'work.fact4.label': 'Pruebas en Aligera',
 
   'about.label': 'Sobre mí',
   'about.note': 'Front-end, de punta a punta',
   'about.title': 'Diseño con criterio.<br><em>Rendimiento primero.</em>',
   'about.lede':
-    'Llevo productos de una idea inicial a una interfaz funcional, y me muevo con soltura en la API y la capa de datos cuando el proyecto lo requiere.',
+    'Llevo productos de una idea inicial a una interfaz funcional, y me quedo para el último 10%.',
   'about.p1':
-    'Mi trabajo empieza donde termina el mockup. Construyo el sistema de componentes, cuido las APIs limpias, el movimiento con propósito, la accesibilidad y la seguridad desde el primer commit.',
+    'Mi trabajo empieza donde termina la maqueta. Construyo el sistema de componentes, cuido sus interfaces, el movimiento con propósito y la accesibilidad desde el primer commit.',
   'about.p2':
-    'Construyo sistemas que escalan y páginas que cargan rápido. Mi terreno principal es el navegador; cuando una funcionalidad lo necesita, también me muevo por la API y la base de datos, con CI/CD y seguridad en el ciclo.',
-  'about.facts.based': 'Ubicación',
+    'Construyo sistemas que escalan y páginas que cargan rápido. Mi terreno principal es el navegador, con CI/CD y presupuestos de rendimiento en el ciclo desde el primer commit.',
+  'about.facts.based': 'Modalidad',
   'about.facts.remote': 'Remoto',
   'about.facts.languages': 'Idiomas',
   'about.facts.languagesValue': 'Inglés · Español',
-  'about.facts.focus': 'Enfoque',
-  'about.facts.focusValue':
-    'Interfaces de producto · Sistemas de diseño · APIs cuando el proyecto lo requiere',
-  'about.facts.status': 'Estado',
-  'about.facts.statusValue': 'Disponible para roles front-end',
   'about.principle1.title': 'El rendimiento es parte del producto',
   'about.principle1.text':
     'La velocidad percibida es parte del diseño. La protejo con bundles livianos, una caché bien planificada y presupuestos de Core Web Vitals.',
@@ -151,24 +148,21 @@ export const es = {
   'about.principle3.title': 'Los detalles son el producto',
   'about.principle3.text':
     'El último 10% es lo que hace que una interfaz se sienta terminada. Cuido el espaciado, los estados, el movimiento y los casos borde.',
-  'about.principle4.title': 'Seguridad en cada capa',
-  'about.principle4.text':
-    'Validación en ambos lados, permisos mínimos y dependencias controladas desde el primer commit. CI/CD cierra el ciclo con checks automáticos y despliegues reproducibles.',
 
   'services.label': 'Servicios',
   'services.note': 'Para equipos y trabajo freelance',
   'services.title': 'Lo que puedo<br><em>resolver.</em>',
   'services.intro':
-    'Me responsabilizo del desarrollo front-end y participo en la API y la capa de datos cuando el proyecto lo requiere.',
+    'Me responsabilizo del desarrollo front-end, desde el primer componente hasta el último detalle.',
   'services.1.title': 'Interfaces de producto',
   'services.1.text':
     'Paneles, herramientas y flujos que se sienten rápidos, claros y terminados.',
   'services.2.title': 'Front-end + API',
   'services.2.text':
-    'La API y la capa de datos detrás de la interfaz: autenticación, validación, CI/CD y despliegue cuando el proyecto lo necesita.',
+    'La API y la capa de datos detrás de la interfaz: autenticación, validación, CI/CD y despliegue.',
   'services.3.title': 'Landings y sitios',
   'services.3.text':
-    'Sitios responsive y editoriales, construidos para velocidad, SEO y conversión.',
+    'Sitios adaptables y editoriales, construidos para velocidad, SEO y conversión.',
   'services.4.title': 'Sistemas de diseño',
   'services.4.text':
     'Tokens, componentes y documentación que mantienen el producto consistente mientras crece.',
@@ -179,13 +173,13 @@ export const es = {
   'ai.label': 'Demo interactiva',
   'ai.title': 'Esto funciona.<br><em>Compruébalo.</em>',
   'ai.lede':
-    'Un pequeño asistente guionado que responde preguntas sobre Joel, el sitio y el stack. Sin backend, sin API keys y sin enviar datos fuera de tu navegador. Lo que importa es la interfaz que lo rodea.',
+    'Un pequeño asistente guionado que responde preguntas sobre Joel, el sitio y el stack. Lo que importa es la interfaz que lo rodea.',
   'ai.step1.title': 'La restricción',
   'ai.step1.text':
     'Sin modelo, sin backend, sin API keys. Solo una demo guionada que corre entera en el navegador.',
   'ai.step2.title': 'La interfaz',
   'ai.step2.text':
-    'Respuestas escritas, prompts rápidos y una región accesible en vivo para que la conversación funcione para todos.',
+    'Respuestas escritas, sugerencias rápidas y anuncios para lectores de pantalla; así la conversación funciona para todos.',
   'ai.step3.title': 'El resultado',
   'ai.step3.text':
     'Una respuesta útil en segundos. Cuando no sabe, lo dice y te orienta.',
@@ -193,6 +187,9 @@ export const es = {
   'ai.console.ready': 'listo',
   'ai.greeting':
     'Hola, soy una pequeña demo guionada. Pregúntame qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o disponibilidad.',
+  'ai.example.question': '¿Qué hace Joel?',
+  'ai.example.answer':
+    'Es desarrollador front-end con más de 4 años de experiencia. Construye interfaces de producto y sistemas de diseño.',
   'ai.you': 'Tú',
   'ai.prompt.role': 'Qué hace',
   'ai.prompt.stack': 'Su stack',
@@ -201,8 +198,8 @@ export const es = {
   'ai.prompt.experience': 'Experiencia',
   'ai.prompt.security': 'Seguridad',
   'ai.prompt.availability': 'Disponibilidad',
-  'ai.placeholder': 'Pregunta por su trabajo, stack, servicios o seguridad...',
-  'ai.note': 'Demo guionada · sin API keys · nada sale de tu navegador',
+  'ai.placeholder': 'Pregunta por su trabajo o stack...',
+  'ai.note': 'Demo guionada · corre entera en tu navegador',
   'ai.error.required': 'Escribe una pregunta primero.',
   'ai.error.long': 'Máximo 140 caracteres.',
 
@@ -223,14 +220,14 @@ export const es = {
   'stack.accessibility': 'Accesibilidad',
   'stack.aiPairing': 'Programación asistida por IA',
   'stack.footer':
-    'También en el flujo: sistemas de diseño, movimiento, testing, revisiones de seguridad, presupuestos de rendimiento y Core Web Vitals.',
+    'También en el flujo: sistemas de diseño, movimiento, pruebas, presupuestos de rendimiento y Core Web Vitals.',
 
   'contact.label': 'Contacto',
   'contact.status': 'Disponible',
   'contact.title': '¿Lanzamos<br><em>tu producto?</em>',
   'contact.copy':
-    'Disponible para roles front-end a tiempo completo y proyectos freelance seleccionados. También me muevo con soltura en la API y la capa de datos cuando el proyecto lo requiere. Remoto. CV disponible a solicitud.',
+    'Disponible para puestos front-end a tiempo completo y proyectos freelance seleccionados. Trabajo en remoto; CV disponible a solicitud.',
   'contact.email': 'Correo',
   'footer.backTop': 'Volver arriba ↑',
-  'footer.credit': 'Diseñado y construido con cuidado.'
+  'footer.credit': 'Diseñado y construido con precisión.'
 } as const
