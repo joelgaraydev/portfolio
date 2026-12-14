@@ -3,41 +3,27 @@ html.theme-transition::view-transition-old(root) {
   mix-blend-mode: normal;
 }
 
-html.theme-transition {
-  --vt-far-x: max(var(--vt-x), calc(100dvw - var(--vt-x)));
-  --vt-far-y: max(var(--vt-y), calc(100dvh - var(--vt-y)));
-  --vt-r: calc(hypot(var(--vt-far-x), var(--vt-far-y)) + 2px);
-}
-
 html.theme-transition::view-transition-new(root) {
   animation: theme-reveal 320ms linear both;
-  clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  clip-path: inset(
+    calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
+      calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
+  );
   mix-blend-mode: normal;
 }
 
+/* A sharp rectangular sheet grows from the click point instead of a circle,
+   matching the square marks and straight rules of the print layout. */
 @keyframes theme-reveal {
   from {
-    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
-  }
-  to {
-    clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 50%));
-  }
-}
-
-@media (max-width: 900px) {
-  html.theme-transition::view-transition-new(root) {
-    animation: theme-fade 180ms ease both;
-    clip-path: none;
-  }
-}
-
-@keyframes theme-fade {
-  from {
-    opacity: 0;
+    clip-path: inset(
+      calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
+        calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
+    );
   }
 
   to {
-    opacity: 1;
+    clip-path: inset(0);
   }
 }
 

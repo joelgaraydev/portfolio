@@ -215,16 +215,11 @@
   height: 30px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 1px;
   color: var(--ink);
-  transition:
-    border-color 0.18s ease-out,
-    color 0.18s ease-out;
+  transition: color 0.18s ease-out;
 }
 
 .theme-toggle:hover {
-  border-color: var(--accent);
   color: var(--accent);
 }
 
