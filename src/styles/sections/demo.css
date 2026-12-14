@@ -127,6 +127,23 @@
   overflow-wrap: break-word;
 }
 
+.qa-answer.is-typing::after {
+  animation: qa-caret 0.75s steps(1) infinite;
+  background: var(--inverse-accent);
+  content: '';
+  display: inline-block;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  width: 2px;
+}
+
+@keyframes qa-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes qa-entry-in {
   from {
     opacity: 0;

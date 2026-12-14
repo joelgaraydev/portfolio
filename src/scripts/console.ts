@@ -64,6 +64,9 @@ function normalizeQuestion(value: string): string {
 }
 
 export function initConsole(): void {
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
   const currentLanguage: Locale =
     document.documentElement.lang === 'es' ? 'es' : 'en'
 
@@ -128,7 +131,7 @@ export function initConsole(): void {
     consoleInput.removeAttribute('aria-describedby')
   }
 
-  function appendEntry(question: string, answer: string): void {
+  function appendEntry(question: string): HTMLParagraphElement {
     const entry = document.createElement('article')
     entry.className = 'qa-entry'
 
@@ -138,11 +141,50 @@ export function initConsole(): void {
 
     const answerEl = document.createElement('p')
     answerEl.className = 'qa-answer'
-    answerEl.textContent = answer
 
     entry.append(questionEl, answerEl)
     consoleLog?.append(entry)
     if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
+    return answerEl
+  }
+
+  function typeAnswer(
+    element: HTMLParagraphElement,
+    text: string
+  ): Promise<void> {
+    if (prefersReduced) {
+      element.textContent = text
+      return Promise.resolve()
+    }
+
+    element.classList.add('is-typing')
+
+    return new Promise((resolve) => {
+      window.setTimeout(() => {
+        const duration = Math.min(2000, Math.max(700, text.length * 5.5))
+        const startedAt = performance.now()
+
+        const step = (now: number): void => {
+          const progress = Math.min(1, (now - startedAt) / duration)
+          element.textContent = text.slice(
+            0,
+            Math.floor(progress * text.length)
+          )
+          if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
+
+          if (progress < 1) {
+            window.requestAnimationFrame(step)
+            return
+          }
+
+          element.textContent = text
+          element.classList.remove('is-typing')
+          resolve()
+        }
+
+        window.requestAnimationFrame(step)
+      }, 160)
+    })
   }
 
   let consoleBusy = false
@@ -166,6 +208,9 @@ export function initConsole(): void {
     }
 
     setConsoleBusy(true)
+    consoleInput.value = ''
+
+    const answerEl = appendEntry(clean)
 
     let answer: string
     try {
@@ -177,8 +222,8 @@ export function initConsole(): void {
           : "I couldn't load the answers. Please try again."
     }
 
-    appendEntry(clean, answer)
     if (consoleLive) consoleLive.textContent = answer
+    await typeAnswer(answerEl, answer)
 
     setConsoleBusy(false)
     consoleInput.focus({ preventScroll: true })
