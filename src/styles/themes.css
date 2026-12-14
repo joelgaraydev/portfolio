@@ -3,27 +3,50 @@ html.theme-transition::view-transition-old(root) {
   mix-blend-mode: normal;
 }
 
+@property --vt-dot {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --vt-spread {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 html.theme-transition::view-transition-new(root) {
-  animation: theme-reveal 320ms linear both;
-  clip-path: inset(
-    calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
-      calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
-  );
+  animation: theme-reveal 420ms linear both;
+  mask-image:
+    radial-gradient(
+      circle at var(--vt-x, 50%) var(--vt-y, 50%),
+      #000 0 var(--vt-spread),
+      transparent calc(var(--vt-spread) + 1px)
+    ),
+    radial-gradient(
+      circle,
+      #000 0 var(--vt-dot),
+      transparent calc(var(--vt-dot) + 1px)
+    );
+  mask-size:
+    100% 100%,
+    14px 14px;
+  mask-repeat: no-repeat, repeat;
+  mask-composite: intersect;
   mix-blend-mode: normal;
 }
 
-/* A sharp rectangular sheet grows from the click point instead of a circle,
-   matching the square marks and straight rules of the print layout. */
+/* A halftone screen spreads from the click and its dots grow until the new
+   page is fully printed, like newsprint coming off the press. */
 @keyframes theme-reveal {
   from {
-    clip-path: inset(
-      calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
-        calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
-    );
+    --vt-dot: 0px;
+    --vt-spread: 0px;
   }
 
   to {
-    clip-path: inset(0);
+    --vt-dot: 11px;
+    --vt-spread: 150vmax;
   }
 }
 
