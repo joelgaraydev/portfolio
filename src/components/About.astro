@@ -17,12 +17,13 @@ const { lang = 'en' }: Props = Astro.props
       </p>
     </div>
 
-    <h2 id="about-title">
-      <Fragment set:html={t(lang, 'about.title')} />
-    </h2>
-
-    <div class="about-body">
-      <p class="about-lede">{t(lang, 'about.lede')}</p>
+    <div class="about-grid">
+      <div class="about-lead">
+        <h2 id="about-title">
+          <Fragment set:html={t(lang, 'about.title')} />
+        </h2>
+        <p class="about-lede">{t(lang, 'about.lede')}</p>
+      </div>
 
       <div class="about-copy">
         <p>{t(lang, 'about.p1')}</p>
