@@ -22,8 +22,7 @@
   }
 
   .desktop-nav,
-  .header-cta,
-  .header-side > .status {
+  .header-cta {
     display: none;
   }
 

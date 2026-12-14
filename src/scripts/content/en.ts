@@ -17,7 +17,6 @@ export const en = {
   'nav.talk': "Let's talk",
   'nav.menu': 'Menu',
   'nav.close': 'Close',
-  'common.openToWork': 'Open to work',
 
   'aria.language': 'Language',
   'aria.theme': 'Dark mode',
@@ -31,7 +30,7 @@ export const en = {
   'aria.send': 'Send question',
 
   'hero.kicker': 'Front-end developer · Interfaces & APIs',
-  'hero.remote': 'Remote-first · Available worldwide',
+  'hero.remote': 'Remote',
   'hero.title1': 'I build interfaces',
   'hero.title2': '<em>people use every day</em><i class="accent">.</i>',
   'hero.lede':
@@ -196,7 +195,6 @@ export const en = {
     'Also in the loop: design systems, motion, testing, performance budgets and Core Web Vitals.',
 
   'contact.label': 'Contact',
-  'contact.status': 'Open to work',
   'contact.title': 'Shall we work<br><em>together?</em>',
   'contact.copy':
     'Open to full-time front-end roles and select freelance projects. Remote-first; CV available on request.',

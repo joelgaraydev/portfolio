@@ -17,7 +17,6 @@ export const es = {
   'nav.talk': 'Hablemos',
   'nav.menu': 'Menú',
   'nav.close': 'Cerrar',
-  'common.openToWork': 'Disponible',
 
   'aria.language': 'Idioma',
   'aria.theme': 'Modo oscuro',
@@ -31,7 +30,7 @@ export const es = {
   'aria.send': 'Enviar pregunta',
 
   'hero.kicker': 'Desarrollador front-end · Interfaces y APIs',
-  'hero.remote': 'Remoto · Disponible en todo el mundo',
+  'hero.remote': 'Remoto',
   'hero.title1': 'Construyo interfaces',
   'hero.title2': '<em>que se usan a diario</em><i class="accent">.</i>',
   'hero.lede':
@@ -196,7 +195,6 @@ export const es = {
     'También en el flujo: sistemas de diseño, movimiento, pruebas, presupuestos de rendimiento y Core Web Vitals.',
 
   'contact.label': 'Contacto',
-  'contact.status': 'Disponible',
   'contact.title': '¿Trabajamos<br><em>juntos?</em>',
   'contact.copy':
     'Disponible para puestos front-end a tiempo completo y proyectos freelance seleccionados. Trabajo en remoto; CV disponible a solicitud.',
