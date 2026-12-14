@@ -1,7 +1,7 @@
 .contact {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(80px, 11vw, 150px);
+  padding-top: clamp(72px, 9vw, 124px);
   background: var(--inverse-bg);
   color: var(--inverse-ink);
 }
@@ -25,19 +25,22 @@
 
 .contact-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.55fr);
-  align-items: end;
-  gap: clamp(40px, 6vw, 96px);
-  padding-bottom: clamp(40px, 5vw, 56px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  align-items: stretch;
+  gap: clamp(32px, 4vw, 64px);
+  padding: clamp(28px, 4vw, 48px) 0 clamp(44px, 5.5vw, 68px);
 }
 
 .contact-lead {
+  display: flex;
   min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .contact h2 {
   max-width: 16ch;
-  margin: clamp(48px, 7vw, 88px) 0 clamp(32px, 4vw, 48px);
+  margin: 0 0 clamp(30px, 4vw, 48px);
   font-size: clamp(3rem, 7vw, 7.4rem);
   font-weight: 500;
   letter-spacing: -0.055em;
@@ -86,13 +89,17 @@ html[lang='es'] .contact h2 {
 }
 
 .contact-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 3vw, 40px);
   padding-bottom: 6px;
 }
 
 .contact-copy {
-  max-width: 36ch;
+  max-width: 46ch;
   color: rgb(var(--inverse-ink-rgb) / 0.66);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -100,7 +107,6 @@ html[lang='es'] .contact h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px clamp(18px, 2vw, 28px);
-  margin-top: clamp(22px, 3vw, 32px);
 }
 
 .socials a {
