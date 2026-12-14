@@ -25,7 +25,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - **Bun** installs dependencies and runs scripts.
 - **CSS custom properties** power the design system, light/dark themes and responsive layout.
 - **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
-- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, active navigation, hash alignment, the floating project preview and the scripted Q&A. Scroll progress and reveal-on-scroll are CSS-only.
+- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, active navigation, hash alignment, the floating project preview and the scripted Q&A. Scroll progress, the auto-hiding header and reveal-on-scroll are CSS-only.
 - Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted Q&A answers live in `src/scripts/assistant.ts` and load on the first interaction with the Q&A.
 
 ## TypeScript

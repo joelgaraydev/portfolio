@@ -7,6 +7,27 @@
   transition: border-color 0.18s ease-out;
 }
 
+@keyframes header-hide {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* The header anchors the top of the page and slides away as the page starts
+   to scroll, so it never sits over the dark sections. Browsers without
+   scroll-driven animations simply keep the sticky header visible. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .site-header {
+    animation: header-hide linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 80px 220px;
+  }
+}
+
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
 }

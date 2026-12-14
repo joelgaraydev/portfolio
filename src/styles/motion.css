@@ -24,4 +24,8 @@
   .project-preview {
     display: none;
   }
+
+  .site-header {
+    animation: none;
+  }
 }
