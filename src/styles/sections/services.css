@@ -2,21 +2,16 @@
   background: var(--paper-2);
 }
 
-.services-label {
-  margin-bottom: clamp(22px, 3vw, 34px);
-}
-
 .services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(32px, 6vw, 96px);
-  margin-top: clamp(40px, 6vw, 72px);
-  border-top: 1px solid var(--line);
+  row-gap: clamp(28px, 4vw, 44px);
+  margin-top: clamp(8px, 1.2vw, 16px);
 }
 
 .service {
-  padding: clamp(22px, 3vw, 30px) 0 clamp(24px, 3.2vw, 32px);
-  border-bottom: 1px solid var(--line);
+  min-width: 0;
 }
 
 .service-index {
@@ -46,9 +41,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-top: clamp(48px, 7vw, 80px);
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  margin-top: clamp(40px, 6vw, 64px);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 10px;

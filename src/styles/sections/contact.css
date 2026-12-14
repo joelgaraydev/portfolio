@@ -21,7 +21,6 @@
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.16);
 }
 
 .contact-status {
@@ -35,9 +34,21 @@
   text-transform: uppercase;
 }
 
+.contact-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.55fr);
+  align-items: end;
+  gap: clamp(40px, 6vw, 96px);
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.contact-lead {
+  min-width: 0;
+}
+
 .contact h2 {
   max-width: 16ch;
-  margin: clamp(48px, 7vw, 88px) 0 clamp(36px, 5vw, 56px);
+  margin: clamp(48px, 7vw, 88px) 0 clamp(32px, 4vw, 48px);
   font-size: clamp(3rem, 7vw, 7.4rem);
   font-weight: 500;
   letter-spacing: -0.055em;
@@ -85,18 +96,13 @@ html[lang='es'] .contact h2 {
   transform: translate(5px, -5px);
 }
 
-.contact-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-  margin-top: clamp(64px, 9vw, 120px);
-  padding-bottom: 40px;
+.contact-aside {
+  padding-bottom: 6px;
 }
 
-.contact-bottom p {
-  max-width: 46ch;
-  color: rgb(var(--inverse-ink-rgb) / 0.62);
+.contact-copy {
+  max-width: 36ch;
+  color: rgb(var(--inverse-ink-rgb) / 0.66);
   font-size: 14.5px;
   line-height: 1.65;
 }
@@ -104,14 +110,14 @@ html[lang='es'] .contact h2 {
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(16px, 2.4vw, 32px);
+  gap: 10px clamp(18px, 2vw, 28px);
+  margin-top: clamp(22px, 3vw, 32px);
 }
 
 .socials a {
-  position: relative;
   display: inline-flex;
-  gap: 7px;
-  padding-bottom: 4px;
+  align-items: center;
+  gap: 6px;
   color: rgb(var(--inverse-ink-rgb) / 0.72);
   font-family: var(--mono);
   font-size: 10px;
@@ -120,28 +126,16 @@ html[lang='es'] .contact h2 {
   transition: color 0.25s ease;
 }
 
-.socials a::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: rgb(var(--inverse-ink-rgb) / 0.25);
-  transform: scaleX(1);
-  transform-origin: right;
-  transition:
-    background-color 0.25s ease,
-    transform 0.3s var(--ease);
+.socials a span {
+  transition: transform 0.3s var(--ease);
 }
 
 .socials a:hover {
   color: var(--inverse-ink);
 }
 
-.socials a:hover::after {
-  background: var(--inverse-accent);
-  transform-origin: left;
+.socials a:hover span {
+  transform: translate(3px, -3px);
 }
 
 .contact .status-dot {

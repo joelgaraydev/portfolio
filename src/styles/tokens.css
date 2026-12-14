@@ -1,30 +1,28 @@
 :root {
   color-scheme: light dark;
 
-  --paper: light-dark(#f3f0e8, #0f0e0c);
-  --paper-2: light-dark(#ece8dd, #16130f);
+  --paper: light-dark(#f9f6ef, #0f0e0c);
+  --paper-2: light-dark(#f2eee5, #16130f);
   --ink: light-dark(#131210, #f3f0e8);
   --muted: light-dark(#686259, #a39d92);
   --line: light-dark(rgba(19, 18, 16, 0.16), rgba(243, 240, 232, 0.16));
   --line-soft: light-dark(rgba(19, 18, 16, 0.09), rgba(243, 240, 232, 0.09));
   --line-strong: light-dark(rgba(19, 18, 16, 0.3), rgba(243, 240, 232, 0.3));
-  --paper-soft: rgba(243, 240, 232, 0.68);
+  --rule: linear-gradient(90deg, var(--line) 0 16px, transparent 16px 32px);
+  --rule-inverse: linear-gradient(
+    90deg,
+    rgb(var(--inverse-ink-rgb) / 0.22) 0 16px,
+    transparent 16px 32px
+  );
   --accent: light-dark(#d63b0f, #ff6a3d);
   --accent-text: light-dark(#b5320b, #ff6a3d);
   --accent-light: light-dark(#ff7a52, #ff9a78);
   --green: light-dark(#2f9e6b, #4fc98a);
   --on-accent: light-dark(#fff, #111);
 
-  --header-bg: light-dark(rgba(243, 240, 232, 0.78), rgba(15, 14, 12, 0.82));
-  --header-bg-scrolled: light-dark(
-    rgba(243, 240, 232, 0.92),
-    rgba(15, 14, 12, 0.94)
-  );
-
   --inverse-bg: #131210;
-  --inverse-surface: #181611;
-  --inverse-ink: #f3f0e8;
-  --inverse-ink-rgb: 243 240 232;
+  --inverse-ink: #f9f6ef;
+  --inverse-ink-rgb: 249 246 239;
   --inverse-accent: #ff7a52;
   --inverse-accent-rgb: 255 122 82;
   --inverse-green: #57c983;
@@ -51,8 +49,7 @@ html[data-theme='light'] {
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  --inverse-bg: #f3f0e8;
-  --inverse-surface: #e8e3d7;
+  --inverse-bg: #f9f6ef;
   --inverse-ink: #131210;
   --inverse-ink-rgb: 19 18 16;
   --inverse-accent: #b5320b;
@@ -63,8 +60,7 @@ html[data-theme='dark'] {
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
-    --inverse-bg: #f3f0e8;
-    --inverse-surface: #e8e3d7;
+    --inverse-bg: #f9f6ef;
     --inverse-ink: #131210;
     --inverse-ink-rgb: 19 18 16;
     --inverse-accent: #b5320b;

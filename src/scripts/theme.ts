@@ -5,7 +5,7 @@ type Theme = 'dark' | 'light'
 const THEME_KEY = 'joel-portfolio-theme'
 const THEME_COLOR: Record<Theme, string> = {
   dark: '#0f0e0c',
-  light: '#f3f0e8'
+  light: '#f9f6ef'
 }
 
 export function initTheme(): void {

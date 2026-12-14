@@ -13,12 +13,12 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: clamp(36px, 5vw, 64px);
+  margin-bottom: clamp(32px, 4.5vw, 52px);
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .section-label {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: 13px;
@@ -26,6 +26,15 @@
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+/* On wide screens the section number hangs in the page margin, like a folio. */
+@media (min-width: 1200px) {
+  .section-label .section-index {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * clamp(20px, 2.4vw, 34px));
+  }
 }
 
 .section-label .section-index {
@@ -61,4 +70,52 @@
   color: var(--muted);
   font-size: clamp(0.95rem, 1.1vw, 1.05rem);
   line-height: 1.62;
+}
+
+/* =========================================================
+   Dashed section rules
+   One coarse dashed rule with a small square marker marks
+   the start of each section. Nothing else draws lines.
+   ========================================================= */
+.rule {
+  position: relative;
+  border-bottom: 0;
+}
+
+.rule::after {
+  background-image: var(--rule);
+  background-repeat: repeat-x;
+  background-size: 32px 1px;
+  bottom: 0;
+  content: '';
+  height: 1px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.rule::before {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  bottom: -2px;
+  content: '';
+  height: 5px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 5px;
+}
+
+.rule--inverse::after {
+  background-image: var(--rule-inverse);
+}
+
+.rule--inverse::before {
+  background: var(--inverse-bg);
+  border-color: rgb(var(--inverse-ink-rgb) / 0.3);
+}
+
+.rule--paper-2::before {
+  background: var(--paper-2);
 }

@@ -1,3 +1,6 @@
+/* =========================================================
+   AI section
+   ========================================================= */
 .ai {
   background: var(--inverse-bg);
   color: var(--inverse-ink);
@@ -11,11 +14,11 @@
 }
 
 .ai-copy h2 {
-  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  font-size: clamp(2.8rem, 5.4vw, 5.2rem);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.96;
-  margin: 24px 0 28px;
+  margin: 0 0 28px;
 }
 
 .ai-lede {
@@ -26,16 +29,19 @@
 }
 
 .ai-steps {
-  border-top: 1px solid rgb(var(--inverse-ink-rgb) / 0.16);
   margin-top: clamp(32px, 4vw, 48px);
+  position: relative;
 }
 
 .ai-steps li {
-  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.16);
   display: grid;
   gap: 12px;
   grid-template-columns: 36px 1fr;
-  padding: 18px 0;
+  padding: 14px 0;
+}
+
+.ai-steps li:last-child {
+  padding-bottom: 0;
 }
 
 .ai-steps li > span {
@@ -59,34 +65,30 @@
   max-width: 46ch;
 }
 
+/* =========================================================
+   Scripted Q&A
+   ========================================================= */
 .console-wrap {
-  padding-top: 10px;
+  padding-top: 4px;
   position: relative;
 }
 
 .console {
-  background: var(--inverse-surface);
-  border: 1px solid rgb(var(--inverse-ink-rgb) / 0.18);
-  box-shadow:
-    0 1px 0 rgb(var(--inverse-ink-rgb) / 0.05) inset,
-    0 36px 90px -32px var(--inverse-shadow);
   display: flex;
   flex-direction: column;
-  min-height: 560px;
-  overflow: hidden;
+  min-height: 0;
   position: relative;
 }
 
 .console-head {
   align-items: center;
-  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.13);
   color: rgb(var(--inverse-ink-rgb) / 0.68);
   display: flex;
   font-family: var(--mono);
   font-size: 10px;
   gap: 10px;
   letter-spacing: 0.1em;
-  padding: 13px 16px;
+  padding: 12px 0;
   text-transform: uppercase;
 }
 
@@ -132,15 +134,15 @@
 }
 
 .console-log {
-  background: var(--inverse-bg);
+  background: transparent;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 20px;
-  max-height: 420px;
-  min-height: 280px;
+  gap: 26px;
+  max-height: 440px;
+  min-height: 300px;
   overflow-y: auto;
-  padding: 24px 20px;
+  padding: 20px 0 12px;
   scrollbar-color: rgb(var(--inverse-ink-rgb) / 0.25) transparent;
   scrollbar-width: thin;
 }
@@ -157,13 +159,13 @@
   animation: message-in 0.3s var(--ease) both;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 92%;
+  gap: 9px;
+  max-width: 100%;
 }
 
 .message-label {
   align-items: center;
-  color: rgb(var(--inverse-ink-rgb) / 0.65);
+  color: rgb(var(--inverse-ink-rgb) / 0.62);
   display: flex;
   font-family: var(--mono);
   font-size: 9px;
@@ -181,19 +183,18 @@
 }
 
 .message p {
-  background: rgb(var(--inverse-ink-rgb) / 0.05);
-  border-left: 2px solid var(--inverse-accent);
-  color: rgb(var(--inverse-ink-rgb) / 0.86);
-  font-size: 13px;
-  line-height: 1.7;
+  color: rgb(var(--inverse-ink-rgb) / 0.9);
+  font-size: clamp(0.98rem, 1.08vw, 1.05rem);
+  line-height: 1.65;
+  max-width: 58ch;
   overflow-wrap: break-word;
-  padding: 12px 14px;
+  padding: 0;
 }
 
 .message-user {
   align-items: flex-end;
   align-self: flex-end;
-  max-width: 84%;
+  max-width: 82%;
 }
 
 .message-user .message-label {
@@ -201,11 +202,9 @@
 }
 
 .message-user p {
-  background: var(--inverse-accent);
-  border: 0;
-  color: var(--inverse-bg);
+  color: var(--inverse-accent);
   font-weight: 500;
-  padding: 12px 14px;
+  text-align: right;
 }
 
 .message p.is-typing::after {
@@ -233,13 +232,13 @@
   }
 }
 
+/* Prompt index */
 .console-prompts {
-  border-top: 1px solid rgb(var(--inverse-ink-rgb) / 0.12);
   display: grid;
-  gap: 9px;
+  gap: 8px;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  padding: 12px 16px 14px;
+  padding: 14px 0;
 }
 
 .console-prompts-label {
@@ -255,7 +254,6 @@
 
 .console-prompts-label::before {
   background: var(--inverse-accent);
-  border-radius: 50%;
   content: '';
   flex: 0 0 auto;
   height: 4px;
@@ -267,42 +265,46 @@
   position: relative;
 }
 
-.console-prompts-scroll::before,
-.console-prompts-scroll::after {
-  bottom: 0;
-  content: '';
-  opacity: 0;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  transition: opacity 0.2s ease;
+/* Fade the track itself instead of painting a surface-colored block over it;
+   the paper grain stays visible at both edges. */
+.console-prompts-scroll.is-overflowing:not(.is-at-end) {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(100% - 56px),
+    transparent
+  );
+  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
 }
 
-.console-prompts-scroll::before {
-  background: linear-gradient(270deg, transparent, var(--inverse-surface) 82%);
-  left: 0;
-  width: 28px;
+.console-prompts-scroll.is-scrolled:not(.is-at-end) {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 56px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 56px),
+    transparent
+  );
 }
 
-.console-prompts-scroll::after {
-  background: linear-gradient(90deg, transparent, var(--inverse-surface) 82%);
-  right: 0;
-  width: 56px;
-}
-
-.console-prompts-scroll.is-scrolled::before,
-.console-prompts-scroll.is-overflowing:not(.is-at-end)::after {
-  opacity: 1;
+.console-prompts-scroll.is-scrolled.is-at-end {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px);
+  mask-image: linear-gradient(90deg, transparent, #000 24px);
 }
 
 .console-prompts-track {
+  counter-reset: prompt;
   display: flex;
-  gap: 4px;
-  margin-block: -6px;
+  gap: clamp(18px, 2.2vw, 28px);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  padding-block: 6px;
-  padding-right: 8px;
+  padding: 2px 8px 4px 0;
   scrollbar-width: none;
 }
 
@@ -311,27 +313,35 @@
 }
 
 .console-prompts button {
-  align-items: center;
-  border: 1px solid rgb(var(--inverse-ink-rgb) / 0.18);
+  align-items: baseline;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
   color: rgb(var(--inverse-ink-rgb) / 0.72);
+  counter-increment: prompt;
   display: inline-flex;
   flex: 0 0 auto;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  min-height: 30px;
-  padding: 7px 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  padding: 4px 0 8px;
   text-transform: uppercase;
   transition:
-    background-color 0.25s ease,
     border-color 0.25s ease,
     color 0.25s ease;
   white-space: nowrap;
 }
 
+.console-prompts button::before {
+  color: var(--inverse-accent);
+  content: counter(prompt, decimal-leading-zero);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  margin-right: 7px;
+}
+
 .console-prompts button:hover:not(:disabled) {
-  background: rgb(var(--inverse-accent-rgb) / 0.1);
-  border-color: var(--inverse-accent);
+  border-bottom-color: var(--inverse-accent);
   color: var(--inverse-ink);
 }
 
@@ -340,9 +350,9 @@
   opacity: 0.4;
 }
 
+/* Composer */
 .console-compose {
-  border-top: 1px solid rgb(var(--inverse-ink-rgb) / 0.12);
-  padding: 14px 16px 12px;
+  padding: 14px 0 0;
 }
 
 .console-form {
@@ -351,22 +361,20 @@
 
 .console-field {
   align-items: center;
-  background: var(--inverse-bg);
-  border: 1px solid rgb(var(--inverse-ink-rgb) / 0.18);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.3);
   display: flex;
   flex: 1;
   gap: 10px;
   min-height: 46px;
-  padding: 3px 3px 3px 13px;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  padding: 4px 0;
+  transition: border-color 0.2s ease;
 }
 
 .console-field:focus-within {
-  border-color: var(--inverse-accent);
-  box-shadow: 0 0 0 3px rgb(var(--inverse-accent-rgb) / 0.14);
+  border-bottom-color: var(--inverse-accent);
+  box-shadow: none;
 }
 
 .console-prompt {
@@ -388,7 +396,7 @@
   color: var(--inverse-ink);
   flex: 1;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.01em;
   min-width: 0;
   outline: none;
@@ -408,31 +416,31 @@
 }
 
 .console-field:has(input[aria-invalid='true']) {
-  border-color: var(--inverse-accent);
-  box-shadow: 0 0 0 3px rgb(var(--inverse-accent-rgb) / 0.1);
+  border-bottom-color: var(--inverse-accent);
+  box-shadow: none;
 }
 
 .console-field button {
   background: var(--inverse-accent);
   border: 1px solid var(--inverse-accent);
-  color: var(--inverse-surface);
+  color: var(--inverse-bg);
   display: grid;
   flex: 0 0 auto;
   font-family: var(--mono);
   font-size: 14px;
-  height: 36px;
+  height: 34px;
   place-items: center;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
     color 0.25s ease;
-  width: 36px;
+  width: 34px;
 }
 
 .console-field button:hover:not(:disabled) {
   background: var(--inverse-ink);
   border-color: var(--inverse-ink);
-  color: var(--inverse-surface);
+  color: var(--inverse-bg);
 }
 
 .console-field button:disabled {
@@ -451,7 +459,7 @@
   font-size: 10px;
   letter-spacing: 0.04em;
   line-height: 1.6;
-  padding: 8px 2px 0;
+  padding: 8px 0 0;
 }
 
 .console-error:empty {
@@ -466,14 +474,6 @@
   font-size: 9px;
   gap: 8px;
   letter-spacing: 0.1em;
-  padding: 11px 2px 0;
+  padding: 12px 0 0;
   text-transform: uppercase;
-}
-
-.console-note::before {
-  background: rgb(var(--inverse-ink-rgb) / 0.22);
-  content: '';
-  flex: 0 0 auto;
-  height: 1px;
-  width: 14px;
 }

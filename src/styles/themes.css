@@ -80,3 +80,22 @@ html[data-theme='dark'] .site-footer {
 .site-footer :focus-visible {
   outline-color: var(--inverse-accent);
 }
+
+/* =========================================================
+   Paper grain
+   Two seamless noise tiles: dark flecks for the paper and
+   light flecks for the inverse surfaces. Both are transparent,
+   so text stays crisp and the surface keeps its color.
+   ========================================================= */
+body,
+.site-header,
+.site-menu,
+.site-menu-head,
+.services,
+.stack,
+.ai,
+.contact,
+.site-footer {
+  background-image: var(--grain-dark), var(--grain-light);
+  background-size: 180px 180px;
+}

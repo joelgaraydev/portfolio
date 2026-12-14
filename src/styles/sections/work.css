@@ -3,7 +3,7 @@
 }
 
 .project-list {
-  border-top: 1px solid var(--line);
+  position: relative;
 }
 
 .project {
@@ -11,7 +11,6 @@
   --project-gap: clamp(16px, 2.4vw, 32px);
   --project-index: clamp(36px, 4vw, 56px);
   position: relative;
-  border-bottom: 1px solid var(--line);
 }
 
 .project-row {
@@ -170,7 +169,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 2.4vw, 28px);
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
 
 .project-facts > div {

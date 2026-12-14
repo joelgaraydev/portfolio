@@ -10,17 +10,19 @@ const { lang = 'en' }: Props = Astro.props
 
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="section-inner">
-    <div class="about-grid">
-      <div class="about-lead">
-        <p class="section-label about-label">
-          <span class="section-index">03</span>
-          <span>{t(lang, 'about.label')}</span>
-        </p>
-        <h2 id="about-title">
-          <Fragment set:html={t(lang, 'about.title')} />
-        </h2>
-        <p class="about-lede">{t(lang, 'about.lede')}</p>
-      </div>
+    <div class="section-head rule">
+      <p class="section-label">
+        <span class="section-index">03</span>
+        <span>{t(lang, 'about.label')}</span>
+      </p>
+    </div>
+
+    <h2 id="about-title">
+      <Fragment set:html={t(lang, 'about.title')} />
+    </h2>
+
+    <div class="about-body">
+      <p class="about-lede">{t(lang, 'about.lede')}</p>
 
       <div class="about-copy">
         <p>{t(lang, 'about.p1')}</p>

@@ -15,10 +15,12 @@ const { lang = 'en' }: Props = Astro.props
   aria-labelledby="services-title"
 >
   <div class="section-inner">
-    <p class="section-label services-label">
-      <span class="section-index">04</span>
-      <span>{t(lang, 'services.label')}</span>
-    </p>
+    <div class="section-head rule rule--paper-2">
+      <p class="section-label">
+        <span class="section-index">04</span>
+        <span>{t(lang, 'services.label')}</span>
+      </p>
+    </div>
 
     <div class="split-intro">
       <h2 id="services-title">

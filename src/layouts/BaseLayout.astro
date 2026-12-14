@@ -133,7 +133,7 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <link rel="alternate" hreflang="x-default" href={enUrl.href}>
     <meta
       name="theme-color"
-      content="#f3f0e8"
+      content="#f9f6ef"
       media="(prefers-color-scheme: light)"
     >
     <meta
@@ -144,7 +144,7 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <meta name="color-scheme" content="light dark">
     <style is:inline>
     html {
-      background-color: #f3f0e8;
+      background-color: #f9f6ef;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -154,7 +154,7 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     }
 
     html[data-theme='light'] {
-      background-color: #f3f0e8;
+      background-color: #f9f6ef;
     }
 
     html[data-theme='dark'] {
@@ -224,7 +224,7 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
         if (stored !== 'dark' && stored !== 'light') return
 
         root.dataset.theme = stored
-        const color = stored === 'dark' ? '#0f0e0c' : '#f3f0e8'
+        const color = stored === 'dark' ? '#0f0e0c' : '#f9f6ef'
         document
           .querySelectorAll('meta[name="theme-color"]')
           .forEach((meta) => {
@@ -234,12 +234,10 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     })()
     </script>
   </head>
-  <body id="top">
-    <div
-      class="grain"
-      aria-hidden="true"
-      style={`--grain: url(${base}grain.svg)`}
-    ></div>
+  <body
+    id="top"
+    style={`--grain-dark: url(${base}grain-dark.svg); --grain-light: url(${base}grain-light.svg)`}
+  >
     <a class="skip-link" href="#main">
       {t(lang, 'skip')}
     </a>

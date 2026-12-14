@@ -10,10 +10,12 @@ const { lang = 'en' }: Props = Astro.props
 
 <section class="section stack" id="stack" aria-labelledby="stack-title">
   <div class="section-inner">
-    <p class="section-label stack-label">
-      <span class="section-index">06</span>
-      <span>{t(lang, 'stack.label')}</span>
-    </p>
+    <div class="section-head rule rule--paper-2">
+      <p class="section-label">
+        <span class="section-index">06</span>
+        <span>{t(lang, 'stack.label')}</span>
+      </p>
+    </div>
 
     <div class="split-intro">
       <h2 id="stack-title">

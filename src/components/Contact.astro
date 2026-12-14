@@ -11,7 +11,7 @@ const { lang = 'en' }: Props = Astro.props
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="contact-inner">
-    <div class="contact-top">
+    <div class="contact-top rule rule--inverse">
       <p class="section-label section-label-light">
         <span class="section-index">07</span>
         <span>{t(lang, 'contact.label')}</span>
@@ -22,53 +22,57 @@ const { lang = 'en' }: Props = Astro.props
       </p>
     </div>
 
-    <h2 id="contact-title">
-      <Fragment set:html={t(lang, 'contact.title')} />
-    </h2>
+    <div class="contact-main">
+      <div class="contact-lead">
+        <h2 id="contact-title">
+          <Fragment set:html={t(lang, 'contact.title')} />
+        </h2>
 
-    <a class="contact-email" href="mailto:hola@joel.dev">
-      hola@joel.dev
-      <span aria-hidden="true">
-        <Icon name="arrow-up-right" size={30} />
-      </span>
-    </a>
+        <a class="contact-email" href="mailto:hola@joel.dev">
+          hola@joel.dev
+          <span aria-hidden="true">
+            <Icon name="arrow-up-right" size={30} />
+          </span>
+        </a>
+      </div>
 
-    <div class="contact-bottom">
-      <p>{t(lang, 'contact.copy')}</p>
-      <ul class="socials">
-        <li>
-          <a
-            href="https://github.com/tu-usuario"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-            <span aria-hidden="true">
-              <Icon name="arrow-up-right" size={14} />
-            </span>
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.linkedin.com/in/tu-usuario/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-            <span aria-hidden="true">
-              <Icon name="arrow-up-right" size={14} />
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:hola@joel.dev">
-            <span>{t(lang, 'contact.email')}</span>
-            <span aria-hidden="true">
-              <Icon name="arrow-up-right" size={14} />
-            </span>
-          </a>
-        </li>
-      </ul>
+      <div class="contact-aside">
+        <p class="contact-copy">{t(lang, 'contact.copy')}</p>
+        <ul class="socials">
+          <li>
+            <a
+              href="https://github.com/tu-usuario"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+              <span aria-hidden="true">
+                <Icon name="arrow-up-right" size={14} />
+              </span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/tu-usuario/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+              <span aria-hidden="true">
+                <Icon name="arrow-up-right" size={14} />
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:hola@joel.dev">
+              <span>{t(lang, 'contact.email')}</span>
+              <span aria-hidden="true">
+                <Icon name="arrow-up-right" size={14} />
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

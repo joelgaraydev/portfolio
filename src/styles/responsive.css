@@ -50,9 +50,23 @@
     justify-self: start;
   }
 
-  .about-grid {
+  .about-body {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-lede {
+    max-width: 52ch;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr;
+    align-items: start;
     gap: 36px;
+  }
+
+  .contact-aside {
+    max-width: 52ch;
   }
 
   .principle {
@@ -73,10 +87,6 @@
   .ai-inner {
     grid-template-columns: 1fr;
     gap: 48px;
-  }
-
-  .console {
-    min-height: 480px;
   }
 
   .console-log {
@@ -133,6 +143,12 @@
     gap: 8px;
   }
 
+  .kicker {
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
   .hero-title {
     margin-top: 34px;
     font-size: clamp(3rem, 14.2vw, 5rem);
@@ -164,7 +180,7 @@
   }
 
   .split-intro h2,
-  .about-lead h2 {
+  .about h2 {
     font-size: clamp(2.4rem, 11.5vw, 3.6rem);
   }
 
@@ -178,7 +194,7 @@
     grid-template-areas:
       'index body'
       'index end';
-    padding: 22px var(--project-pad);
+    padding: 24px var(--project-pad);
   }
 
   .project-index {
@@ -227,22 +243,12 @@
   }
 
   .about-facts {
-    grid-template-columns: 1fr;
-  }
-
-  .about-facts > div:nth-child(odd),
-  .about-facts > div:nth-child(even) {
-    padding-right: 0;
-    padding-left: 0;
-    border-left: 0;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .ai-copy h2 {
     font-size: clamp(2.5rem, 11.5vw, 3.6rem);
-  }
-
-  .console {
-    min-height: 0;
   }
 
   .console-log {
@@ -259,15 +265,11 @@
   }
 
   .console-prompts {
-    padding: 11px 12px 13px;
+    padding: 14px 0;
   }
 
   .console-compose {
-    padding: 12px 12px 10px;
-  }
-
-  .console-field {
-    padding-left: 11px;
+    padding: 14px 0 0;
   }
 
   .stack-items li {
@@ -289,12 +291,13 @@
     font-size: clamp(1.25rem, 6.5vw, 1.8rem);
   }
 
-  .contact-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 26px;
-    margin-top: 56px;
+  .contact-main {
+    gap: 28px;
     padding-bottom: 32px;
+  }
+
+  .contact-aside {
+    padding-bottom: 0;
   }
 
   .site-footer-inner {

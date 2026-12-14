@@ -15,16 +15,16 @@
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .kicker {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: baseline;
+  gap: 13px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -183,4 +183,13 @@
 .button-line:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* The hero folio follows the same margin alignment as the section labels. */
+@media (min-width: 1200px) {
+  .kicker .kicker-index {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * clamp(20px, 2.4vw, 34px));
+  }
 }
