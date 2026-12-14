@@ -50,6 +50,58 @@ html.theme-transition::view-transition-new(root) {
   }
 }
 
+/* Comparison variant: broadsheet fold. A thin vertical crease drops from
+   the click to the bottom of the page, then the sheet unfolds sideways. */
+html[data-reveal='fold'].theme-transition::view-transition-new(root) {
+  animation: theme-fold 460ms linear both;
+  clip-path: inset(
+    calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
+      calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
+  );
+  mask-image: none;
+}
+
+@keyframes theme-fold {
+  0% {
+    clip-path: inset(
+      calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
+        calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
+    );
+  }
+
+  40% {
+    clip-path: inset(
+      0 calc(100% - var(--vt-x, 50%) - 1px) 0 calc(var(--vt-x, 50%) - 1px)
+    );
+  }
+
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+/* Comparison variant: diagonal page turn. A tilted sheet grows from the click
+   until its slanted edges cover the viewport. */
+html[data-reveal='turn'].theme-transition::view-transition-new(root) {
+  animation: theme-turn 460ms linear both;
+  mask-image: none;
+}
+
+@keyframes theme-turn {
+  from {
+    clip-path: polygon(
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh)
+    );
+  }
+
+  to {
+    clip-path: polygon(-2vw -22vh, 114vw 1vh, 102vw 122vh, -14vw 99vh);
+  }
+}
+
 html.theme-transition::view-transition {
   pointer-events: none;
 }
