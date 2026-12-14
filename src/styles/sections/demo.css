@@ -34,32 +34,26 @@
 }
 
 .ai-steps li {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: 36px 1fr;
-  padding: 14px 0;
+  padding: 13px 0;
+}
+
+.ai-steps li:first-child {
+  padding-top: 0;
 }
 
 .ai-steps li:last-child {
   padding-bottom: 0;
 }
 
-.ai-steps li > span {
-  color: var(--inverse-accent);
-  font-family: var(--mono);
-  font-size: 9px;
-  padding-top: 4px;
-}
-
 .ai-steps h3 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .ai-steps p {
   color: rgb(var(--inverse-ink-rgb) / 0.62);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.65;
   margin-top: 4px;
   max-width: 46ch;
@@ -154,11 +148,9 @@
 }
 
 .qa-prompts-label {
-  color: rgb(var(--inverse-ink-rgb) / 0.55);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color: rgb(var(--inverse-ink-rgb) / 0.58);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .qa-prompts-list {
@@ -281,10 +273,8 @@
 
 .qa-error {
   color: var(--inverse-accent);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.5;
   padding: 8px 0 0;
 }
 
@@ -294,9 +284,7 @@
 
 .qa-note {
   color: rgb(var(--inverse-ink-rgb) / 0.55);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  letter-spacing: 0.005em;
   padding: 12px 0 0;
-  text-transform: uppercase;
 }

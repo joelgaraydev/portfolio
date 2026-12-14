@@ -47,10 +47,9 @@
   position: relative;
   padding: 6px 0;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
   transition: color 0.18s ease-out;
 }
 
@@ -89,10 +88,9 @@
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
   transition: color 0.18s ease-out;
 }
 
@@ -113,13 +111,12 @@
 .header-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding-bottom: 3px;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
   transition:
     color 0.18s ease-out,
     border-color 0.18s ease-out;
@@ -145,10 +142,9 @@
   gap: 12px;
   min-width: 5rem;
   padding: 10px 0;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
   touch-action: manipulation;
   transition: color 0.18s ease-out;
 }

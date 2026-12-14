@@ -28,10 +28,9 @@
   align-items: center;
   gap: 8px;
   color: rgb(var(--inverse-ink-rgb) / 0.72);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .contact-main {
@@ -119,10 +118,8 @@ html[lang='es'] .contact h2 {
   align-items: center;
   gap: 6px;
   color: rgb(var(--inverse-ink-rgb) / 0.72);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   transition: color 0.25s ease;
 }
 

@@ -39,7 +39,7 @@
 .about-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px clamp(20px, 2.4vw, 32px);
+  gap: 8px clamp(20px, 2.4vw, 32px);
   margin-top: clamp(24px, 3vw, 36px);
 }
 
@@ -52,14 +52,12 @@
 .about-facts dt {
   margin: 0;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .about-facts dd {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -71,7 +69,7 @@
 
 .principle {
   display: grid;
-  grid-template-columns: 44px minmax(0, 0.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(16px, 3vw, 48px);
   padding: clamp(16px, 2vw, 22px) 0;
@@ -83,14 +81,6 @@
 
 .principle:last-child {
   padding-bottom: 0;
-}
-
-.principle-index {
-  padding-top: 3px;
-  color: var(--accent-text);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
 }
 
 .principle h3 {
