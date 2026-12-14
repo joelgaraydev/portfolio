@@ -3,91 +3,14 @@ html.theme-transition::view-transition-old(root) {
   mix-blend-mode: normal;
 }
 
-@property --vt-dot {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --vt-spread {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
 html.theme-transition::view-transition-new(root) {
-  animation: theme-reveal 420ms linear both;
-  mask-image:
-    radial-gradient(
-      circle at var(--vt-x, 50%) var(--vt-y, 50%),
-      #000 0 var(--vt-spread),
-      transparent calc(var(--vt-spread) + 1px)
-    ),
-    radial-gradient(
-      circle,
-      #000 0 var(--vt-dot),
-      transparent calc(var(--vt-dot) + 1px)
-    );
-  mask-size:
-    100% 100%,
-    14px 14px;
-  mask-repeat: no-repeat, repeat;
-  mask-composite: intersect;
+  clip-path: polygon(-2vw -22vh, 114vw 1vh, 102vw 122vh, -14vw 99vh);
   mix-blend-mode: normal;
+  animation: theme-turn-in 460ms linear both;
 }
 
-/* A halftone screen spreads from the click and its dots grow until the new
-   page is fully printed, like newsprint coming off the press. */
-@keyframes theme-reveal {
-  from {
-    --vt-dot: 0px;
-    --vt-spread: 0px;
-  }
-
-  to {
-    --vt-dot: 11px;
-    --vt-spread: 150vmax;
-  }
-}
-
-/* Comparison variant: broadsheet fold. A thin vertical crease drops from
-   the click to the bottom of the page, then the sheet unfolds sideways. */
-html[data-reveal='fold'].theme-transition::view-transition-new(root) {
-  animation: theme-fold 460ms linear both;
-  clip-path: inset(
-    calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
-      calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
-  );
-  mask-image: none;
-}
-
-@keyframes theme-fold {
-  0% {
-    clip-path: inset(
-      calc(var(--vt-y, 50%) - 1px) calc(100% - var(--vt-x, 50%) - 1px)
-        calc(100% - var(--vt-y, 50%) - 1px) calc(var(--vt-x, 50%) - 1px)
-    );
-  }
-
-  40% {
-    clip-path: inset(
-      0 calc(100% - var(--vt-x, 50%) - 1px) 0 calc(var(--vt-x, 50%) - 1px)
-    );
-  }
-
-  100% {
-    clip-path: inset(0);
-  }
-}
-
-/* Comparison variant: diagonal page turn. A tilted sheet grows from the click
-   until its slanted edges cover the viewport. */
-html[data-reveal='turn'].theme-transition::view-transition-new(root) {
-  animation: theme-turn 460ms linear both;
-  mask-image: none;
-}
-
-@keyframes theme-turn {
+/* Light to dark: a tilted sheet grows from the click until it covers the page. */
+@keyframes theme-turn-in {
   from {
     clip-path: polygon(
       var(--vt-x, 50vw) var(--vt-y, 50vh),
@@ -99,6 +22,36 @@ html[data-reveal='turn'].theme-transition::view-transition-new(root) {
 
   to {
     clip-path: polygon(-2vw -22vh, 114vw 1vh, 102vw 122vh, -14vw 99vh);
+  }
+}
+
+/* Dark to light: the animation plays in reverse, so the dark sheet folds back
+   into the click and uncovers the light page underneath. */
+html[data-theme='light'].theme-transition::view-transition-old(root) {
+  z-index: 1;
+  animation: theme-turn-out 460ms linear both;
+  clip-path: polygon(-2vw -22vh, 114vw 1vh, 102vw 122vh, -14vw 99vh);
+  mix-blend-mode: normal;
+}
+
+html[data-theme='light'].theme-transition::view-transition-new(root) {
+  z-index: 0;
+  animation: none;
+  clip-path: none;
+}
+
+@keyframes theme-turn-out {
+  from {
+    clip-path: polygon(-2vw -22vh, 114vw 1vh, 102vw 122vh, -14vw 99vh);
+  }
+
+  to {
+    clip-path: polygon(
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh)
+    );
   }
 }
 

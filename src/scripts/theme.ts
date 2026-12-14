@@ -36,13 +36,6 @@ export function initTheme(): void {
     return systemTheme.matches ? 'dark' : 'light'
   }
 
-  const revealVariant = new URLSearchParams(window.location.search).get(
-    'reveal'
-  )
-  if (revealVariant === 'fold' || revealVariant === 'turn') {
-    root.dataset.reveal = revealVariant
-  }
-
   let currentTheme = getInitialTheme()
   let targetTheme = currentTheme
   let hasManualChoice = hasStoredTheme()
