@@ -55,6 +55,48 @@ html[data-theme='light'].theme-transition::view-transition-new(root) {
   }
 }
 
+/* On narrow portrait screens the desktop overscan becomes too steep, so the
+   tilted sheet is recalibrated to keep the same ~8° page angle. */
+@keyframes theme-turn-in-mobile {
+  from {
+    clip-path: polygon(
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh)
+    );
+  }
+
+  to {
+    clip-path: polygon(-4vw -10vh, 138vw -0.5vh, 104vw 110vh, -38vw 100vh);
+  }
+}
+
+@keyframes theme-turn-out-mobile {
+  from {
+    clip-path: polygon(-4vw -10vh, 138vw -0.5vh, 104vw 110vh, -38vw 100vh);
+  }
+
+  to {
+    clip-path: polygon(
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh),
+      var(--vt-x, 50vw) var(--vt-y, 50vh)
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  html.theme-transition::view-transition-new(root) {
+    animation-name: theme-turn-in-mobile;
+  }
+
+  html[data-theme='light'].theme-transition::view-transition-old(root) {
+    animation-name: theme-turn-out-mobile;
+  }
+}
+
 html.theme-transition::view-transition {
   pointer-events: none;
 }
