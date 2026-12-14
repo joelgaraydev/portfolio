@@ -154,6 +154,7 @@ export function initConsole(): void {
   ): Promise<void> {
     if (prefersReduced) {
       element.textContent = text
+      if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
       return Promise.resolve()
     }
 
