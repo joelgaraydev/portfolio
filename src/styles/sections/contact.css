@@ -134,7 +134,3 @@ html[lang='es'] .contact h2 {
 .socials a:hover span {
   transform: translate(3px, -3px);
 }
-
-.contact .status-dot {
-  background: var(--inverse-green);
-}

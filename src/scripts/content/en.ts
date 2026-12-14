@@ -37,7 +37,7 @@ export const en = {
   'hero.lede':
     "I'm Joel, a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. I build fast, accessible, carefully crafted product interfaces — and the systems behind them.",
   'hero.ctaWork': 'See the work',
-  'hero.ctaAI': 'Talk to Joel.ai',
+  'hero.ctaAsk': 'Ask a question',
 
   'work.label': 'Selected work',
   'work.title': 'Real work,<br>in production.',

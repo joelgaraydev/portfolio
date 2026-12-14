@@ -17,7 +17,6 @@
   --accent: light-dark(#d63b0f, #ff6a3d);
   --accent-text: light-dark(#b5320b, #ff6a3d);
   --accent-light: light-dark(#ff7a52, #ff9a78);
-  --green: light-dark(#2f9e6b, #4fc98a);
   --on-accent: light-dark(#fff, #111);
 
   --inverse-bg: #131210;
@@ -25,7 +24,6 @@
   --inverse-ink-rgb: 249 246 239;
   --inverse-accent: #ff7a52;
   --inverse-accent-rgb: 255 122 82;
-  --inverse-green: #57c983;
   --inverse-shadow: rgba(0, 0, 0, 0.5);
 
   --sans: 'Inter Tight', 'Inter Tight Fallback', Arial, Helvetica, sans-serif;
@@ -54,7 +52,6 @@ html[data-theme='dark'] {
   --inverse-ink-rgb: 19 18 16;
   --inverse-accent: #b5320b;
   --inverse-accent-rgb: 181 50 11;
-  --inverse-green: #176b42;
   --inverse-shadow: rgba(19, 18, 16, 0.18);
 }
 
@@ -65,7 +62,6 @@ html[data-theme='dark'] {
     --inverse-ink-rgb: 19 18 16;
     --inverse-accent: #b5320b;
     --inverse-accent-rgb: 181 50 11;
-    --inverse-green: #176b42;
     --inverse-shadow: rgba(19, 18, 16, 0.18);
   }
 }

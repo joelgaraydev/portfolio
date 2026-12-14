@@ -119,16 +119,6 @@
   color: var(--ink);
 }
 
-.status-dot {
-  position: relative;
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--green);
-}
-
 .header-cta {
   display: inline-flex;
   align-items: center;

@@ -16,10 +16,7 @@ const { lang = 'en' }: Props = Astro.props
         <span class="section-index">07</span>
         <span>{t(lang, 'contact.label')}</span>
       </p>
-      <p class="contact-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{t(lang, 'contact.status')}</span>
-      </p>
+      <p class="contact-status">{t(lang, 'contact.status')}</p>
     </div>
 
     <div class="contact-main">
