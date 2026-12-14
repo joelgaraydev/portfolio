@@ -68,159 +68,72 @@
 /* =========================================================
    Scripted Q&A
    ========================================================= */
-.console-wrap {
+.qa-wrap {
+  min-width: 0;
   padding-top: 4px;
   position: relative;
 }
 
-.console {
+.qa {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  position: relative;
-}
-
-.console-head {
-  align-items: center;
-  color: rgb(var(--inverse-ink-rgb) / 0.68);
-  display: flex;
-  font-family: var(--mono);
-  font-size: 10px;
-  gap: 10px;
-  letter-spacing: 0.1em;
-  padding: 12px 0;
-  text-transform: uppercase;
-}
-
-.console-title {
-  align-items: baseline;
-  display: flex;
-  gap: 7px;
   min-width: 0;
-  white-space: nowrap;
 }
 
-.console-brand {
-  color: var(--inverse-ink);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.console-slash {
-  color: rgb(var(--inverse-ink-rgb) / 0.32);
-}
-
-.console-context {
-  color: rgb(var(--inverse-ink-rgb) / 0.65);
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.console-status {
-  align-items: center;
-  color: var(--inverse-accent);
-  display: inline-flex;
-  flex: 0 0 auto;
-  gap: 8px;
-  letter-spacing: 0.1em;
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-.console-status i {
-  background: var(--inverse-accent);
-  height: 5px;
-  width: 5px;
-}
-
-.console-log {
-  background: transparent;
+.qa-log {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 26px;
-  max-height: 440px;
-  min-height: 300px;
+  gap: clamp(22px, 2.4vw, 30px);
+  max-height: 420px;
+  min-height: 200px;
   overflow-y: auto;
-  padding: 20px 0 12px;
+  padding: 0 14px 8px 0;
   scrollbar-color: rgb(var(--inverse-ink-rgb) / 0.25) transparent;
   scrollbar-width: thin;
 }
 
-.console-log::-webkit-scrollbar {
+.qa-log::-webkit-scrollbar {
   width: 6px;
 }
 
-.console-log::-webkit-scrollbar-thumb {
+.qa-log::-webkit-scrollbar-thumb {
   background: rgb(var(--inverse-ink-rgb) / 0.25);
 }
 
-.message {
-  animation: message-in 0.3s var(--ease) both;
+.qa-intro {
+  color: rgb(var(--inverse-ink-rgb) / 0.68);
+  font-size: clamp(0.98rem, 1.05vw, 1.05rem);
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+.qa-entry {
+  animation: qa-entry-in 0.35s var(--ease) both;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  max-width: 100%;
+  gap: 10px;
 }
 
-.message-label {
-  align-items: center;
-  color: rgb(var(--inverse-ink-rgb) / 0.62);
-  display: flex;
-  font-family: var(--mono);
-  font-size: 9px;
-  gap: 7px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.qa-question {
+  color: var(--inverse-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.05vw, 1.95rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  max-width: 24ch;
 }
 
-.message-bot .message-label::before {
-  background: var(--inverse-accent);
-  content: '';
-  flex: 0 0 auto;
-  height: 5px;
-  width: 5px;
-}
-
-.message p {
-  color: rgb(var(--inverse-ink-rgb) / 0.9);
-  font-size: clamp(0.98rem, 1.08vw, 1.05rem);
-  line-height: 1.65;
-  max-width: 58ch;
+.qa-answer {
+  color: rgb(var(--inverse-ink-rgb) / 0.88);
+  font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+  line-height: 1.68;
+  max-width: 56ch;
   overflow-wrap: break-word;
-  padding: 0;
 }
 
-.message-user {
-  align-items: flex-end;
-  align-self: flex-end;
-  max-width: 82%;
-}
-
-.message-user .message-label {
-  justify-content: flex-end;
-}
-
-.message-user p {
-  color: var(--inverse-accent);
-  font-weight: 500;
-  text-align: right;
-}
-
-.message p.is-typing::after {
-  animation: blink 0.8s steps(1) infinite;
-  color: var(--inverse-accent);
-  content: '▍';
-  margin-left: 2px;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes message-in {
+@keyframes qa-entry-in {
   from {
     opacity: 0;
     translate: 0 6px;
@@ -232,137 +145,67 @@
   }
 }
 
-/* Prompt index */
-.console-prompts {
+/* Question index */
+.qa-prompts {
   display: grid;
-  gap: 8px;
-  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: clamp(18px, 2.2vw, 26px);
   min-width: 0;
-  padding: 14px 0;
 }
 
-.console-prompts-label {
-  align-items: center;
-  color: rgb(var(--inverse-ink-rgb) / 0.62);
-  display: flex;
+.qa-prompts-label {
+  color: rgb(var(--inverse-ink-rgb) / 0.55);
   font-family: var(--mono);
   font-size: 9px;
-  gap: 7px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.console-prompts-label::before {
-  background: var(--inverse-accent);
-  content: '';
-  flex: 0 0 auto;
-  height: 4px;
-  width: 4px;
-}
-
-.console-prompts-scroll {
-  min-width: 0;
-  position: relative;
-}
-
-/* Fade the track itself instead of painting a surface-colored block over it;
-   the paper grain stays visible at both edges. */
-.console-prompts-scroll.is-overflowing:not(.is-at-end) {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    #000 calc(100% - 56px),
-    transparent
-  );
-  mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent);
-}
-
-.console-prompts-scroll.is-scrolled:not(.is-at-end) {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 24px,
-    #000 calc(100% - 56px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 24px,
-    #000 calc(100% - 56px),
-    transparent
-  );
-}
-
-.console-prompts-scroll.is-scrolled.is-at-end {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px);
-  mask-image: linear-gradient(90deg, transparent, #000 24px);
-}
-
-.console-prompts-track {
-  counter-reset: prompt;
+.qa-prompts-list {
   display: flex;
-  gap: clamp(18px, 2.2vw, 28px);
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding: 2px 8px 4px 0;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 7px clamp(14px, 1.6vw, 22px);
 }
 
-.console-prompts-track::-webkit-scrollbar {
-  display: none;
-}
-
-.console-prompts button {
-  align-items: baseline;
+.qa-prompts button {
   background: none;
   border: 0;
-  border-bottom: 1px solid transparent;
-  color: rgb(var(--inverse-ink-rgb) / 0.72);
-  counter-increment: prompt;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-  padding: 4px 0 8px;
-  text-transform: uppercase;
+  color: rgb(var(--inverse-ink-rgb) / 0.76);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 2px 0;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
   transition:
-    border-color 0.25s ease,
-    color 0.25s ease;
-  white-space: nowrap;
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
-.console-prompts button::before {
-  color: var(--inverse-accent);
-  content: counter(prompt, decimal-leading-zero);
-  font-size: 8px;
-  letter-spacing: 0.04em;
-  margin-right: 7px;
-}
-
-.console-prompts button:hover:not(:disabled) {
-  border-bottom-color: var(--inverse-accent);
+.qa-prompts button:hover:not(:disabled) {
   color: var(--inverse-ink);
+  text-decoration-color: var(--inverse-accent);
 }
 
-.console-prompts button:disabled {
+.qa-prompts button:disabled {
   cursor: wait;
   opacity: 0.4;
 }
 
 /* Composer */
-.console-compose {
-  padding: 14px 0 0;
+.qa-compose {
+  margin-top: clamp(20px, 2.4vw, 28px);
 }
 
-.console-form {
+.qa-form {
   display: flex;
 }
 
-.console-field {
+.qa-field {
   align-items: center;
-  background: none;
-  border: 0;
   border-bottom: 1px solid rgb(var(--inverse-ink-rgb) / 0.3);
   display: flex;
   flex: 1;
@@ -372,62 +215,45 @@
   transition: border-color 0.2s ease;
 }
 
-.console-field:focus-within {
+.qa-field:focus-within {
   border-bottom-color: var(--inverse-accent);
-  box-shadow: none;
 }
 
-.console-prompt {
-  color: var(--inverse-accent);
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-}
-
-.console-prompt svg {
-  height: 14px;
-  width: 14px;
-}
-
-.console-field input {
+.qa-field input {
   background: none;
   border: 0;
   caret-color: var(--inverse-accent);
   color: var(--inverse-ink);
   flex: 1;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.01em;
+  font-family: var(--sans);
+  font-size: 15px;
   min-width: 0;
   outline: none;
   padding: 4px 0;
 }
 
-.console-field input::placeholder {
-  color: rgb(var(--inverse-ink-rgb) / 0.62);
+.qa-field input::placeholder {
+  color: rgb(var(--inverse-ink-rgb) / 0.55);
 }
 
-.console-field input:disabled {
+.qa-field input:disabled {
   opacity: 0.5;
 }
 
-.console-field input:focus-visible {
+.qa-field input:focus-visible {
   outline: none;
 }
 
-.console-field:has(input[aria-invalid='true']) {
+.qa-field:has(input[aria-invalid='true']) {
   border-bottom-color: var(--inverse-accent);
-  box-shadow: none;
 }
 
-.console-field button {
+.qa-field button {
   background: var(--inverse-accent);
   border: 1px solid var(--inverse-accent);
   color: var(--inverse-bg);
   display: grid;
   flex: 0 0 auto;
-  font-family: var(--mono);
-  font-size: 14px;
   height: 34px;
   place-items: center;
   transition:
@@ -437,23 +263,23 @@
   width: 34px;
 }
 
-.console-field button:hover:not(:disabled) {
+.qa-field button:hover:not(:disabled) {
   background: var(--inverse-ink);
   border-color: var(--inverse-ink);
   color: var(--inverse-bg);
 }
 
-.console-field button:disabled {
+.qa-field button:disabled {
   cursor: wait;
   opacity: 0.4;
 }
 
-.console-field button svg {
+.qa-field button svg {
   height: 16px;
   width: 16px;
 }
 
-.console-error {
+.qa-error {
   color: var(--inverse-accent);
   font-family: var(--mono);
   font-size: 10px;
@@ -462,17 +288,14 @@
   padding: 8px 0 0;
 }
 
-.console-error:empty {
+.qa-error:empty {
   display: none;
 }
 
-.console-note {
-  align-items: center;
-  color: rgb(var(--inverse-ink-rgb) / 0.62);
-  display: flex;
+.qa-note {
+  color: rgb(var(--inverse-ink-rgb) / 0.55);
   font-family: var(--mono);
   font-size: 9px;
-  gap: 8px;
   letter-spacing: 0.1em;
   padding: 12px 0 0;
   text-transform: uppercase;

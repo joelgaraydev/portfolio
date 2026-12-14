@@ -52,112 +52,73 @@ const MAX_QUESTION_LENGTH = 140
         </ol>
       </div>
 
-      <div class="console-wrap">
-        <div class="console">
-          <div class="console-head">
-            <span class="console-title">
-              <span class="console-brand">Joel.ai</span>
-              <span class="console-slash" aria-hidden="true">/</span>
-              <span class="console-context">{t(lang, 'ai.console.title')}</span>
-            </span>
-            <span class="console-status">
-              <i aria-hidden="true"></i>{' '}
-              <span>{t(lang, 'ai.console.ready')}</span>
-            </span>
-          </div>
-
+      <div class="qa-wrap">
+        <div class="qa">
           <section
-            class="console-log"
+            class="qa-log"
             data-console-log
             aria-label={t(lang, 'aria.consoleLog')}
           >
-            <div class="message message-bot">
-              <span class="message-label">Joel.ai</span>
-              <p>{t(lang, 'ai.greeting')}</p>
-            </div>
-            <div class="message message-user">
-              <span class="message-label">{t(lang, 'ai.you')}</span>
-              <p>{t(lang, 'ai.example.question')}</p>
-            </div>
-            <div class="message message-bot">
-              <span class="message-label">Joel.ai</span>
-              <p><Fragment set:html={t(lang, 'ai.example.answer')} /></p>
-            </div>
+            <p class="qa-intro">{t(lang, 'ai.greeting')}</p>
+            <article class="qa-entry">
+              <h3 class="qa-question">{t(lang, 'ai.example.question')}</h3>
+              <p class="qa-answer">
+                <Fragment set:html={t(lang, 'ai.example.answer')} />
+              </p>
+            </article>
           </section>
           <p class="sr-only" data-console-live aria-live="polite"></p>
 
-          <div class="console-prompts">
-            <p class="console-prompts-label" id="console-prompts-label">
-              {t(lang, 'ai.prompts.label')}
-            </p>
-            <div class="console-prompts-scroll" data-console-prompts>
-              <div class="console-prompts-track" data-console-prompts-track>
-                <button
-                  type="button"
-                  data-prompt-en="What does Joel do?"
-                  data-prompt-es="¿Qué hace Joel?"
-                >
+          <div class="qa-prompts">
+            <p class="qa-prompts-label">{t(lang, 'ai.prompts.label')}</p>
+            <ul class="qa-prompts-list">
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.role')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="What is his stack?"
-                  data-prompt-es="¿Cuál es su stack?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.stack')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="What work has Joel done?"
-                  data-prompt-es="¿Qué trabajos ha hecho Joel?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.work')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="What can you build?"
-                  data-prompt-es="¿Qué puedes construir?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.services')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="What is his experience with CMS and publishing platforms?"
-                  data-prompt-es="¿Cuál es su experiencia con CMS y plataformas editoriales?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.experience')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="How does Joel handle security?"
-                  data-prompt-es="¿Cómo maneja Joel la seguridad?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.security')}
                 </button>
-                <button
-                  type="button"
-                  data-prompt-en="Is he available for hire?"
-                  data-prompt-es="¿Está disponible para trabajar?"
-                >
+              </li>
+              <li>
+                <button type="button" data-qa-prompt>
                   {t(lang, 'ai.prompt.availability')}
                 </button>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="console-compose">
+          <div class="qa-compose">
             <form
-              class="console-form"
+              class="qa-form"
               data-console-form
-              data-you={t(lang, 'ai.you')}
               data-error-required={t(lang, 'ai.error.required')}
               data-error-long={t(lang, 'ai.error.long')}
               novalidate
             >
-              <div class="console-field">
-                <span class="console-prompt" aria-hidden="true">
-                  <Icon name="chevron-right" size={14} strokeWidth={2.25} />
-                </span>
+              <div class="qa-field">
                 <label class="sr-only" for="ask">
                   {t(lang, 'aria.ask')}
                 </label>
@@ -172,21 +133,21 @@ const MAX_QUESTION_LENGTH = 140
                   aria-invalid="false"
                 >
                 <button type="submit" aria-label={t(lang, 'aria.send')}>
-                  <Icon name="corner-down-left" size={16} />
+                  <Icon name="arrow-right" size={16} />
                 </button>
               </div>
             </form>
             <p
-              class="console-error"
+              class="qa-error"
               id="ask-error"
               data-console-error
               aria-live="polite"
             ></p>
-            <p class="console-note">{t(lang, 'ai.note')}</p>
+            <p class="qa-note">{t(lang, 'ai.note')}</p>
           </div>
         </div>
         <noscript>
-          <p class="console-note">
+          <p class="qa-note">
             Enable JavaScript to play with the interactive demo.
           </p>
         </noscript>

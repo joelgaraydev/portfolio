@@ -45,8 +45,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'good morning'
     ],
     text: {
-      en: "Hey — good to see you here. I'm a small scripted assistant, but I can tell you what Joel does, his selected work, his stack, services, security or whether he's available. What do you want to know?",
-      es: 'Hola, qué gusto tenerte por aquí. Soy un asistente pequeño y guionado, pero puedo contarte qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o si está disponible. ¿Qué quieres saber?'
+      en: "This is a scripted Q&A, not a live model. I can tell you what Joel does, his selected work, his stack, services, security or whether he's available. What do you want to know?",
+      es: 'Esto es un guion de preguntas y respuestas, no un modelo en vivo. Puedo contarte qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o si está disponible. ¿Qué quieres saber?'
     }
   },
   {
@@ -139,8 +139,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'notas de build'
     ],
     text: {
-      en: 'This site is a case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted console — built with Astro and Bun, with TypeScript for the interactive parts. The Selected work section collects the cases; each one opens with role, constraint, decision and result.',
-      es: 'Esta página es un caso de estudio: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y una consola guionada, construida con Astro y Bun, con TypeScript para las partes interactivas. La sección de trabajo seleccionado reúne los casos; cada uno abre con rol, restricción, decisión y resultado.'
+      en: 'This site is a case study: a design system with a point of view, a bilingual EN/ES architecture with static routes and a scripted Q&A — built with Astro and Bun, with TypeScript for the interactive parts. The Selected work section collects the cases; each one opens with role, constraint, decision and result.',
+      es: 'Esta página es un caso de estudio: un sistema de diseño con identidad propia, una arquitectura bilingüe EN/ES con rutas estáticas y un guion de preguntas y respuestas, construida con Astro y Bun, con TypeScript para las partes interactivas. La sección de trabajo seleccionado reúne los casos; cada uno abre con rol, restricción, decisión y resultado.'
     }
   },
   {
@@ -293,6 +293,6 @@ export const assistantAnswers: AssistantAnswer[] = [
 ]
 
 export const assistantFallback: Record<Locale, string> = {
-  en: "I didn't catch that one. I'm a small, scripted assistant, so I work best with direct questions. Try: “What does Joel do?”, “What work has he done?”, “What's his stack?”, “How does he handle security?” or “Is he available?”",
-  es: 'No te entendí del todo. Soy un asistente pequeño y guionado, así que funciono mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Qué trabajos ha hecho?», «¿Cuál es su stack?», «¿Cómo maneja la seguridad?» o «¿Está disponible?».'
+  en: "I didn't catch that one. This is a scripted Q&A, so it works best with direct questions. Try: “What does Joel do?”, “What work has he done?”, “What's his stack?”, “How does he handle security?” or “Is he available?”",
+  es: 'No te entendí del todo. Esto es un guion de preguntas y respuestas, así que funciona mejor con preguntas directas. Prueba: «¿Qué hace Joel?», «¿Qué trabajos ha hecho?», «¿Cuál es su stack?», «¿Cómo maneja la seguridad?» o «¿Está disponible?».'
 }

@@ -42,8 +42,8 @@ This page is the work. It is built with **Astro + Bun**, shipped as static HTML 
 | Build note | What it does | Built with |
 | --- | --- | --- |
 | **Design system** | A custom type scale, spacing and color system with light / dark themes, self-hosted fonts and a circular theme transition. No UI component library. | CSS · Design tokens · Typography |
-| **Bilingual architecture** | Every string, meta tag, aria-label and console reply switches between English and Spanish across two static routes. | Astro · i18n · Accessibility |
-| **Interactive console** | A scripted assistant that matches keywords in two languages, types its answers and never sends data anywhere. | TypeScript · UX · Accessibility |
+| **Bilingual architecture** | Every string, meta tag, aria-label and Q&A reply switches between English and Spanish across two static routes. | Astro · i18n · Accessibility |
+| **Scripted Q&A** | An editorial question index that matches keywords in two languages, shows written answers and never sends data anywhere. | TypeScript · UX · Accessibility |
 | **Astro + Bun** | The site is built with Astro and Bun, shipped as static HTML with route-based view transitions and a small client bundle. | Astro · Bun · Static build |
 
 > Explore selected work and case studies on my [portfolio](https://tu-usuario.github.io/portfolio/).

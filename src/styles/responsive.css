@@ -89,7 +89,7 @@
     gap: 48px;
   }
 
-  .console-log {
+  .qa-log {
     max-height: 380px;
   }
 
@@ -251,25 +251,17 @@
     font-size: clamp(2.5rem, 11.5vw, 3.6rem);
   }
 
-  .console-log {
+  .qa-log {
     max-height: 360px;
-    min-height: 220px;
+    min-height: 200px;
   }
 
-  .console-head {
-    gap: 8px;
+  .qa-question {
+    font-size: clamp(1.4rem, 6vw, 1.65rem);
   }
 
-  .console-title {
-    font-size: 10px;
-  }
-
-  .console-prompts {
-    padding: 14px 0;
-  }
-
-  .console-compose {
-    padding: 14px 0 0;
+  .qa-prompts-list {
+    gap: 8px 16px;
   }
 
   .stack-items li {

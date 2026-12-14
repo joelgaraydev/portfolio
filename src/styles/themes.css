@@ -51,10 +51,6 @@ html.theme-transition *::after {
   transition: none !important;
 }
 
-html.theme-transition .message p.is-typing::after {
-  animation-play-state: paused;
-}
-
 .ai,
 .contact,
 .site-footer {

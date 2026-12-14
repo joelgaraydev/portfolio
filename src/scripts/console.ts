@@ -64,9 +64,6 @@ function normalizeQuestion(value: string): string {
 }
 
 export function initConsole(): void {
-  const prefersReduced = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches
   const currentLanguage: Locale =
     document.documentElement.lang === 'es' ? 'es' : 'en'
 
@@ -75,11 +72,8 @@ export function initConsole(): void {
   const consoleLog = $<HTMLElement>('[data-console-log]')
   const consoleLive = $<HTMLElement>('[data-console-live]')
   const consoleError = $<HTMLElement>('[data-console-error]')
-  const promptButtons = $$<HTMLButtonElement>('[data-prompt-en]')
-  const promptsScroll = $<HTMLElement>('[data-console-prompts]')
-  const promptsTrack = $<HTMLElement>('[data-console-prompts-track]')
+  const promptButtons = $$<HTMLButtonElement>('[data-qa-prompt]')
   const strings = {
-    you: consoleForm?.dataset.you ?? 'You',
     required: consoleForm?.dataset.errorRequired ?? 'Type a question first.',
     long:
       consoleForm?.dataset.errorLong ?? 'Keep it to 140 characters or fewer.'
@@ -118,20 +112,6 @@ export function initConsole(): void {
     return fillTime(assistantFallback[currentLanguage] || assistantFallback.en)
   }
 
-  function updatePromptsScrollState(): void {
-    if (!promptsScroll || !promptsTrack) return
-
-    const maxScroll = promptsTrack.scrollWidth - promptsTrack.clientWidth
-    const scrollLeft = promptsTrack.scrollLeft
-
-    promptsScroll.classList.toggle('is-overflowing', maxScroll > 1)
-    promptsScroll.classList.toggle('is-scrolled', scrollLeft > 1)
-    promptsScroll.classList.toggle(
-      'is-at-end',
-      maxScroll <= 1 || scrollLeft >= maxScroll - 1
-    )
-  }
-
   function setQuestionError(message: string | null): void {
     if (!consoleInput) return
 
@@ -148,52 +128,21 @@ export function initConsole(): void {
     consoleInput.removeAttribute('aria-describedby')
   }
 
-  function appendMessage(
-    role: 'user' | 'bot',
-    text: string
-  ): HTMLParagraphElement {
-    const wrapper = document.createElement('div')
-    wrapper.className = `message message-${role}`
+  function appendEntry(question: string, answer: string): void {
+    const entry = document.createElement('article')
+    entry.className = 'qa-entry'
 
-    const label = document.createElement('span')
-    label.className = 'message-label'
-    label.textContent = role === 'user' ? strings.you : 'Joel.ai'
+    const questionEl = document.createElement('h3')
+    questionEl.className = 'qa-question'
+    questionEl.textContent = question
 
-    const bubble = document.createElement('p')
-    bubble.textContent = text
+    const answerEl = document.createElement('p')
+    answerEl.className = 'qa-answer'
+    answerEl.textContent = answer
 
-    wrapper.append(label, bubble)
-    consoleLog?.append(wrapper)
+    entry.append(questionEl, answerEl)
+    consoleLog?.append(entry)
     if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
-
-    return bubble
-  }
-
-  function typeText(element: HTMLElement, text: string): Promise<void> {
-    if (prefersReduced) {
-      element.textContent = text
-      element.classList.remove('is-typing')
-      return Promise.resolve()
-    }
-
-    return new Promise((resolve) => {
-      let index = 0
-      const step = Math.max(1, Math.ceil(text.length / 130))
-
-      element.classList.add('is-typing')
-
-      const timer = window.setInterval(() => {
-        index = Math.min(text.length, index + step)
-        element.textContent = text.slice(0, index)
-        if (consoleLog) consoleLog.scrollTop = consoleLog.scrollHeight
-
-        if (index >= text.length) {
-          window.clearInterval(timer)
-          element.classList.remove('is-typing')
-          resolve()
-        }
-      }, 18)
-    })
   }
 
   let consoleBusy = false
@@ -217,11 +166,6 @@ export function initConsole(): void {
     }
 
     setConsoleBusy(true)
-    appendMessage('user', clean)
-    consoleInput.value = ''
-
-    const bubble = appendMessage('bot', '')
-    bubble.classList.add('is-typing')
 
     let answer: string
     try {
@@ -229,14 +173,12 @@ export function initConsole(): void {
     } catch {
       answer =
         currentLanguage === 'es'
-          ? 'No pude cargar el asistente. Inténtalo de nuevo.'
-          : "I couldn't load the assistant. Please try again."
+          ? 'No pude cargar las respuestas. Inténtalo de nuevo.'
+          : "I couldn't load the answers. Please try again."
     }
 
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 380))
-    await typeText(bubble, answer)
-
-    if (consoleLive) consoleLive.textContent = `Joel.ai: ${answer}`
+    appendEntry(clean, answer)
+    if (consoleLive) consoleLive.textContent = answer
 
     setConsoleBusy(false)
     consoleInput.focus({ preventScroll: true })
@@ -244,16 +186,7 @@ export function initConsole(): void {
 
   if (!consoleForm || !consoleInput) return
 
-  if (promptsScroll && promptsTrack) {
-    updatePromptsScrollState()
-    promptsTrack.addEventListener('scroll', updatePromptsScrollState, {
-      passive: true
-    })
-    window.addEventListener('resize', updatePromptsScrollState)
-    document.fonts.ready.then(updatePromptsScrollState).catch(() => {})
-  }
-
-  const consoleRoot = consoleForm.closest<HTMLElement>('.console')
+  const consoleRoot = consoleForm.closest<HTMLElement>('.qa')
   const warmAssistant = (): void => {
     loadAssistant().catch(() => {})
   }
@@ -289,12 +222,8 @@ export function initConsole(): void {
 
   promptButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const question =
-        (currentLanguage === 'es'
-          ? button.dataset.promptEs
-          : button.dataset.promptEn) ||
-        button.textContent ||
-        ''
+      const question = (button.textContent || '').replace(/\s+/g, ' ').trim()
+      if (!question) return
       setQuestionError(null)
       askConsole(question)
     })

@@ -49,7 +49,7 @@ Three case studies. Each one opens with the role, the constraint, the decision a
 
 - Design system: custom type scale, spacing and color tokens with light and dark themes, built with CSS custom properties and light-dark().
 - Bilingual architecture: English and Spanish static routes with translated metadata, ARIA labels and interface copy.
-- Scripted console: a client-side demo that matches keywords in English and Spanish. It is not a live AI model, sends no data and has no API keys.
+- Scripted Q&A: a client-side demo that matches keywords in English and Spanish. It is not a live AI model, sends no data and has no API keys.
 - Astro + Bun: static build with native cross-document view transitions, CSS-first scroll reveals and a small client-side TypeScript layer.
 - Performance and accessibility: semantic HTML, keyboard-first flows, self-hosted subsetted fonts and a small bundle.
 
@@ -61,7 +61,7 @@ Three case studies. Each one opens with the role, the constraint, the decision a
 
 ## Usage
 
-Content may be used to answer questions about Joel's work, experience and services. Do not present the scripted console as a live AI assistant or infer personal data that is not on the site.
+Content may be used to answer questions about Joel's work, experience and services. Do not present the scripted Q&A as a live AI assistant or infer personal data that is not on the site.
 `
 
   return new Response(body, {

@@ -1,6 +1,6 @@
 # Joel — Portfolio (Astro + Bun)
 
-Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**, **Bun**, route-based i18n, global CSS, self-hosted fonts, CSS-first motion and a small TypeScript layer for the theme, navigation, anchor alignment and the scripted interactive console.
+Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**, **Bun**, route-based i18n, global CSS, self-hosted fonts, CSS-first motion and a small TypeScript layer for the theme, navigation, anchor alignment and the scripted interactive Q&A.
 
 ## Commands
 
@@ -25,8 +25,8 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - **Bun** installs dependencies and runs scripts.
 - **CSS custom properties** power the design system, light/dark themes and responsive layout.
 - **Self-hosted fonts** are downloaded from Google Fonts already subsetted to latin, limited to the cuts the site uses (Inter Tight variable, Instrument Serif italic, JetBrains Mono 400), preloaded, declared with `font-display: swap` and paired with metric-matched fallbacks so the swap does not move the layout.
-- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, active navigation, hash alignment, the floating project preview and the scripted console. Scroll progress and reveal-on-scroll are CSS-only.
-- Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted console answers live in `src/scripts/assistant.ts` and load on the first console interaction.
+- **Vanilla TypeScript** handles theme persistence with a View Transitions reveal, the mobile dialog menu, active navigation, hash alignment, the floating project preview and the scripted Q&A. Scroll progress and reveal-on-scroll are CSS-only.
+- Page copy lives in `src/scripts/content/en.ts` and `src/scripts/content/es.ts` and is rendered server-side through `src/i18n.ts`; the scripted Q&A answers live in `src/scripts/assistant.ts` and load on the first interaction with the Q&A.
 
 ## TypeScript
 
@@ -35,7 +35,7 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 - The client entry initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
 - Behaviour is split by responsibility: `theme.ts`, `menu.ts`, `navigation.ts`, `project-preview.ts` and `console.ts` are initialized from `main.ts`, which Astro emits as a single client entry. One entry avoids one script request per component and the shared-chunk chain between them.
 - `theme.ts` uses the View Transitions API for the circular theme reveal, falls back to an instant change when it is unavailable and respects `prefers-reduced-motion`. The reveal itself is CSS (`themes.css`); JS starts the transition, persists the choice and updates the meta tags.
-- The console validates questions with native string checks, so no validation library ships to the browser.
+- The Q&A form validates questions with native string checks, so no validation library ships to the browser.
 - Bun runtime types come from `@types/bun`; there is no direct `@types/node` dependency.
 
 ## i18n
@@ -110,9 +110,9 @@ src/
     translations.ts          Dictionary assembly + TranslationKey
     content/en.ts            English copy
     content/es.ts            Spanish copy
-    assistant.ts             Scripted console answers (lazy-loaded)
+    assistant.ts             Scripted Q&A answers (lazy-loaded)
     project-preview.ts       Floating preview for Work
-    console.ts               Interactive console for Demo
+    console.ts               Scripted Q&A logic for Demo
   styles/
     global.css               Imports only (fonts first)
     fonts.css                @font-face (swap) + metric-matched fallbacks
@@ -137,11 +137,11 @@ info.md                      GitHub profile README
 ## Customize
 
 - **Name / email / social links**: `src/layouts/BaseLayout.astro`, `src/components/Contact.astro`, `src/scripts/content/`, `info.md`, and the Open Graph `og:url` in `BaseLayout.astro`.
-- **Site copy, selected work and console answers**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
+- **Site copy, selected work and Q&A answers**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
 - **Fonts**: replace the woff2 files in `src/assets/fonts/`, then update `src/styles/fonts.css`, the preloads in `src/layouts/BaseLayout.astro` and the fallback metrics.
 - **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
 - **Theme and layout CSS**: `src/styles/` (fonts, tokens, base, layout, sections, themes, responsive, motion).
-- **Client behaviour**: `src/scripts/` - all modules initialized from one client entry (theme, menu, navigation, Work preview and Demo console).
+- **Client behaviour**: `src/scripts/` - all modules initialized from one client entry (theme, menu, navigation, Work preview and Demo Q&A).
 - **Social preview**: `public/og-light.png` and `public/og-dark.png` (1200×630) plus the Open Graph tags in `BaseLayout.astro`. Most scrapers use the first image; the dark variant is declared as a second `og:image`.
 
 ## Deploy to GitHub Pages
@@ -169,4 +169,4 @@ On a GitHub Pages project site (`usuario.github.io/portfolio/`), crawlers only r
 - `BaseLayout.astro` adds localized `Person`, `WebSite` and `ProfilePage` JSON-LD. The placeholder GitHub and LinkedIn profiles are excluded from structured data until they are replaced.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
 - `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
-- The console is a scripted demo: no API keys, no network requests and no data collection.
+- The Q&A is a scripted demo: no API keys, no network requests and no data collection.
