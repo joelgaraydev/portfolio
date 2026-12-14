@@ -32,15 +32,15 @@ export const en = {
 
   'hero.kicker': 'Front-end developer · Interfaces & APIs',
   'hero.remote': 'Remote-first · Available worldwide',
-  'hero.title1': 'Precise interface',
-  'hero.title2': '<em>Product with judgment</em><i class="accent">.</i>',
+  'hero.title1': 'I build interfaces',
+  'hero.title2': '<em>people use every day</em><i class="accent">.</i>',
   'hero.lede':
     "I'm Joel, a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. I build fast, accessible, carefully crafted product interfaces — and the systems behind them.",
   'hero.ctaWork': 'See the work',
   'hero.ctaAsk': 'Ask a question',
 
   'work.label': 'Selected work',
-  'work.title': 'Real work,<br>in production.',
+  'work.title': 'Projects<br>in production.',
   'work.intro':
     'Three projects, three constraints. The problem, the decision and what changed. Open a case to see the full breakdown.',
   'work.detail.role': 'Role',
@@ -104,7 +104,7 @@ export const en = {
   'work.ask': "Let's talk about your project",
 
   'about.label': 'About',
-  'about.title': 'Design-minded.<br>Performance first.',
+  'about.title': 'How I work<br>and what I look after.',
   'about.lede':
     'I take products from an early idea to a working interface — and I stay for the last 10%.',
   'about.p1':
@@ -126,7 +126,7 @@ export const en = {
     'The last 10% is what makes an interface feel finished. I sweat the spacing, states, motion and edge cases.',
 
   'services.label': 'Services',
-  'services.title': 'What I can<br>solve.',
+  'services.title': 'How I can<br>help.',
   'services.intro':
     'I take responsibility for the front end, from the first component to the final detail.',
   'services.1.title': 'Product interfaces',
@@ -145,21 +145,21 @@ export const en = {
     'Performance, accessibility and security are part of every build.',
   'services.cta': "Tell me what you're building",
 
-  'ai.label': 'Interactive demo',
-  'ai.title': 'It works.<br>Try it.',
+  'ai.label': 'Questions',
+  'ai.title': 'Ask a question,<br>read the answer.',
   'ai.lede':
-    'A small scripted assistant that answers questions about Joel, the site and the stack. The interface around it is the point.',
-  'ai.step1.title': 'The constraint',
+    'Questions about Joel, his work and his stack. The answers are written in advance and matched by keyword in your browser.',
+  'ai.step1.title': 'No model',
   'ai.step1.text':
-    'No model, no backend, no API keys. Just a small scripted demo that runs entirely in the browser.',
-  'ai.step2.title': 'The interface',
+    'The answers are written in advance. No backend, API keys or network requests.',
+  'ai.step2.title': 'Keyword matching',
   'ai.step2.text':
-    'Typed answers, quick prompts and screen-reader announcements so the conversation works for everyone.',
-  'ai.step3.title': 'The result',
+    'Each question is matched against a script in English or Spanish and announced to screen readers.',
+  'ai.step3.title': "When it doesn't know",
   'ai.step3.text':
-    "A useful answer in seconds. When it doesn't know, it says so and points you somewhere useful.",
+    'It says so and suggests related questions instead of inventing an answer.',
   'ai.greeting':
-    'This is a scripted demo. Ask what Joel does, his selected work, his stack, services, security or availability.',
+    'Ask me what Joel does, his selected work, his stack, services, security or availability.',
   'ai.example.question': 'What does Joel do?',
   'ai.example.answer':
     "He's a front-end developer with <span data-years-plus>{yearsPlus}</span> years of experience. He builds product interfaces and design systems.",
@@ -178,7 +178,7 @@ export const en = {
   'ai.error.long': 'Keep it to 140 characters or fewer.',
 
   'stack.label': 'Stack',
-  'stack.title': "Tools change.<br>Fundamentals don't.",
+  'stack.title': 'What I work with.',
   'stack.intro':
     'A practical stack, chosen for speed, maintainability and a developer experience that does not get in the way.',
   'stack.languages': 'Languages',
@@ -197,10 +197,10 @@ export const en = {
 
   'contact.label': 'Contact',
   'contact.status': 'Open to work',
-  'contact.title': 'Shall we ship<br><em>your product?</em>',
+  'contact.title': 'Shall we work<br><em>together?</em>',
   'contact.copy':
     'Open to full-time front-end roles and select freelance projects. Remote-first; CV available on request.',
   'contact.email': 'Email',
   'footer.backTop': 'Back to top',
-  'footer.credit': 'Designed and built with precision.'
+  'footer.credit': 'Designed and built by Joel.'
 } as const

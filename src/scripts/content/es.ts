@@ -32,15 +32,15 @@ export const es = {
 
   'hero.kicker': 'Desarrollador front-end · Interfaces y APIs',
   'hero.remote': 'Remoto · Disponible en todo el mundo',
-  'hero.title1': 'Interfaz con precisión',
-  'hero.title2': '<em>Producto con criterio</em><i class="accent">.</i>',
+  'hero.title1': 'Construyo interfaces',
+  'hero.title2': '<em>que se usan a diario</em><i class="accent">.</i>',
   'hero.lede':
     'Soy Joel, desarrollador front-end con más de <span data-years>{years}</span> años de experiencia. Construyo interfaces de producto rápidas, accesibles y cuidadas al detalle, y los sistemas que hay detrás.',
   'hero.ctaWork': 'Ver el trabajo',
   'hero.ctaAsk': 'Haz una pregunta',
 
   'work.label': 'Trabajo seleccionado',
-  'work.title': 'Trabajo real,<br>en producción.',
+  'work.title': 'Proyectos<br>en producción.',
   'work.intro':
     'Tres proyectos, tres restricciones. El problema, la decisión y lo que cambió. Abre un caso para ver el detalle completo.',
   'work.detail.role': 'Rol',
@@ -104,7 +104,7 @@ export const es = {
   'work.ask': 'Hablemos de tu proyecto',
 
   'about.label': 'Sobre mí',
-  'about.title': 'Diseño con criterio.<br>Rendimiento primero.',
+  'about.title': 'Cómo trabajo<br>y qué cuido.',
   'about.lede':
     'Llevo productos de una idea inicial a una interfaz funcional, y me quedo para el último 10%.',
   'about.p1':
@@ -126,7 +126,7 @@ export const es = {
     'El último 10% es lo que hace que una interfaz se sienta terminada. Cuido el espaciado, los estados, el movimiento y los casos borde.',
 
   'services.label': 'Servicios',
-  'services.title': 'Lo que puedo<br>resolver.',
+  'services.title': 'En qué puedo<br>ayudarte.',
   'services.intro':
     'Me responsabilizo del desarrollo front-end, desde el primer componente hasta el último detalle.',
   'services.1.title': 'Interfaces de producto',
@@ -145,21 +145,21 @@ export const es = {
     'Rendimiento, accesibilidad y seguridad son parte de cada proyecto.',
   'services.cta': 'Cuéntame qué estás construyendo',
 
-  'ai.label': 'Demo interactiva',
-  'ai.title': 'Esto funciona.<br>Compruébalo.',
+  'ai.label': 'Preguntas',
+  'ai.title': 'Haz una pregunta,<br>lee la respuesta.',
   'ai.lede':
-    'Un pequeño asistente guionado que responde preguntas sobre Joel, el sitio y el stack. Lo que importa es la interfaz que lo rodea.',
-  'ai.step1.title': 'La restricción',
+    'Preguntas sobre Joel, su trabajo y su stack. Las respuestas están escritas y se cruzan por palabras clave en tu navegador.',
+  'ai.step1.title': 'Sin modelo',
   'ai.step1.text':
-    'Sin modelo, sin backend, sin API keys. Solo una demo guionada que corre entera en el navegador.',
-  'ai.step2.title': 'La interfaz',
+    'Las respuestas están escritas. No hay backend, API keys ni peticiones de red.',
+  'ai.step2.title': 'Búsqueda por palabras',
   'ai.step2.text':
-    'Respuestas escritas, sugerencias rápidas y anuncios para lectores de pantalla; así la conversación funciona para todos.',
-  'ai.step3.title': 'El resultado',
+    'Cada pregunta se cruza con un guion en español o inglés y se anuncia a lectores de pantalla.',
+  'ai.step3.title': 'Cuando no sabe',
   'ai.step3.text':
-    'Una respuesta útil en segundos. Cuando no sabe, lo dice y te orienta.',
+    'Lo dice y sugiere preguntas relacionadas en lugar de inventar una respuesta.',
   'ai.greeting':
-    'Esta es una demo guionada. Pregúntame qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o disponibilidad.',
+    'Pregúntame qué hace Joel, su trabajo seleccionado, su stack, servicios, seguridad o disponibilidad.',
   'ai.example.question': '¿Qué hace Joel?',
   'ai.example.answer':
     'Es desarrollador front-end con más de <span data-years>{years}</span> años de experiencia. Construye interfaces de producto y sistemas de diseño.',
@@ -178,7 +178,7 @@ export const es = {
   'ai.error.long': 'Máximo 140 caracteres.',
 
   'stack.label': 'Stack',
-  'stack.title': 'Las herramientas cambian.<br>Los fundamentos no.',
+  'stack.title': 'Con qué trabajo.',
   'stack.intro':
     'Un stack práctico, elegido por velocidad, mantenibilidad y una experiencia de desarrollo que no se interpone.',
   'stack.languages': 'Lenguajes',
@@ -197,10 +197,10 @@ export const es = {
 
   'contact.label': 'Contacto',
   'contact.status': 'Disponible',
-  'contact.title': '¿Lanzamos<br><em>tu producto?</em>',
+  'contact.title': '¿Trabajamos<br><em>juntos?</em>',
   'contact.copy':
     'Disponible para puestos front-end a tiempo completo y proyectos freelance seleccionados. Trabajo en remoto; CV disponible a solicitud.',
   'contact.email': 'Correo',
   'footer.backTop': 'Volver arriba',
-  'footer.credit': 'Diseñado y construido con precisión.'
+  'footer.credit': 'Diseñado y construido por Joel.'
 } as const

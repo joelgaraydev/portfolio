@@ -109,7 +109,7 @@ AI helps me explore directions, scaffold components, write tests and document de
 
 [hola@joel.dev](mailto:hola@joel.dev) · [Portfolio](https://tu-usuario.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/tu-usuario/)
 
-<sub>Designed and built with precision.</sub>
+<sub>Designed and built by Joel.</sub>
 
 </div>
 
