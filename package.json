@@ -5,9 +5,9 @@
   "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "bun run check && astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "tsc --noEmit --runExternalCode",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "lint": "biome lint .",
@@ -16,13 +16,13 @@
     "biome:check:write": "biome check --write ."
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "astro": "7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "2.6.9",
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@biomejs/biome": "2.6.11",
     "@types/bun": "1.4.5",
     "esbuild": "0.28.2",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   }
 }

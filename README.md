@@ -7,7 +7,7 @@ Bilingual editorial portfolio for a front-end developer. Built with **Astro 7**,
 ```sh
 bun install
 bun run dev           # http://localhost:3001
-bun run check         # Astro + TypeScript diagnostics
+bun run check         # TypeScript 7.1 type check (includes .astro via content mapper)
 bun run format        # Biome: format Astro/TS/JSON/CSS
 bun run format:check  # Biome: format check
 bun run lint          # Biome: lint
@@ -30,7 +30,9 @@ Port **3001** is used intentionally; port 3000 is reserved locally.
 
 ## TypeScript
 
-- Strict Astro config: `tsconfig.json` extends `astro/tsconfigs/strict`.
+- Strict Astro config: `tsconfig.json` extends `astro/tsconfigs/strict` and registers `@astrojs/ts-content-mapper` under `contentMappers` for `.astro` files, so TypeScript 7.1 (`tsc`) checks components directly.
+- `bun run check` runs `tsc --noEmit --runExternalCode`. The `--runExternalCode` flag is required by TypeScript because content mappers execute package code during compilation.
+- `@astrojs/check` is no longer needed: `astro check` does not support TypeScript 7 and is replaced by the content mapper.
 - Shared locale types live in `src/scripts/types.ts`; `TranslationKey` is derived from the English dictionary so missing keys fail at compile time.
 - The client entry initializes once per page load; `scroll.ts` centralizes offset-aware anchor scrolling.
 - Behaviour is split by responsibility: `theme.ts`, `menu.ts`, `navigation.ts`, `project-preview.ts` and `console.ts` are initialized from `main.ts`, which Astro emits as a single client entry. One entry avoids one script request per component and the shared-chunk chain between them.
@@ -63,11 +65,11 @@ CSS stays global, split by responsibility under `src/styles/`. It is **not** CSS
 
 ## Biome
 
-The project uses **Biome 2.6.9** for formatting and linting:
+The project uses **Biome 2.6.11** for formatting and linting:
 
 - Config: `biome.json`
 - Scope: Astro, JS, TS, JSON and CSS.
-- Astro formatting/linting uses Biome's experimental full support (`html.experimentalFullSupportEnabled` and `html.formatter.enabled`). `astro check` still validates the Astro types.
+- Astro formatting/linting uses Biome's experimental full support (`html.experimentalFullSupportEnabled` and `html.formatter.enabled`). `tsc --noEmit --runExternalCode` validates the Astro types through the content mapper.
 - Rules: single quotes, no semicolons, 80-column width, 2-space indentation, recommended lint preset.
 - Prettier is not required.
 
@@ -81,7 +83,7 @@ The project respects the existing Bun configuration:
 - `minimumReleaseAge = 432000` — packages must be at least 5 days old.
 - `[run] bun = true` — run scripts with Bun.
 
-Astro is pinned to **7.4.13** because `7.4.14` was blocked by the 5-day release-age rule. Keep `bun.lock` committed and check the rule before bumping Astro.
+Dependencies are pinned to exact versions. The 5-day release-age rule is bypassed for `astro`, `typescript` and the platform binary `@typescript/typescript-win32-x64` through `minimumReleaseAgeExcludes`, which allows Astro **7.5.2** with TypeScript **7.1.2**; any other package still has to be at least 5 days old. Keep `bun.lock` committed and review the exclusions before bumping dependencies.
 
 ## Structure
 
