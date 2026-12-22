@@ -13,7 +13,8 @@
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "biome:check": "biome check .",
-    "biome:check:write": "biome check --write ."
+    "biome:check:write": "biome check --write .",
+    "fonts:subset": "bun run scripts/subset-fonts.ts"
   },
   "dependencies": {
     "astro": "7.5.2"
@@ -23,6 +24,7 @@
     "@biomejs/biome": "2.6.11",
     "@types/bun": "1.4.5",
     "esbuild": "0.28.2",
+    "subset-font": "2.10.0",
     "typescript": "7.1.2"
   },
   "optionalDependencies": {

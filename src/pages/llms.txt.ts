@@ -56,6 +56,7 @@ Three case studies. Each one opens with the role, the constraint, the decision a
 ## Contact
 
 - Email: [joelgaray2020@gmail.com](mailto:joelgaray2020@gmail.com)
+- GitHub: [joelgaraydev](https://github.com/joelgaraydev)
 - Availability: open to full-time front-end roles and select freelance projects, with API and data work when needed. Remote-first. CV available on request.
 - Portfolio: [English](${url('en/')}) · [Español](${url('es/')})
 

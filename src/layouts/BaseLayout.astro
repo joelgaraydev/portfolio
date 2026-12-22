@@ -1,7 +1,6 @@
 ---
 import instrumentSerifItalicFont from '../assets/fonts/instrument-serif-italic-latin.woff2?url'
 import interTightFont from '../assets/fonts/inter-tight-latin.woff2?url'
-import jetBrainsMonoFont from '../assets/fonts/jetbrains-mono-latin.woff2?url'
 import '../styles/global.css'
 import Icon from '../components/Icon.astro'
 import { type Locale, t } from '../i18n'
@@ -20,8 +19,8 @@ const site = Astro.site ?? Astro.url
 const canonicalUrl = new URL(Astro.url.pathname, site)
 const enUrl = new URL(enPath, site)
 const esUrl = new URL(esPath, site)
-const ogLightImage = new URL(`${base}og-light.png`, site)
-const ogDarkImage = new URL(`${base}og-dark.png`, site)
+const ogLightImage = new URL(`${base}og-${lang}-light.png`, site)
+const ogDarkImage = new URL(`${base}og-${lang}-dark.png`, site)
 const sitemapUrl = new URL(`${base}sitemap.xml`, site)
 const siteRoot = new URL(base, site)
 const websiteId = new URL('#website', siteRoot).href
@@ -128,6 +127,12 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
     <link rel="alternate" hreflang="en" href={enUrl.href}>
     <link rel="alternate" hreflang="es" href={esUrl.href}>
     <link rel="alternate" hreflang="x-default" href={enUrl.href}>
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="llms.txt"
+      href={`${base}llms.txt`}
+    >
     <meta
       name="theme-color"
       content="#f9f6ef"
@@ -202,14 +207,6 @@ const renderBlocking = { blocking: 'render' } as Record<string, string>
       as="font"
       type="font/woff2"
       crossorigin
-    >
-    <link
-      rel="preload"
-      href={jetBrainsMonoFont}
-      as="font"
-      type="font/woff2"
-      crossorigin
-      fetchpriority="low"
     >
 
     <script is:inline {...renderBlocking}>
