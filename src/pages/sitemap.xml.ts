@@ -10,7 +10,7 @@ const escapeXml = (value: string): string =>
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL
-  const origin = site ?? new URL('https://tu-usuario.github.io')
+  const origin = site ?? new URL('https://joelgaraydev.github.io')
   const absolute = (path: string): string =>
     new URL(`${base}${path}`, origin).href
   const pages = [

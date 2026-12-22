@@ -5,7 +5,7 @@ export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL
   const year = getYear()
   const years = getYearsOfExperience(year)
-  const origin = site ?? new URL('https://tu-usuario.github.io')
+  const origin = site ?? new URL('https://joelgaraydev.github.io')
   const url = (path: string): string => new URL(`${base}${path}`, origin).href
 
   const body = `# Joel — Front-end Developer
@@ -55,7 +55,7 @@ Three case studies. Each one opens with the role, the constraint, the decision a
 
 ## Contact
 
-- Email: [hola@joel.dev](mailto:hola@joel.dev)
+- Email: [joelgaray2020@gmail.com](mailto:joelgaray2020@gmail.com)
 - Availability: open to full-time front-end roles and select freelance projects, with API and data work when needed. Remote-first. CV available on request.
 - Portfolio: [English](${url('en/')}) · [Español](${url('es/')})
 

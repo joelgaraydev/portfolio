@@ -133,12 +133,11 @@ public/
 astro.config.ts
 biome.json
 bunfig.toml
-info.md                      GitHub profile README
 ```
 
 ## Customize
 
-- **Name / email / social links**: `src/layouts/BaseLayout.astro`, `src/components/Contact.astro`, `src/scripts/content/`, `info.md`, and the Open Graph `og:url` in `BaseLayout.astro`.
+- **Name / email / social links**: `src/layouts/BaseLayout.astro`, `src/components/Contact.astro`, `src/scripts/content/` and the Open Graph `og:url` in `BaseLayout.astro`.
 - **Site copy, selected work and Q&A answers**: `src/scripts/content/en.ts`, `src/scripts/content/es.ts`, `src/scripts/assistant.ts` and `src/components/Work.astro`.
 - **Fonts**: replace the woff2 files in `src/assets/fonts/`, then update `src/styles/fonts.css`, the preloads in `src/layouts/BaseLayout.astro` and the fallback metrics.
 - **Language routes and locales**: `astro.config.ts`, `src/pages/`, `src/layouts/HomePage.astro`.
@@ -151,24 +150,24 @@ info.md                      GitHub profile README
 1. Run `bun run build`. Set the public origin and, for a project site, the base path:
 
 ```sh
-SITE_URL="https://usuario.github.io" BASE_PATH="/portfolio/" bun run build
+SITE_URL="https://joelgaraydev.github.io" BASE_PATH="/portfolio/" bun run build
 ```
 
-`SITE_URL` and `BASE_PATH` are read by `astro.config.ts`; the defaults are `https://tu-usuario.github.io` and `/`. Change them before publishing, or pass them at build time.
+`SITE_URL` and `BASE_PATH` are read by `astro.config.ts`; the defaults are `https://joelgaraydev.github.io` and `/`. Change them before publishing, or pass them at build time.
 2. Publish the `dist/` folder.
 
 The favicon, language links, canonical, hreflang tags and Open Graph image use `import.meta.env.BASE_URL` / `Astro.site`; Astro rewrites bundled assets with the base path. With `BASE_PATH="/portfolio/"`, the language routes become `/portfolio/en/` and `/portfolio/es/`, and `/portfolio/` is the language selector.
 
 This project does not generate `.nojekyll`. GitHub Pages serves `_astro/` correctly when deploying through GitHub Actions. If you publish `dist/` to a branch that still runs Jekyll, add an empty `.nojekyll` so `_astro/` is not ignored.
 
-On a GitHub Pages project site (`usuario.github.io/portfolio/`), crawlers only read `/robots.txt` at the domain root, while the generated file is served at `/portfolio/robots.txt`. Submit `/portfolio/sitemap.xml` directly in Search Console, or use a custom domain or user site so `robots.txt` is served from the root.
+On a GitHub Pages project site (`joelgaraydev.github.io/portfolio/`), crawlers only read `/robots.txt` at the domain root, while the generated file is served at `/portfolio/robots.txt`. Submit `/portfolio/sitemap.xml` directly in Search Console, or use a custom domain or user site so `robots.txt` is served from the root.
 
 ## Notes
 
 - The light/dark preference is stored in `localStorage` once the user toggles the theme; until then it follows the system `prefers-color-scheme`. Language is not stored: `/` redirects on every visit based on `navigator.languages`.
 - Route changes use native cross-document view transitions (`@view-transition`); the theme toggle uses the View Transitions API and changes instantly when it is unavailable. Both respect `prefers-reduced-motion`. Firefox falls back to instant navigation.
 - `/llms.txt` describes the site for AI agents. `/robots.txt` allows crawling and points to `/sitemap.xml`; the sitemap lists both language routes with `hreflang` alternates. All three are emitted at the site root at build time.
-- `BaseLayout.astro` adds localized `Person`, `WebSite` and `ProfilePage` JSON-LD. The placeholder GitHub and LinkedIn profiles are excluded from structured data until they are replaced.
+- `BaseLayout.astro` adds localized `Person`, `WebSite` and `ProfilePage` JSON-LD, with the GitHub profile linked as `sameAs`.
 - Fonts are self-hosted (downloaded from Google Fonts, latin subset) and declared with `font-display: swap` plus metric-matched fallbacks: text paints immediately with the fallback and swaps to the webfont without a noticeable layout shift.
-- `info.md` is the GitHub profile README; rename it to `README.md` in a repo named after your username.
+- The GitHub profile README lives in a separate repo (`joelgaraydev/joelgaraydev`), outside this portfolio.
 - The Q&A is a scripted demo: no API keys, no network requests and no data collection.

@@ -191,8 +191,8 @@ export const assistantAnswers: AssistantAnswer[] = [
       'remota'
     ],
     text: {
-      en: 'Yes — Joel is open to front-end roles and select freelance projects, and can cover the API or data layer when needed. Remote-friendly. You can ask for his CV or start a conversation at hola@joel.dev.',
-      es: 'Sí, Joel está disponible para puestos front-end y proyectos freelance seleccionados, y puede cubrir la API o la capa de datos cuando hace falta. Remoto. Puedes pedir su CV o empezar una conversación en hola@joel.dev.'
+      en: 'Yes — Joel is open to front-end roles and select freelance projects, and can cover the API or data layer when needed. Remote-friendly. You can ask for his CV or start a conversation at joelgaray2020@gmail.com.',
+      es: 'Sí, Joel está disponible para puestos front-end y proyectos freelance seleccionados, y puede cubrir la API o la capa de datos cuando hace falta. Remoto. Puedes pedir su CV o empezar una conversación en joelgaray2020@gmail.com.'
     }
   },
   {
@@ -286,8 +286,8 @@ export const assistantAnswers: AssistantAnswer[] = [
   {
     keys: ['thanks', 'thank you', 'gracias', 'thx', 'te agradezco'],
     text: {
-      en: 'Anytime. If you want to take the conversation further, the fastest route is hola@joel.dev.',
-      es: 'Cuando quieras. Si quieres llevar la conversación más lejos, la vía más rápida es hola@joel.dev.'
+      en: 'Anytime. If you want to take the conversation further, the fastest route is joelgaray2020@gmail.com.',
+      es: 'Cuando quieras. Si quieres llevar la conversación más lejos, la vía más rápida es joelgaray2020@gmail.com.'
     }
   }
 ]
