@@ -83,7 +83,7 @@ The project respects the existing Bun configuration:
 - `minimumReleaseAge = 432000` — packages must be at least 5 days old.
 - `[run] bun = true` — run scripts with Bun.
 
-Dependencies are pinned to exact versions. The 5-day release-age rule is bypassed for `astro`, `typescript` and the platform binary `@typescript/typescript-win32-x64` through `minimumReleaseAgeExcludes`, which allows Astro **7.5.2** with TypeScript **7.1.2**; any other package still has to be at least 5 days old. Keep `bun.lock` committed and review the exclusions before bumping dependencies.
+Dependencies are pinned to exact versions. The 5-day release-age rule is bypassed for `astro`, `typescript` and the TypeScript platform binaries `@typescript/typescript-win32-x64` and `@typescript/typescript-linux-x64` through `minimumReleaseAgeExcludes`, which allows Astro **7.5.2** with TypeScript **7.1.2** on Windows and Linux CI; any other package still has to be at least 5 days old. Keep `bun.lock` committed and review the exclusions before bumping dependencies.
 
 ## Structure
 
